@@ -3,19 +3,25 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { ChangeAuthor } from "../../commons/types/ChangeAuthor";
 import { EntityId } from "../../commons/types/EntityId";
 import { EntityIdWithoutAgent } from "../../commons/types/EntityIdWithoutAgent";
 import { PiiCategory } from "../../commons/types/PiiCategory";
 import { AgentEnvironment } from "./AgentEnvironment";
+import { AgentMigrations } from "./AgentMigrations";
 import { AgentPrompting } from "./AgentPrompting";
 
 export const Agent: core.serialization.ObjectSchema<serializers.Agent.Raw, MavenAGI.Agent> = core.serialization.object({
     agentId: EntityId,
     name: core.serialization.string(),
     createdAt: core.serialization.date(),
+    updatedAt: core.serialization.date().optional(),
+    createdBy: ChangeAuthor.optional(),
+    updatedBy: ChangeAuthor.optional(),
     environment: AgentEnvironment,
     defaultTimezone: core.serialization.string(),
     enabledPiiCategories: core.serialization.set(PiiCategory),
+    migrations: AgentMigrations,
     systemFallbackMessage: core.serialization.string().optional(),
     prompting: AgentPrompting,
     categoryIntelligentFieldId: EntityIdWithoutAgent.optional(),
@@ -26,9 +32,13 @@ export declare namespace Agent {
         agentId: EntityId.Raw;
         name: string;
         createdAt: string;
+        updatedAt?: string | null;
+        createdBy?: ChangeAuthor.Raw | null;
+        updatedBy?: ChangeAuthor.Raw | null;
         environment: AgentEnvironment.Raw;
         defaultTimezone: string;
         enabledPiiCategories: PiiCategory.Raw[];
+        migrations: AgentMigrations.Raw;
         systemFallbackMessage?: string | null;
         prompting: AgentPrompting.Raw;
         categoryIntelligentFieldId?: EntityIdWithoutAgent.Raw | null;

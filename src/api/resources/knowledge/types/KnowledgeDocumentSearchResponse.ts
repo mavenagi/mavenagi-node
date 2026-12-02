@@ -55,6 +55,10 @@ export interface KnowledgeDocumentSearchResponse extends MavenAGI.BaseKnowledgeD
     createdAt: Date;
     /** The time at which this document was last modified. */
     updatedAt: Date;
+    /** Who wrote this version of the document to Maven. Absent when no one was recorded. This is Maven's own record, not the source's `author`, so a document an app syncs on its own names the app. */
+    createdBy?: MavenAGI.ChangeAuthor;
+    /** Who last changed this version of the document in Maven, including Maven's own processing of it, such as indexing it for search. Absent when no one was recorded. */
+    updatedBy?: MavenAGI.ChangeAuthor;
     /**
      * The entities this document is narrowed to. Empty for a document that is part of the
      * agent's general knowledge.

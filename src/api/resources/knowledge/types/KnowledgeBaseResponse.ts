@@ -50,6 +50,10 @@ export interface KnowledgeBaseResponse extends MavenAGI.KnowledgeBaseProperties 
     createdAt: Date;
     /** The date and time when the knowledge base was last updated. */
     updatedAt: Date;
+    /** Who created the knowledge base. Absent when no one was recorded. */
+    createdBy?: MavenAGI.ChangeAuthor;
+    /** Who last changed the knowledge base, as `updatedAt` dates it, including Maven's own changes such as publishing a new version. Absent when no one was recorded. */
+    updatedBy?: MavenAGI.ChangeAuthor;
     /** ID that uniquely identifies this knowledge base */
     knowledgeBaseId: MavenAGI.EntityId;
     /** ID of the knowledge base version that is currently active. Documents can be fetched using this version ID. */

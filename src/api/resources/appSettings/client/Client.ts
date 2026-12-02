@@ -25,9 +25,9 @@ export class AppSettingsClient {
     }
 
     /**
-     * @beta This endpoint is in development and may change.
-     *
      * Search for app settings which have the `$index` key set to the provided value.
+     *
+     * Searches only the installations of the calling app, the app whose credentials make the request.
      *
      * You can set the `$index` key using the Update app settings API.
      *
@@ -171,7 +171,10 @@ export class AppSettingsClient {
     }
 
     /**
-     * Get app settings set during installation
+     * Get the settings of the calling app's installation on the agent. The calling app is the app
+     * whose credentials make the request, so this cannot read another app's settings. Returns 404
+     * when the calling app is not installed on the agent. To read another app's settings, use the
+     * app directory `get` endpoint with that app's ID.
      *
      * @param {AppSettingsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -296,7 +299,11 @@ export class AppSettingsClient {
     }
 
     /**
-     * Update app settings. Performs a merge of the provided settings with the existing app settings.
+     * Update the settings of the calling app's installation on the agent. The calling app is the
+     * app whose credentials make the request, so this cannot change another app's settings. To
+     * change another app's settings, use the app directory `install` endpoint with that app's ID.
+     *
+     * Performs a merge of the provided settings with the existing app settings.
      *
      * - If a new key is provided, it will be added to the app settings.
      * - If an existing key is provided, it will be updated.

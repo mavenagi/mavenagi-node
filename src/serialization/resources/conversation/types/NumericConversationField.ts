@@ -19,6 +19,7 @@ export const NumericConversationField: core.serialization.Schema<
     "Csat",
     "ActionExecutionCount",
     "ActionErrorCount",
+    "ActionDuration",
     "IntelligentField",
 ]);
 
@@ -35,5 +36,6 @@ export declare namespace NumericConversationField {
         | "Csat"
         | "ActionExecutionCount"
         | "ActionErrorCount"
+        | "ActionDuration"
         | "IntelligentField";
 }

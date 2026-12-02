@@ -10,9 +10,8 @@ export interface SimulationSetupFields {
      * When true, the simulation evaluates the agent's charters even if charter evaluation is
      * turned off for the agent. When absent or false, the simulation follows the agent's own
      * charter evaluation setting, like any other conversation. While charters are evaluated,
-     * `additionalPromptText` has no effect. Not yet enabled for every agent: until it is, the
-     * value is stored and returned, and the agent's own setting applies. A conversation that
-     * already exists keeps the value it was created with.
+     * `additionalPromptText` has no effect. A conversation that already exists keeps the value
+     * it was created with.
      */
     evaluateWithCharters?: boolean;
     /**

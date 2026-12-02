@@ -3,6 +3,9 @@
 import type * as MavenAGI from "../../../../../api/index";
 import * as core from "../../../../../core";
 import * as serializers from "../../../../index";
+import { TriggerRateLimit } from "../../types/TriggerRateLimit";
+import { TriggerSchedule } from "../../types/TriggerSchedule";
+import { TriggerWait } from "../../types/TriggerWait";
 
 export const PartialUpdateRequest: core.serialization.Schema<
     serializers.PartialUpdateRequest.Raw,
@@ -10,11 +13,17 @@ export const PartialUpdateRequest: core.serialization.Schema<
 > = core.serialization.object({
     enabled: core.serialization.boolean().optional(),
     condition: core.serialization.lazy(() => serializers.EventCondition).optionalNullable(),
+    schedule: TriggerSchedule.optionalNullable(),
+    wait: TriggerWait.optionalNullable(),
+    rateLimit: TriggerRateLimit.optionalNullable(),
 });
 
 export declare namespace PartialUpdateRequest {
     export interface Raw {
         enabled?: boolean | null;
         condition?: (serializers.EventCondition.Raw | null | undefined) | null;
+        schedule?: (TriggerSchedule.Raw | null | undefined) | null;
+        wait?: (TriggerWait.Raw | null | undefined) | null;
+        rateLimit?: (TriggerRateLimit.Raw | null | undefined) | null;
     }
 }

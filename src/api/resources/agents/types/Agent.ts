@@ -9,6 +9,12 @@ export interface Agent {
     name: string;
     /** When the agent was created. */
     createdAt: Date;
+    /** When the agent was last changed, through `patch`, `updateCharterMode`, or a `patchVersionedSettings` write of a setting that isn't versioned on the agent. Staging or publishing a setting versioned on the agent (see `migrations.versionedEntityTypes`) doesn't move it, and neither does a change to the agent's charters, actions, knowledge, or other resources. Maven's own upkeep of the agent, such as recording its default app, does. */
+    updatedAt?: Date;
+    /** Who created the agent. Absent when no one was recorded. */
+    createdBy?: MavenAGI.ChangeAuthor;
+    /** Who last changed the agent, as `updatedAt` dates it. Absent when no one was recorded. */
+    updatedBy?: MavenAGI.ChangeAuthor;
     /** The environment of the agent. Default is `DEMO`. */
     environment: MavenAGI.AgentEnvironment;
     /** The agent's default timezone. This is used when a timezone is not set on a conversation. */
@@ -25,10 +31,12 @@ export interface Agent {
      * Shown in Agent Designer as "PII Redaction".
      */
     enabledPiiCategories: Set<MavenAGI.PiiCategory>;
+    /** Where the agent stands in Maven's platform migrations, one field per migration. */
+    migrations: MavenAGI.AgentMigrations;
     /**
      * Text shown to end users when the system encounters an error while generating a bot response message.
      *
-     * Omitted while `SYSTEM_FALLBACK_MESSAGE` is in `getVersionedEntityTypes`; read it through `getVersionedSettings`.
+     * Omitted while `SYSTEM_FALLBACK_MESSAGE` is in `migrations.versionedEntityTypes`; read it through `getVersionedSettings`, naming an agent variant.
      */
     systemFallbackMessage?: string;
     /** Agent prompting settings. */

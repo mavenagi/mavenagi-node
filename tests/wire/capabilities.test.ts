@@ -103,6 +103,30 @@ describe("CapabilitiesClient", () => {
             createdAt: "2024-01-15T09:30:00Z",
             updatedAt: "2024-01-15T09:30:00Z",
             status: "ACTIVE",
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
             functionBinding: {
                 functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
                 versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
@@ -236,6 +260,30 @@ describe("CapabilitiesClient", () => {
             createdAt: new Date("2024-01-15T09:30:00.000Z"),
             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             status: "ACTIVE",
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
         });
     });
 
@@ -472,6 +520,30 @@ describe("CapabilitiesClient", () => {
             createdAt: "2024-01-15T09:30:00Z",
             updatedAt: "2024-01-15T09:30:00Z",
             status: "ACTIVE",
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
             functionBinding: {
                 functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
                 versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
@@ -606,6 +678,30 @@ describe("CapabilitiesClient", () => {
             createdAt: new Date("2024-01-15T09:30:00.000Z"),
             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             status: "ACTIVE",
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
         });
     });
 
@@ -1137,6 +1233,30 @@ describe("CapabilitiesClient", () => {
                     createdAt: "2024-01-15T09:30:00Z",
                     updatedAt: "2024-01-15T09:30:00Z",
                     status: "ACTIVE",
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                 },
                 {
                     capabilityId: {
@@ -1152,6 +1272,30 @@ describe("CapabilitiesClient", () => {
                     createdAt: "2024-01-15T09:30:00Z",
                     updatedAt: "2024-01-15T09:30:00Z",
                     status: "ACTIVE",
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                 },
             ],
             number: 1,
@@ -1186,6 +1330,30 @@ describe("CapabilitiesClient", () => {
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "ACTIVE",
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                 },
                 {
                     capabilityId: {
@@ -1201,6 +1369,30 @@ describe("CapabilitiesClient", () => {
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "ACTIVE",
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                 },
             ],
             number: 1,

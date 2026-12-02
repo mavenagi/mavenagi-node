@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import * as serializers from "../../../index";
+import { ChangeAuthor } from "../../commons/types/ChangeAuthor";
 import { CharterType } from "../../commons/types/CharterType";
 import { EntityId } from "../../commons/types/EntityId";
 import { CharterChildrenExclusionPolicy } from "./CharterChildrenExclusionPolicy";
@@ -19,6 +20,8 @@ export const CharterSummary: core.serialization.ObjectSchema<serializers.Charter
         childrenExclusionPolicy: CharterChildrenExclusionPolicy.optional(),
         createdAt: core.serialization.date(),
         updatedAt: core.serialization.date(),
+        createdBy: ChangeAuthor.optional(),
+        updatedBy: ChangeAuthor.optional(),
     });
 
 export declare namespace CharterSummary {
@@ -32,5 +35,7 @@ export declare namespace CharterSummary {
         childrenExclusionPolicy?: CharterChildrenExclusionPolicy.Raw | null;
         createdAt: string;
         updatedAt: string;
+        createdBy?: ChangeAuthor.Raw | null;
+        updatedBy?: ChangeAuthor.Raw | null;
     }
 }

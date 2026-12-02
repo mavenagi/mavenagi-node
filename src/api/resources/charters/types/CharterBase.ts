@@ -3,7 +3,7 @@
 import type * as MavenAGI from "../../../index";
 
 export interface CharterBase {
-    /** Display name for this charter or group. */
+    /** Display name for this charter or group. At most 64 characters; a longer name is rejected with a 400. */
     name: string;
     /**
      * On a write request, the agent variant to stage the write in. On a response, it is set
@@ -16,12 +16,14 @@ export interface CharterBase {
      * names a variant is rejected. An unknown variant is a 404.
      */
     variantId?: MavenAGI.EntityIdWithoutAgent;
-    /** A plain text description of this charter. If not set, existing description is preserved if present. */
+    /** A plain text description of this charter, at most 1,024 characters. If not set, existing description is preserved if present. */
     description?: string;
     /**
      * Optional additional natural language instruction text when this
      * charter matches. Manuals concatenate with ancestor charter manuals
-     * before delivery.
+     * before delivery. Its length is limited, and a longer manual is
+     * rejected with a 400 whose message gives the limit; split longer
+     * instructions across charters.
      *
      * If not set, existing manual is preserved if present.
      *

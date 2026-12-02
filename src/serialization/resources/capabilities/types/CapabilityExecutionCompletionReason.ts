@@ -18,6 +18,7 @@ export const CapabilityExecutionCompletionReason: core.serialization.Schema<
     "OUTCOME_UNKNOWN",
     "APP_RETRYABLE",
     "APP_REJECTED",
+    "SUPPRESSED",
 ]);
 
 export declare namespace CapabilityExecutionCompletionReason {
@@ -31,5 +32,6 @@ export declare namespace CapabilityExecutionCompletionReason {
         | "FORBIDDEN"
         | "OUTCOME_UNKNOWN"
         | "APP_RETRYABLE"
-        | "APP_REJECTED";
+        | "APP_REJECTED"
+        | "SUPPRESSED";
 }

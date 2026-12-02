@@ -4,6 +4,11 @@ import type * as MavenAGI from "../../../index";
 
 export interface BotResponseMetadata {
     followupQuestions: string[];
+    /**
+     * The knowledge documents the answer's text cites, one per URL. A document without a URL is
+     * left out, so this is often empty. For every document the agent reviewed and used, read the
+     * `knowledge` item in the message's `logic`, which conversation `get` returns by default.
+     */
     sources: MavenAGI.Source[];
     /** The language of the message in ISO 639-1 code format */
     language?: string;

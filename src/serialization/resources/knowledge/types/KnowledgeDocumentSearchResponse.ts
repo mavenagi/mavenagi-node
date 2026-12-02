@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { ChangeAuthor } from "../../commons/types/ChangeAuthor";
 import { EntityId } from "../../commons/types/EntityId";
 import { LlmInclusionStatus } from "../../commons/types/LlmInclusionStatus";
 import { ScopedEntity } from "../../commons/types/ScopedEntity";
@@ -21,6 +22,8 @@ export const KnowledgeDocumentSearchResponse: core.serialization.ObjectSchema<
         knowledgeBaseLlmInclusionStatus: LlmInclusionStatus,
         createdAt: core.serialization.date(),
         updatedAt: core.serialization.date(),
+        createdBy: ChangeAuthor.optional(),
+        updatedBy: ChangeAuthor.optional(),
         relevantEntities: core.serialization.list(ScopedEntity),
     })
     .extend(BaseKnowledgeDocument);
@@ -35,6 +38,8 @@ export declare namespace KnowledgeDocumentSearchResponse {
         knowledgeBaseLlmInclusionStatus: LlmInclusionStatus.Raw;
         createdAt: string;
         updatedAt: string;
+        createdBy?: ChangeAuthor.Raw | null;
+        updatedBy?: ChangeAuthor.Raw | null;
         relevantEntities: ScopedEntity.Raw[];
     }
 }

@@ -14,6 +14,8 @@ export const EventTriggerResponse: core.serialization.ObjectSchema<
     .object({
         triggerId: EntityId,
         enabled: core.serialization.boolean(),
+        nextFireAt: core.serialization.date().optional(),
+        timingActive: core.serialization.boolean().optional(),
     })
     .extend(EventTriggerBase)
     .extend(CapabilityBase);
@@ -22,5 +24,7 @@ export declare namespace EventTriggerResponse {
     export interface Raw extends EventTriggerBase.Raw, CapabilityBase.Raw {
         triggerId: EntityId.Raw;
         enabled: boolean;
+        nextFireAt?: string | null;
+        timingActive?: boolean | null;
     }
 }

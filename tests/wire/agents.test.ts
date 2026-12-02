@@ -29,9 +29,35 @@ describe("AgentsClient", () => {
                     },
                     name: "name",
                     createdAt: "2024-01-15T09:30:00Z",
+                    updatedAt: "2024-01-15T09:30:00Z",
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                     environment: "DEMO",
                     defaultTimezone: "defaultTimezone",
                     enabledPiiCategories: ["Name"],
+                    migrations: { charterMode: true, versionedEntityTypes: ["AGENT"] },
                     systemFallbackMessage: "systemFallbackMessage",
                     prompting: {
                         persona: "CASUAL_BUDDY",
@@ -52,9 +78,35 @@ describe("AgentsClient", () => {
                     },
                     name: "name",
                     createdAt: "2024-01-15T09:30:00Z",
+                    updatedAt: "2024-01-15T09:30:00Z",
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                     environment: "DEMO",
                     defaultTimezone: "defaultTimezone",
                     enabledPiiCategories: ["Name"],
+                    migrations: { charterMode: true, versionedEntityTypes: ["AGENT"] },
                     systemFallbackMessage: "systemFallbackMessage",
                     prompting: {
                         persona: "CASUAL_BUDDY",
@@ -94,9 +146,38 @@ describe("AgentsClient", () => {
                     },
                     name: "name",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                     environment: "DEMO",
                     defaultTimezone: "defaultTimezone",
                     enabledPiiCategories: new Set(["Name"]),
+                    migrations: {
+                        charterMode: true,
+                        versionedEntityTypes: ["AGENT"],
+                    },
                     systemFallbackMessage: "systemFallbackMessage",
                     prompting: {
                         persona: "CASUAL_BUDDY",
@@ -121,9 +202,38 @@ describe("AgentsClient", () => {
                     },
                     name: "name",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                     environment: "DEMO",
                     defaultTimezone: "defaultTimezone",
                     enabledPiiCategories: new Set(["Name"]),
+                    migrations: {
+                        charterMode: true,
+                        versionedEntityTypes: ["AGENT"],
+                    },
                     systemFallbackMessage: "systemFallbackMessage",
                     prompting: {
                         persona: "CASUAL_BUDDY",
@@ -309,9 +419,35 @@ describe("AgentsClient", () => {
                 },
                 name: "name",
                 createdAt: "2024-01-15T09:30:00Z",
+                updatedAt: "2024-01-15T09:30:00Z",
+                createdBy: {
+                    mavenUserId: {
+                        level: "AGENT",
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    name: "name",
+                    actingAppId: "actingAppId",
+                },
+                updatedBy: {
+                    mavenUserId: {
+                        level: "AGENT",
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    name: "name",
+                    actingAppId: "actingAppId",
+                },
                 environment: "DEMO",
                 defaultTimezone: "defaultTimezone",
                 enabledPiiCategories: ["Name"],
+                migrations: { charterMode: true, versionedEntityTypes: ["AGENT"] },
                 systemFallbackMessage: "systemFallbackMessage",
                 prompting: {
                     persona: "CASUAL_BUDDY",
@@ -332,9 +468,35 @@ describe("AgentsClient", () => {
                 },
                 name: "name",
                 createdAt: "2024-01-15T09:30:00Z",
+                updatedAt: "2024-01-15T09:30:00Z",
+                createdBy: {
+                    mavenUserId: {
+                        level: "AGENT",
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    name: "name",
+                    actingAppId: "actingAppId",
+                },
+                updatedBy: {
+                    mavenUserId: {
+                        level: "AGENT",
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    name: "name",
+                    actingAppId: "actingAppId",
+                },
                 environment: "DEMO",
                 defaultTimezone: "defaultTimezone",
                 enabledPiiCategories: ["Name"],
+                migrations: { charterMode: true, versionedEntityTypes: ["AGENT"] },
                 systemFallbackMessage: "systemFallbackMessage",
                 prompting: {
                     persona: "CASUAL_BUDDY",
@@ -367,9 +529,38 @@ describe("AgentsClient", () => {
                 },
                 name: "name",
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                createdBy: {
+                    mavenUserId: {
+                        level: "AGENT",
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    name: "name",
+                    actingAppId: "actingAppId",
+                },
+                updatedBy: {
+                    mavenUserId: {
+                        level: "AGENT",
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    name: "name",
+                    actingAppId: "actingAppId",
+                },
                 environment: "DEMO",
                 defaultTimezone: "defaultTimezone",
                 enabledPiiCategories: new Set(["Name"]),
+                migrations: {
+                    charterMode: true,
+                    versionedEntityTypes: ["AGENT"],
+                },
                 systemFallbackMessage: "systemFallbackMessage",
                 prompting: {
                     persona: "CASUAL_BUDDY",
@@ -394,9 +585,38 @@ describe("AgentsClient", () => {
                 },
                 name: "name",
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                createdBy: {
+                    mavenUserId: {
+                        level: "AGENT",
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    name: "name",
+                    actingAppId: "actingAppId",
+                },
+                updatedBy: {
+                    mavenUserId: {
+                        level: "AGENT",
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    name: "name",
+                    actingAppId: "actingAppId",
+                },
                 environment: "DEMO",
                 defaultTimezone: "defaultTimezone",
                 enabledPiiCategories: new Set(["Name"]),
+                migrations: {
+                    charterMode: true,
+                    versionedEntityTypes: ["AGENT"],
+                },
                 systemFallbackMessage: "systemFallbackMessage",
                 prompting: {
                     persona: "CASUAL_BUDDY",
@@ -571,9 +791,35 @@ describe("AgentsClient", () => {
             },
             name: "name",
             createdAt: "2024-01-15T09:30:00Z",
+            updatedAt: "2024-01-15T09:30:00Z",
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
             environment: "DEMO",
             defaultTimezone: "defaultTimezone",
             enabledPiiCategories: ["Name"],
+            migrations: { charterMode: true, versionedEntityTypes: ["AGENT"] },
             systemFallbackMessage: "systemFallbackMessage",
             prompting: {
                 persona: "CASUAL_BUDDY",
@@ -608,9 +854,38 @@ describe("AgentsClient", () => {
             },
             name: "name",
             createdAt: new Date("2024-01-15T09:30:00.000Z"),
+            updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
             environment: "DEMO",
             defaultTimezone: "defaultTimezone",
             enabledPiiCategories: new Set(["Name"]),
+            migrations: {
+                charterMode: true,
+                versionedEntityTypes: ["AGENT"],
+            },
             systemFallbackMessage: "systemFallbackMessage",
             prompting: {
                 persona: "CASUAL_BUDDY",
@@ -804,9 +1079,35 @@ describe("AgentsClient", () => {
             },
             name: "name",
             createdAt: "2024-01-15T09:30:00Z",
+            updatedAt: "2024-01-15T09:30:00Z",
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
             environment: "DEMO",
             defaultTimezone: "defaultTimezone",
             enabledPiiCategories: ["Name"],
+            migrations: { charterMode: true, versionedEntityTypes: ["AGENT"] },
             systemFallbackMessage: "systemFallbackMessage",
             prompting: {
                 persona: "CASUAL_BUDDY",
@@ -837,9 +1138,38 @@ describe("AgentsClient", () => {
             },
             name: "name",
             createdAt: new Date("2024-01-15T09:30:00.000Z"),
+            updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
             environment: "DEMO",
             defaultTimezone: "defaultTimezone",
             enabledPiiCategories: new Set(["Name"]),
+            migrations: {
+                charterMode: true,
+                versionedEntityTypes: ["AGENT"],
+            },
             systemFallbackMessage: "systemFallbackMessage",
             prompting: {
                 persona: "CASUAL_BUDDY",
@@ -1013,9 +1343,35 @@ describe("AgentsClient", () => {
             },
             name: "name",
             createdAt: "2024-01-15T09:30:00Z",
+            updatedAt: "2024-01-15T09:30:00Z",
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
             environment: "DEMO",
             defaultTimezone: "defaultTimezone",
             enabledPiiCategories: ["Name"],
+            migrations: { charterMode: true, versionedEntityTypes: ["AGENT"] },
             systemFallbackMessage: "systemFallbackMessage",
             prompting: {
                 persona: "CASUAL_BUDDY",
@@ -1047,9 +1403,38 @@ describe("AgentsClient", () => {
             },
             name: "name",
             createdAt: new Date("2024-01-15T09:30:00.000Z"),
+            updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
             environment: "DEMO",
             defaultTimezone: "defaultTimezone",
             enabledPiiCategories: new Set(["Name"]),
+            migrations: {
+                charterMode: true,
+                versionedEntityTypes: ["AGENT"],
+            },
             systemFallbackMessage: "systemFallbackMessage",
             prompting: {
                 persona: "CASUAL_BUDDY",
@@ -1361,6 +1746,346 @@ describe("AgentsClient", () => {
 
         await expect(async () => {
             return await client.agents.delete("organizationReferenceId", "agentReferenceId");
+        }).rejects.toThrow(MavenAGI.ServerError);
+    });
+
+    test("getVersionedSettings (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            systemFallbackMessage: "systemFallbackMessage",
+            contentSafetyViolationResponsePromptText: "contentSafetyViolationResponsePromptText",
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v1/organizations/organizationReferenceId/agents/agentReferenceId/versioned-settings")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.agents.getVersionedSettings("organizationReferenceId", "agentReferenceId");
+        expect(response).toEqual({
+            systemFallbackMessage: "systemFallbackMessage",
+            contentSafetyViolationResponsePromptText: "contentSafetyViolationResponsePromptText",
+        });
+    });
+
+    test("getVersionedSettings (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/organizations/organizationReferenceId/agents/agentReferenceId/versioned-settings")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.getVersionedSettings("organizationReferenceId", "agentReferenceId");
+        }).rejects.toThrow(MavenAGI.NotFoundError);
+    });
+
+    test("getVersionedSettings (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/organizations/organizationReferenceId/agents/agentReferenceId/versioned-settings")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.getVersionedSettings("organizationReferenceId", "agentReferenceId");
+        }).rejects.toThrow(MavenAGI.BadRequestError);
+    });
+
+    test("getVersionedSettings (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/organizations/organizationReferenceId/agents/agentReferenceId/versioned-settings")
+            .respondWith()
+            .statusCode(413)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.getVersionedSettings("organizationReferenceId", "agentReferenceId");
+        }).rejects.toThrow(MavenAGI.PayloadTooLargeError);
+    });
+
+    test("getVersionedSettings (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/organizations/organizationReferenceId/agents/agentReferenceId/versioned-settings")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.getVersionedSettings("organizationReferenceId", "agentReferenceId");
+        }).rejects.toThrow(MavenAGI.TooManyRequestsError);
+    });
+
+    test("getVersionedSettings (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/organizations/organizationReferenceId/agents/agentReferenceId/versioned-settings")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.getVersionedSettings("organizationReferenceId", "agentReferenceId");
+        }).rejects.toThrow(MavenAGI.ServerError);
+    });
+
+    test("patchVersionedSettings (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            systemFallbackMessage: "systemFallbackMessage",
+            contentSafetyViolationResponsePromptText: "contentSafetyViolationResponsePromptText",
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/v1/organizations/organizationReferenceId/agents/agentReferenceId/versioned-settings")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.agents.patchVersionedSettings("organizationReferenceId", "agentReferenceId");
+        expect(response).toEqual({
+            systemFallbackMessage: "systemFallbackMessage",
+            contentSafetyViolationResponsePromptText: "contentSafetyViolationResponsePromptText",
+        });
+    });
+
+    test("patchVersionedSettings (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .patch("/v1/organizations/organizationReferenceId/agents/agentReferenceId/versioned-settings")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.patchVersionedSettings("organizationReferenceId", "agentReferenceId");
+        }).rejects.toThrow(MavenAGI.NotFoundError);
+    });
+
+    test("patchVersionedSettings (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .patch("/v1/organizations/organizationReferenceId/agents/agentReferenceId/versioned-settings")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.patchVersionedSettings("organizationReferenceId", "agentReferenceId");
+        }).rejects.toThrow(MavenAGI.BadRequestError);
+    });
+
+    test("patchVersionedSettings (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .patch("/v1/organizations/organizationReferenceId/agents/agentReferenceId/versioned-settings")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(413)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.patchVersionedSettings("organizationReferenceId", "agentReferenceId");
+        }).rejects.toThrow(MavenAGI.PayloadTooLargeError);
+    });
+
+    test("patchVersionedSettings (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .patch("/v1/organizations/organizationReferenceId/agents/agentReferenceId/versioned-settings")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.patchVersionedSettings("organizationReferenceId", "agentReferenceId");
+        }).rejects.toThrow(MavenAGI.TooManyRequestsError);
+    });
+
+    test("patchVersionedSettings (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .patch("/v1/organizations/organizationReferenceId/agents/agentReferenceId/versioned-settings")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.patchVersionedSettings("organizationReferenceId", "agentReferenceId");
         }).rejects.toThrow(MavenAGI.ServerError);
     });
 });

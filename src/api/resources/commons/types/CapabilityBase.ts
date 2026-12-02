@@ -23,4 +23,8 @@ export interface CapabilityBase {
     updatedAt: Date;
     /** Whether the agent uses this capability, and whether it still exists. */
     status: MavenAGI.CapabilityStatus;
+    /** Who created the capability. For an intelligent field, who wrote the version this response reads. Absent when no one was recorded. */
+    createdBy?: MavenAGI.ChangeAuthor;
+    /** Who last changed the capability, as `updatedAt` dates it. For an intelligent field, who last changed this version. Absent when no one was recorded. */
+    updatedBy?: MavenAGI.ChangeAuthor;
 }

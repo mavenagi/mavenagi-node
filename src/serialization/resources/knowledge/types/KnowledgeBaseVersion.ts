@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { ChangeAuthor } from "../../commons/types/ChangeAuthor";
 import { EntityId } from "../../commons/types/EntityId";
 import { KnowledgeBaseDocumentDeltas } from "./KnowledgeBaseDocumentDeltas";
 import { KnowledgeBaseIndexingProgressState } from "./KnowledgeBaseIndexingProgressState";
@@ -20,6 +21,8 @@ export const KnowledgeBaseVersion: core.serialization.ObjectSchema<
         errorMessage: core.serialization.string().optional(),
         createdAt: core.serialization.date(),
         updatedAt: core.serialization.date(),
+        createdBy: ChangeAuthor.optional(),
+        updatedBy: ChangeAuthor.optional(),
         indexingState: KnowledgeBaseIndexingProgressState.optional(),
         progress: KnowledgeBaseVersionProgress.optional(),
         documentDeltas: KnowledgeBaseDocumentDeltas.optional(),
@@ -33,6 +36,8 @@ export declare namespace KnowledgeBaseVersion {
         errorMessage?: string | null;
         createdAt: string;
         updatedAt: string;
+        createdBy?: ChangeAuthor.Raw | null;
+        updatedBy?: ChangeAuthor.Raw | null;
         indexingState?: KnowledgeBaseIndexingProgressState.Raw | null;
         progress?: KnowledgeBaseVersionProgress.Raw | null;
         documentDeltas?: KnowledgeBaseDocumentDeltas.Raw | null;

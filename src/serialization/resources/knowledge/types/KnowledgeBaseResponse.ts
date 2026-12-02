@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { ChangeAuthor } from "../../commons/types/ChangeAuthor";
 import { EntityId } from "../../commons/types/EntityId";
 import { LlmInclusionStatus } from "../../commons/types/LlmInclusionStatus";
 import { KnowledgeBaseIndexingProgressState } from "./KnowledgeBaseIndexingProgressState";
@@ -19,6 +20,8 @@ export const KnowledgeBaseResponse: core.serialization.ObjectSchema<
     .object({
         createdAt: core.serialization.date(),
         updatedAt: core.serialization.date(),
+        createdBy: ChangeAuthor.optional(),
+        updatedBy: ChangeAuthor.optional(),
         knowledgeBaseId: EntityId,
         activeVersionId: EntityId.optional(),
         mostRecentVersionStatus: KnowledgeBaseVersionStatus,
@@ -39,6 +42,8 @@ export declare namespace KnowledgeBaseResponse {
     export interface Raw extends KnowledgeBaseProperties.Raw {
         createdAt: string;
         updatedAt: string;
+        createdBy?: ChangeAuthor.Raw | null;
+        updatedBy?: ChangeAuthor.Raw | null;
         knowledgeBaseId: EntityId.Raw;
         activeVersionId?: EntityId.Raw | null;
         mostRecentVersionStatus: KnowledgeBaseVersionStatus.Raw;

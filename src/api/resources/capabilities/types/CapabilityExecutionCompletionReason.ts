@@ -34,6 +34,10 @@ export const CapabilityExecutionCompletionReason = {
     /**
      * The app reported a failure and did not ask for it to be run again. */
     AppRejected: "APP_REJECTED",
+    /**
+     * Not sent, on purpose: the trigger's `rateLimit` was reached, or a scheduled fire came due
+     * while the previous fire was still being delivered. Never retried. In development. */
+    Suppressed: "SUPPRESSED",
 } as const;
 export type CapabilityExecutionCompletionReason =
     | (typeof CapabilityExecutionCompletionReason)[keyof typeof CapabilityExecutionCompletionReason]

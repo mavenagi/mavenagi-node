@@ -5,4 +5,12 @@ import type * as MavenAGI from "../../../index";
 export interface Organization extends MavenAGI.BaseOrganization {
     /** ID that uniquely identifies this organization */
     organizationId: MavenAGI.EntityIdBase;
+    /** When the organization was created. */
+    createdAt?: Date;
+    /** When the organization was last changed, through `create` or `patch`. Maven's own upkeep of the organization, such as linking it to its sign-in provider, also moves it. */
+    updatedAt?: Date;
+    /** Who created the organization. Absent when no one was recorded. */
+    createdBy?: MavenAGI.ChangeAuthor;
+    /** Who last changed the organization, as `updatedAt` dates it. Absent when no one was recorded. */
+    updatedBy?: MavenAGI.ChangeAuthor;
 }

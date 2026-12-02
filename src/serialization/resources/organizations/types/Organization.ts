@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { ChangeAuthor } from "../../commons/types/ChangeAuthor";
 import { EntityIdBase } from "../../commons/types/EntityIdBase";
 import { BaseOrganization } from "./BaseOrganization";
 
@@ -10,11 +11,19 @@ export const Organization: core.serialization.ObjectSchema<serializers.Organizat
     core.serialization
         .object({
             organizationId: EntityIdBase,
+            createdAt: core.serialization.date().optional(),
+            updatedAt: core.serialization.date().optional(),
+            createdBy: ChangeAuthor.optional(),
+            updatedBy: ChangeAuthor.optional(),
         })
         .extend(BaseOrganization);
 
 export declare namespace Organization {
     export interface Raw extends BaseOrganization.Raw {
         organizationId: EntityIdBase.Raw;
+        createdAt?: string | null;
+        updatedAt?: string | null;
+        createdBy?: ChangeAuthor.Raw | null;
+        updatedBy?: ChangeAuthor.Raw | null;
     }
 }

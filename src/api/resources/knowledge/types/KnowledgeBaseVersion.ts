@@ -51,6 +51,10 @@ export interface KnowledgeBaseVersion extends MavenAGI.KnowledgeBaseVersionReque
     createdAt: Date;
     /** The date and time the knowledge base version was last updated. */
     updatedAt: Date;
+    /** Who started the knowledge base version. Absent when no one was recorded. */
+    createdBy?: MavenAGI.ChangeAuthor;
+    /** Who last changed the knowledge base version, as `updatedAt` dates it, including Maven's own changes such as marking it superseded by a newer version. Absent when no one was recorded. */
+    updatedBy?: MavenAGI.ChangeAuthor;
     /** The indexing status of the knowledge base version. */
     indexingState?: MavenAGI.KnowledgeBaseIndexingProgressState;
     /**

@@ -3,7 +3,13 @@
 import type * as MavenAGI from "../../../index";
 
 export interface ConversationAnalyticsRequest {
-    /** Optional filter applied to refine the conversation data before processing. */
+    /**
+     * Optional filter applied to refine the conversation data before processing.
+     *
+     * The filter's defaults apply even when it is omitted: simulations and conversations that
+     * aren't eligible for billing are left out. To count every conversation, set
+     * `simulationFilter` to `ALL` and list every billing status in `billable`.
+     */
     conversationFilter?: MavenAGI.ConversationFilter;
     /**
      * IANA timezone identifier (e.g., "America/Los_Angeles").

@@ -18,11 +18,11 @@ import type * as MavenAGI from "../../../../index";
 export interface CharterPatchRequest {
     /** The App ID of the charter to update. If not provided, the ID of the calling app will be used. */
     appId?: string;
-    /** The display name of the charter. */
+    /** The display name of the charter. At most 64 characters. */
     name?: string;
-    /** A plain text description. Omit to leave unchanged. */
+    /** A plain text description, at most 1,024 characters. Omit to leave unchanged. */
     description?: string;
-    /** The instruction text. Omit to leave unchanged. */
+    /** The instruction text. Its length is limited; a longer manual is rejected with a 400 whose message gives the limit. Omit to leave unchanged. */
     manual?: string;
     /**
      * Move this charter to a new parent. Omit to leave the current parent unchanged.
@@ -38,7 +38,10 @@ export interface CharterPatchRequest {
      * wildcard, removing the rule. Omit to leave unchanged.
      */
     precondition?: MavenAGI.Precondition | null;
-    /** The lifecycle status of this charter. */
+    /**
+     * The lifecycle status of this charter. A change to `ACTIVE` is rejected with a 400 once the
+     * agent has reached its limit of `ACTIVE` charters.
+     */
     status?: MavenAGI.CharterStatus;
     /**
      * Whether this charter's children mutually exclude each other.

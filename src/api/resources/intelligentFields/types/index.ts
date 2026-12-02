@@ -2,6 +2,8 @@ export * from "./EnumOption";
 export * from "./IntelligentFieldBase";
 export * from "./IntelligentFieldCore";
 export * from "./IntelligentFieldDetailResponse";
+export * from "./IntelligentFieldEdit";
+export * from "./IntelligentFieldPayload";
 export * from "./IntelligentFieldRequest";
 export * from "./IntelligentFieldResponse";
 export * from "./IntelligentFieldType";

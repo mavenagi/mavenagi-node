@@ -40,6 +40,12 @@ export class ChartersClient {
      * pick only the highest ranked (lowest numerical value) leaf to include in
      * the round. userRank may have gaps.
      *
+     * A charter saved as `ACTIVE` applies to the agent's conversations from its next reply. Create a new
+     * charter `INACTIVE` and activate it with `patch` once its manual, precondition and references are
+     * complete. An agent has a limit on how many charters can be `ACTIVE` at once. A change into `ACTIVE`
+     * past that limit is rejected with a 400 whose message gives the limit; charters that are already
+     * `ACTIVE` stay editable. `childrenExclusionPolicy` is not part of this request; set it with `patch`.
+     *
      * <Note>**Required permission:** `edit:agents`</Note>
      *
      * @param {MavenAGI.CharterRequest} request
@@ -677,7 +683,8 @@ export class ChartersClient {
      * referenced action IDs and knowledge base IDs to find charters that make
      * specific context items available.
      *
-     * Returns both ACTIVE and INACTIVE charters (DELETED charters are excluded).
+     * Returns both ACTIVE and INACTIVE charters (DELETED charters are excluded). Each result is a
+     * summary without `description`, `manual`, `references` or `userRank`; read those with `get`.
      *
      * Results are ordered by the `sort` field (defaults to CreatedAt). Use `sortDesc`
      * to control direction (defaults to descending). An empty filter list is

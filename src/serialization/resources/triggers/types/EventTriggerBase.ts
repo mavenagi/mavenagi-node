@@ -4,6 +4,9 @@ import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import * as serializers from "../../../index";
 import { EventTriggerType } from "../../commons/types/EventTriggerType";
+import { TriggerRateLimit } from "./TriggerRateLimit";
+import { TriggerSchedule } from "./TriggerSchedule";
+import { TriggerWait } from "./TriggerWait";
 
 export const EventTriggerBase: core.serialization.ObjectSchema<
     serializers.EventTriggerBase.Raw,
@@ -11,11 +14,17 @@ export const EventTriggerBase: core.serialization.ObjectSchema<
 > = core.serialization.object({
     type: EventTriggerType,
     condition: core.serialization.lazy(() => serializers.EventCondition).optional(),
+    schedule: TriggerSchedule.optional(),
+    wait: TriggerWait.optional(),
+    rateLimit: TriggerRateLimit.optional(),
 });
 
 export declare namespace EventTriggerBase {
     export interface Raw {
         type: EventTriggerType.Raw;
         condition?: serializers.EventCondition.Raw | null;
+        schedule?: TriggerSchedule.Raw | null;
+        wait?: TriggerWait.Raw | null;
+        rateLimit?: TriggerRateLimit.Raw | null;
     }
 }

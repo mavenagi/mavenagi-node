@@ -13,4 +13,10 @@ export interface PartialUpdateRequest {
     enabled?: boolean;
     /** Narrows which events fire this trigger. Omitted leaves the current condition alone; an explicit null removes it, so the trigger fires for every event again. */
     condition?: MavenAGI.EventCondition | null;
+    /** Fires the trigger on a timer instead of on events. Omitted leaves the schedule alone; an explicit null removes it. Setting a different schedule resets its fire count; sending the same one keeps it. Changing `spec`, `endAt` or `maxFires` counts as a new schedule and restarts the count. */
+    schedule?: MavenAGI.TriggerSchedule | null;
+    /** Fires the trigger some time after its event instead of immediately. Omitted leaves the wait alone; an explicit null removes it. */
+    wait?: MavenAGI.TriggerWait | null;
+    /** Caps how often the trigger is delivered. Omitted leaves the rate limit alone; an explicit null removes it. */
+    rateLimit?: MavenAGI.TriggerRateLimit | null;
 }

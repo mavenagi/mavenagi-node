@@ -9,9 +9,17 @@ import type * as MavenAGI from "../../../index";
  * the ID of the intelligent field (<referenceId, appId>).  Available
  * operators and the corresponding types of the RHS depends on the
  * validationType of the intelligent field.
+ *
+ * The field must be active and must have entityType `CONVERSATION`. A
+ * precondition that names an `AGENT_USER` field is rejected, because a
+ * user field has no value on a conversation.
  */
 export interface IntelligentFieldPrecondition {
-    /** The ID of the intelligent field. */
+    /**
+     * The ID of the intelligent field. It must be an active field with entityType `CONVERSATION`.
+     * `appId` is the app that created the field (for example `agent-designer` for a field made in
+     * Agent Designer); a field that doesn't exist under that app is rejected with a 404.
+     */
     fieldIdWithoutAgent: MavenAGI.EntityIdWithoutAgent;
     /** The condition to evaluate against the field's value. */
     fieldCondition: MavenAGI.FieldCondition;

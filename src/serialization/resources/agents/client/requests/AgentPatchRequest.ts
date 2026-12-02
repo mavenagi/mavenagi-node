@@ -7,6 +7,7 @@ import { EntityIdWithoutAgent } from "../../../commons/types/EntityIdWithoutAgen
 import { LlmPersona } from "../../../commons/types/LlmPersona";
 import { PiiCategory } from "../../../commons/types/PiiCategory";
 import { AgentEnvironment } from "../../types/AgentEnvironment";
+import { AgentMigrationsPatch } from "../../types/AgentMigrationsPatch";
 
 export const AgentPatchRequest: core.serialization.Schema<
     serializers.AgentPatchRequest.Raw,
@@ -16,6 +17,7 @@ export const AgentPatchRequest: core.serialization.Schema<
     environment: AgentEnvironment.optional(),
     defaultTimezone: core.serialization.string().optional(),
     enabledPiiCategories: core.serialization.set(PiiCategory).optional(),
+    migrations: AgentMigrationsPatch.optional(),
     systemFallbackMessage: core.serialization.string().optionalNullable(),
     persona: LlmPersona.optional(),
     additionalPromptText: core.serialization.string().optionalNullable(),
@@ -31,6 +33,7 @@ export declare namespace AgentPatchRequest {
         environment?: AgentEnvironment.Raw | null;
         defaultTimezone?: string | null;
         enabledPiiCategories?: PiiCategory.Raw[] | null;
+        migrations?: AgentMigrationsPatch.Raw | null;
         systemFallbackMessage?: (string | null | undefined) | null;
         persona?: LlmPersona.Raw | null;
         additionalPromptText?: (string | null | undefined) | null;

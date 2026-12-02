@@ -602,6 +602,64 @@ describe("AppDirectoryClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { settings: { key: "value" } };
+        const rawResponseBody = {
+            installed: "INSTALLED",
+            settings: { key: "value" },
+            installationInstructions: "installationInstructions",
+            instructions: "instructions",
+            previewUrl: "previewUrl",
+            links: [
+                { title: "title", description: "description", url: "url" },
+                { title: "title", description: "description", url: "url" },
+            ],
+            settingsSchema: [
+                {
+                    type: "text",
+                    defaultValue: "defaultValue",
+                    validation: { pattern: "pattern", errorMessage: "errorMessage" },
+                    validations: [
+                        { pattern: "pattern", errorMessage: "errorMessage" },
+                        { pattern: "pattern", errorMessage: "errorMessage" },
+                    ],
+                    key: "key",
+                    displayName: "displayName",
+                    description: "description",
+                    visibility: "VISIBLE",
+                    required: true,
+                },
+                {
+                    type: "text",
+                    defaultValue: "defaultValue",
+                    validation: { pattern: "pattern", errorMessage: "errorMessage" },
+                    validations: [
+                        { pattern: "pattern", errorMessage: "errorMessage" },
+                        { pattern: "pattern", errorMessage: "errorMessage" },
+                    ],
+                    key: "key",
+                    displayName: "displayName",
+                    description: "description",
+                    visibility: "VISIBLE",
+                    required: true,
+                },
+            ],
+            id: "id",
+            name: "name",
+            developerOrganizationId: "developerOrganizationId",
+            creator: {
+                organizationId: "organizationId",
+                name: "name",
+                website: "website",
+                email: "email",
+                phone: "phone",
+            },
+            visibility: "IN_DEVELOPMENT",
+            description: "description",
+            shortDescription: "shortDescription",
+            logoUrl: "logoUrl",
+            categories: ["COMMUNICATION", "COMMUNICATION"],
+            capabilities: ["ACTIONS", "ACTIONS"],
+            isAgentApp: true,
+        };
 
         server
             .mockEndpoint()
@@ -609,6 +667,7 @@ describe("AppDirectoryClient", () => {
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
+            .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.appDirectory.install("appId", {
@@ -616,7 +675,92 @@ describe("AppDirectoryClient", () => {
                 key: "value",
             },
         });
-        expect(response).toEqual(undefined);
+        expect(response).toEqual({
+            installed: "INSTALLED",
+            settings: {
+                key: "value",
+            },
+            installationInstructions: "installationInstructions",
+            instructions: "instructions",
+            previewUrl: "previewUrl",
+            links: [
+                {
+                    title: "title",
+                    description: "description",
+                    url: "url",
+                },
+                {
+                    title: "title",
+                    description: "description",
+                    url: "url",
+                },
+            ],
+            settingsSchema: [
+                {
+                    type: "text",
+                    defaultValue: "defaultValue",
+                    validation: {
+                        pattern: "pattern",
+                        errorMessage: "errorMessage",
+                    },
+                    validations: [
+                        {
+                            pattern: "pattern",
+                            errorMessage: "errorMessage",
+                        },
+                        {
+                            pattern: "pattern",
+                            errorMessage: "errorMessage",
+                        },
+                    ],
+                    key: "key",
+                    displayName: "displayName",
+                    description: "description",
+                    visibility: "VISIBLE",
+                    required: true,
+                },
+                {
+                    type: "text",
+                    defaultValue: "defaultValue",
+                    validation: {
+                        pattern: "pattern",
+                        errorMessage: "errorMessage",
+                    },
+                    validations: [
+                        {
+                            pattern: "pattern",
+                            errorMessage: "errorMessage",
+                        },
+                        {
+                            pattern: "pattern",
+                            errorMessage: "errorMessage",
+                        },
+                    ],
+                    key: "key",
+                    displayName: "displayName",
+                    description: "description",
+                    visibility: "VISIBLE",
+                    required: true,
+                },
+            ],
+            id: "id",
+            name: "name",
+            developerOrganizationId: "developerOrganizationId",
+            creator: {
+                organizationId: "organizationId",
+                name: "name",
+                website: "website",
+                email: "email",
+                phone: "phone",
+            },
+            visibility: "IN_DEVELOPMENT",
+            description: "description",
+            shortDescription: "shortDescription",
+            logoUrl: "logoUrl",
+            categories: ["COMMUNICATION", "COMMUNICATION"],
+            capabilities: ["ACTIONS", "ACTIONS"],
+            isAgentApp: true,
+        });
     });
 
     test("install (2)", async () => {

@@ -20,7 +20,9 @@ export const SystemEventName: core.serialization.Schema<serializers.SystemEventN
         "CONVERSATION_CLOSED",
         "BOT_REPLY_CREATED",
         "USER_MESSAGE_CREATED",
+        "TRIGGER_SCHEDULE_FIRED",
         "INTELLIGENT_FIELD_VALUE_CHANGED",
+        "AGENT_CREATED",
     ]);
 
 export declare namespace SystemEventName {
@@ -39,5 +41,7 @@ export declare namespace SystemEventName {
         | "CONVERSATION_CLOSED"
         | "BOT_REPLY_CREATED"
         | "USER_MESSAGE_CREATED"
-        | "INTELLIGENT_FIELD_VALUE_CHANGED";
+        | "TRIGGER_SCHEDULE_FIRED"
+        | "INTELLIGENT_FIELD_VALUE_CHANGED"
+        | "AGENT_CREATED";
 }

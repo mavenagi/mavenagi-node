@@ -4,6 +4,7 @@ import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { CapabilityStatus } from "./CapabilityStatus";
+import { ChangeAuthor } from "./ChangeAuthor";
 
 export const CapabilityBase: core.serialization.ObjectSchema<serializers.CapabilityBase.Raw, MavenAGI.CapabilityBase> =
     core.serialization.object({
@@ -12,6 +13,8 @@ export const CapabilityBase: core.serialization.ObjectSchema<serializers.Capabil
         createdAt: core.serialization.date(),
         updatedAt: core.serialization.date(),
         status: CapabilityStatus,
+        createdBy: ChangeAuthor.optional(),
+        updatedBy: ChangeAuthor.optional(),
     });
 
 export declare namespace CapabilityBase {
@@ -21,5 +24,7 @@ export declare namespace CapabilityBase {
         createdAt: string;
         updatedAt: string;
         status: CapabilityStatus.Raw;
+        createdBy?: ChangeAuthor.Raw | null;
+        updatedBy?: ChangeAuthor.Raw | null;
     }
 }

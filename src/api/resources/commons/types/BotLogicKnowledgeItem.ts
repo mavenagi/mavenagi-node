@@ -3,6 +3,8 @@
 import type * as MavenAGI from "../../../index";
 
 export interface BotLogicKnowledgeItem {
+    /** The knowledge documents the agent retrieved and reviewed for this response. */
     knowledgeReviewed: MavenAGI.BotLogicKnowledgeDetail[];
+    /** The knowledge documents the response text cites, whether or not they have a URL. */
     knowledgeUtilized: MavenAGI.BotLogicKnowledgeDetail[];
 }

@@ -24,4 +24,25 @@ export interface EventTriggerBase {
      * Shown in Agent Designer as "When".
      */
     condition?: MavenAGI.EventCondition;
+    /**
+     * Fires the trigger on a timer instead of on events. A scheduled trigger rejects
+     * `condition` and `wait`, since the schedule decides when it fires. Each fire saves a
+     * `TRIGGER_SCHEDULE_FIRED` system event referencing this trigger, and the trigger receives
+     * that event.
+     *
+     * Only allowed on `EVENT_CREATED`.
+     */
+    schedule?: MavenAGI.TriggerSchedule;
+    /**
+     * Fires the trigger some time after a matching event instead of immediately. Only allowed
+     * on `EVENT_CREATED`, and a scheduled trigger rejects it.
+     */
+    wait?: MavenAGI.TriggerWait;
+    /**
+     * Caps how often the trigger is delivered. Deliveries over the limit are dropped, not
+     * queued or delayed, and each one is recorded as a `SUPPRESSED` trigger execution.
+     *
+     * Only allowed on `EVENT_CREATED`.
+     */
+    rateLimit?: MavenAGI.TriggerRateLimit;
 }

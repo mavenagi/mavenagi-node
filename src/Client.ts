@@ -2,6 +2,7 @@
 
 import { ActionsClient } from "./api/resources/actions/client/Client";
 import { AgentsClient } from "./api/resources/agents/client/Client";
+import { AgentVariantsClient } from "./api/resources/agentVariants/client/Client";
 import { AnalyticsClient } from "./api/resources/analytics/client/Client";
 import { AppDirectoryClient } from "./api/resources/appDirectory/client/Client";
 import { AppSettingsClient } from "./api/resources/appSettings/client/Client";
@@ -36,6 +37,7 @@ export declare namespace MavenAGIClient {
 export class MavenAGIClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<MavenAGIClient.Options>;
     protected _actions: ActionsClient | undefined;
+    protected _agentVariants: AgentVariantsClient | undefined;
     protected _agents: AgentsClient | undefined;
     protected _analytics: AnalyticsClient | undefined;
     protected _appDirectory: AppDirectoryClient | undefined;
@@ -65,6 +67,10 @@ export class MavenAGIClient {
 
     public get actions(): ActionsClient {
         return (this._actions ??= new ActionsClient(this._options));
+    }
+
+    public get agentVariants(): AgentVariantsClient {
+        return (this._agentVariants ??= new AgentVariantsClient(this._options));
     }
 
     public get agents(): AgentsClient {

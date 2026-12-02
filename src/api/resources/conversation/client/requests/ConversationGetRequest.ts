@@ -9,6 +9,6 @@ export interface ConversationGetRequest {
     appId?: string;
     /** The language to translate the conversation analysis into */
     translationLanguage?: string;
-    /** Whether to return `logic` on each bot message. Defaults to `true`. Pass `false` to leave it out, which makes the response much smaller. */
+    /** Whether to return `logic` on each bot message. Defaults to `true`. Pass `false` to leave it out, which makes the response much smaller. Its `knowledge` item lists the documents the agent reviewed and used, including ones without a URL that `metadata.sources` leaves out. */
     includeLogic?: boolean;
 }
