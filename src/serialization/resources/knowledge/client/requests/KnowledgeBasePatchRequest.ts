@@ -5,6 +5,7 @@ import * as core from "../../../../../core";
 import * as serializers from "../../../../index";
 import { EntityId } from "../../../commons/types/EntityId";
 import { LlmInclusionStatus } from "../../../commons/types/LlmInclusionStatus";
+import { KnowledgeBaseFunctionBindings } from "../../types/KnowledgeBaseFunctionBindings";
 import { KnowledgeBaseRefreshFrequency } from "../../types/KnowledgeBaseRefreshFrequency";
 
 export const KnowledgeBasePatchRequest: core.serialization.Schema<
@@ -19,6 +20,7 @@ export const KnowledgeBasePatchRequest: core.serialization.Schema<
     segmentId: EntityId.optionalNullable(),
     segmentIds: core.serialization.list(EntityId).optional(),
     refreshFrequency: KnowledgeBaseRefreshFrequency.optional(),
+    functionBindings: KnowledgeBaseFunctionBindings.optionalNullable(),
 });
 
 export declare namespace KnowledgeBasePatchRequest {
@@ -31,5 +33,6 @@ export declare namespace KnowledgeBasePatchRequest {
         segmentId?: (EntityId.Raw | null | undefined) | null;
         segmentIds?: EntityId.Raw[] | null;
         refreshFrequency?: KnowledgeBaseRefreshFrequency.Raw | null;
+        functionBindings?: (KnowledgeBaseFunctionBindings.Raw | null | undefined) | null;
     }
 }

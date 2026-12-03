@@ -9,6 +9,19 @@ export interface InboxItemBase {
     createdAt: Date;
     /** Timestamp when the inbox item was last updated. */
     updatedAt: Date;
+    /**
+     * Who raised the inbox item. Maven raises missing-knowledge and duplicate-document items in
+     * the background, so they read "Maven AGI" with no `actingAppId`. A custom item names the
+     * app that created it, or the person it acted for. Absent when no one was recorded.
+     */
+    createdBy?: MavenAGI.ChangeAuthor;
+    /**
+     * Who last changed the inbox item, as `updatedAt` dates it, such as by changing its status.
+     * "Maven AGI" when Maven last changed it in the background. An item that changes because a
+     * fix was applied to another item names whoever applied that fix. Absent when no one was
+     * recorded.
+     */
+    updatedBy?: MavenAGI.ChangeAuthor;
     /** Status of the inbox item. */
     status: MavenAGI.InboxItemStatus;
     /** Severity of the inbox item. */

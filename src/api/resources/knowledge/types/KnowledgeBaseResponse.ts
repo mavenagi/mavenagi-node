@@ -99,4 +99,6 @@ export interface KnowledgeBaseResponse extends MavenAGI.KnowledgeBaseProperties 
      * Only populated while the latest version is in progress - absent once it has completed.
      */
     progress?: MavenAGI.KnowledgeBaseVersionProgress;
+    /** The Function versions that sync this knowledge base. Absent when the app's own handler syncs it. */
+    functionBindings?: MavenAGI.KnowledgeBaseFunctionBindings;
 }

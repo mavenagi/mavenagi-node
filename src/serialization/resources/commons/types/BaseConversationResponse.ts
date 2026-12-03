@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { ChangeAuthor } from "./ChangeAuthor";
 import { ConversationAnalysis } from "./ConversationAnalysis";
 import { ConversationMode } from "./ConversationMode";
 import { ConversationSummary } from "./ConversationSummary";
@@ -21,6 +22,8 @@ export const BaseConversationResponse: core.serialization.ObjectSchema<
     url: core.serialization.string().optional(),
     createdAt: core.serialization.date().optional(),
     updatedAt: core.serialization.date().optional(),
+    createdBy: ChangeAuthor.optional(),
+    updatedBy: ChangeAuthor.optional(),
     tags: core.serialization.set(core.serialization.string()).optional(),
     metadata: core.serialization.record(core.serialization.string(), core.serialization.string()).optional(),
     allMetadata: core.serialization.record(
@@ -49,6 +52,8 @@ export declare namespace BaseConversationResponse {
         url?: string | null;
         createdAt?: string | null;
         updatedAt?: string | null;
+        createdBy?: ChangeAuthor.Raw | null;
+        updatedBy?: ChangeAuthor.Raw | null;
         tags?: string[] | null;
         metadata?: Record<string, string> | null;
         allMetadata: Record<string, Record<string, string>>;

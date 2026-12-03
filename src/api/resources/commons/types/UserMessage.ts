@@ -22,6 +22,10 @@ export interface UserMessage extends MavenAGI.UserMessageBase {
      * * `UNKNOWN`: The message status is unknown.
      */
     status: MavenAGI.MessageStatus;
+    /** Who sent the request that added this message. This is the caller, such as an app or a person signed in through one, not necessarily the user in `userId`. Absent when no one was recorded. */
+    createdBy?: MavenAGI.ChangeAuthor;
+    /** Who last changed this message, as `updatedAt` dates it. Absent when no one was recorded. */
+    updatedBy?: MavenAGI.ChangeAuthor;
     /**
      * Only present on newer messaged where `userMessageType` is `USER`.
      * Indicates the state of the answer to the user message.

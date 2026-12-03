@@ -15,6 +15,8 @@ export * from "./appDirectory/types";
 export * as appSettings from "./appSettings";
 export * from "./appSettings/client/requests";
 export * from "./appSettings/types";
+export * as apps from "./apps";
+export * from "./apps/types";
 export * as assets from "./assets";
 export * from "./assets/types";
 export * as capabilities from "./capabilities";

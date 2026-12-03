@@ -21,6 +21,7 @@ export const AgentVariantResponse: core.serialization.ObjectSchema<
     createdAt: core.serialization.date().optional(),
     createdBy: ChangeAuthor.optional(),
     updatedAt: core.serialization.date().optional(),
+    updatedBy: ChangeAuthor.optional(),
 });
 
 export declare namespace AgentVariantResponse {
@@ -35,5 +36,6 @@ export declare namespace AgentVariantResponse {
         createdAt?: string | null;
         createdBy?: ChangeAuthor.Raw | null;
         updatedAt?: string | null;
+        updatedBy?: ChangeAuthor.Raw | null;
     }
 }

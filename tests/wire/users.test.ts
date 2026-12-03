@@ -23,6 +23,30 @@ describe("UsersClient", () => {
                     id: "id",
                     createdAt: "2024-01-15T09:30:00Z",
                     updatedAt: "2024-01-15T09:30:00Z",
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                     identifiers: [{ value: "value", type: "EMAIL" }],
                     defaultName: "defaultName",
                     users: [
@@ -70,6 +94,18 @@ describe("UsersClient", () => {
                             confidence: 1.1,
                             rationale: "rationale",
                             createdAt: "2024-01-15T09:30:00Z",
+                            createdBy: {
+                                mavenUserId: {
+                                    level: "AGENT",
+                                    organizationId: "organizationId",
+                                    agentId: "agentId",
+                                    type: "AGENT",
+                                    appId: "appId",
+                                    referenceId: "x",
+                                },
+                                name: "name",
+                                actingAppId: "actingAppId",
+                            },
                         },
                         {
                             fieldId: {
@@ -91,6 +127,18 @@ describe("UsersClient", () => {
                             confidence: 1.1,
                             rationale: "rationale",
                             createdAt: "2024-01-15T09:30:00Z",
+                            createdBy: {
+                                mavenUserId: {
+                                    level: "AGENT",
+                                    organizationId: "organizationId",
+                                    agentId: "agentId",
+                                    type: "AGENT",
+                                    appId: "appId",
+                                    referenceId: "x",
+                                },
+                                name: "name",
+                                actingAppId: "actingAppId",
+                            },
                         },
                     ],
                     executionMode: "LIVE",
@@ -99,6 +147,30 @@ describe("UsersClient", () => {
                     id: "id",
                     createdAt: "2024-01-15T09:30:00Z",
                     updatedAt: "2024-01-15T09:30:00Z",
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                     identifiers: [{ value: "value", type: "EMAIL" }],
                     defaultName: "defaultName",
                     users: [
@@ -146,6 +218,18 @@ describe("UsersClient", () => {
                             confidence: 1.1,
                             rationale: "rationale",
                             createdAt: "2024-01-15T09:30:00Z",
+                            createdBy: {
+                                mavenUserId: {
+                                    level: "AGENT",
+                                    organizationId: "organizationId",
+                                    agentId: "agentId",
+                                    type: "AGENT",
+                                    appId: "appId",
+                                    referenceId: "x",
+                                },
+                                name: "name",
+                                actingAppId: "actingAppId",
+                            },
                         },
                         {
                             fieldId: {
@@ -167,6 +251,18 @@ describe("UsersClient", () => {
                             confidence: 1.1,
                             rationale: "rationale",
                             createdAt: "2024-01-15T09:30:00Z",
+                            createdBy: {
+                                mavenUserId: {
+                                    level: "AGENT",
+                                    organizationId: "organizationId",
+                                    agentId: "agentId",
+                                    type: "AGENT",
+                                    appId: "appId",
+                                    referenceId: "x",
+                                },
+                                name: "name",
+                                actingAppId: "actingAppId",
+                            },
                         },
                     ],
                     executionMode: "LIVE",
@@ -194,6 +290,30 @@ describe("UsersClient", () => {
                     id: "id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                     identifiers: [
                         {
                             value: "value",
@@ -262,6 +382,18 @@ describe("UsersClient", () => {
                             confidence: 1.1,
                             rationale: "rationale",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                            createdBy: {
+                                mavenUserId: {
+                                    level: "AGENT",
+                                    organizationId: "organizationId",
+                                    agentId: "agentId",
+                                    type: "AGENT",
+                                    appId: "appId",
+                                    referenceId: "x",
+                                },
+                                name: "name",
+                                actingAppId: "actingAppId",
+                            },
                         },
                         {
                             fieldId: {
@@ -285,6 +417,18 @@ describe("UsersClient", () => {
                             confidence: 1.1,
                             rationale: "rationale",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                            createdBy: {
+                                mavenUserId: {
+                                    level: "AGENT",
+                                    organizationId: "organizationId",
+                                    agentId: "agentId",
+                                    type: "AGENT",
+                                    appId: "appId",
+                                    referenceId: "x",
+                                },
+                                name: "name",
+                                actingAppId: "actingAppId",
+                            },
                         },
                     ],
                     executionMode: "LIVE",
@@ -293,6 +437,30 @@ describe("UsersClient", () => {
                     id: "id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                     identifiers: [
                         {
                             value: "value",
@@ -361,6 +529,18 @@ describe("UsersClient", () => {
                             confidence: 1.1,
                             rationale: "rationale",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                            createdBy: {
+                                mavenUserId: {
+                                    level: "AGENT",
+                                    organizationId: "organizationId",
+                                    agentId: "agentId",
+                                    type: "AGENT",
+                                    appId: "appId",
+                                    referenceId: "x",
+                                },
+                                name: "name",
+                                actingAppId: "actingAppId",
+                            },
                         },
                         {
                             fieldId: {
@@ -384,6 +564,18 @@ describe("UsersClient", () => {
                             confidence: 1.1,
                             rationale: "rationale",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                            createdBy: {
+                                mavenUserId: {
+                                    level: "AGENT",
+                                    organizationId: "organizationId",
+                                    agentId: "agentId",
+                                    type: "AGENT",
+                                    appId: "appId",
+                                    referenceId: "x",
+                                },
+                                name: "name",
+                                actingAppId: "actingAppId",
+                            },
                         },
                     ],
                     executionMode: "LIVE",

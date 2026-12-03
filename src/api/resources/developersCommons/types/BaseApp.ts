@@ -5,7 +5,7 @@ import type * as MavenAGI from "../../../index";
 /**
  * The fields every app exposes, whatever the surface it is returned from.
  */
-export interface BaseApp {
+export interface BaseApp extends MavenAGI.AppDirectoryListing {
     /** Unique, immutable identifier for the app, used as `appId` everywhere in the API. */
     id: string;
     /** Display name shown in the app directory. */
@@ -20,16 +20,8 @@ export interface BaseApp {
      * yet listed.
      */
     visibility: MavenAGI.AppVisibility;
-    /** Full description shown on the app's detail page. */
-    description?: string;
-    /** One-line summary shown on the app's card in the directory listing. */
-    shortDescription?: string;
     /** URL of the app's logo. Presigned and short-lived when the logo is stored by Maven. */
     logoUrl?: string;
-    /** Categories the app is filed under in the directory. */
-    categories: MavenAGI.AppCategory[];
-    /** The kinds of functionality the app provides, such as actions, triggers, or knowledge bases. */
-    capabilities: MavenAGI.AppCapability[];
     /** Whether this app is an auto-provisioned agent app created for a specific agent. */
     isAgentApp?: boolean;
 }

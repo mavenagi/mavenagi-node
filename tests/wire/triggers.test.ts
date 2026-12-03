@@ -28,6 +28,10 @@ describe("TriggersClient", () => {
                         referenceId: "x",
                     },
                     enabled: true,
+                    functionBinding: {
+                        functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                        versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                    },
                     nextFireAt: "2024-01-15T09:30:00Z",
                     timingActive: true,
                     type: "CONVERSATION_CREATED",
@@ -82,6 +86,10 @@ describe("TriggersClient", () => {
                         referenceId: "x",
                     },
                     enabled: true,
+                    functionBinding: {
+                        functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                        versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                    },
                     nextFireAt: "2024-01-15T09:30:00Z",
                     timingActive: true,
                     type: "CONVERSATION_CREATED",
@@ -155,6 +163,18 @@ describe("TriggersClient", () => {
                         referenceId: "x",
                     },
                     enabled: true,
+                    functionBinding: {
+                        functionId: {
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        versionId: {
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                    },
                     nextFireAt: new Date("2024-01-15T09:30:00.000Z"),
                     timingActive: true,
                     type: "CONVERSATION_CREATED",
@@ -229,6 +249,18 @@ describe("TriggersClient", () => {
                         referenceId: "x",
                     },
                     enabled: true,
+                    functionBinding: {
+                        functionId: {
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        versionId: {
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                    },
                     nextFireAt: new Date("2024-01-15T09:30:00.000Z"),
                     timingActive: true,
                     type: "CONVERSATION_CREATED",
@@ -1064,6 +1096,10 @@ describe("TriggersClient", () => {
                 referenceId: "x",
             },
             enabled: true,
+            functionBinding: {
+                functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+            },
             nextFireAt: "2024-01-15T09:30:00Z",
             timingActive: true,
             type: "CONVERSATION_CREATED",
@@ -1129,6 +1165,18 @@ describe("TriggersClient", () => {
                 referenceId: "x",
             },
             enabled: true,
+            functionBinding: {
+                functionId: {
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                versionId: {
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+            },
             nextFireAt: new Date("2024-01-15T09:30:00.000Z"),
             timingActive: true,
             type: "CONVERSATION_CREATED",

@@ -48,4 +48,12 @@ export interface Feedback extends MavenAGI.FeedbackBase {
     userId?: MavenAGI.EntityId;
     /** The date and time the feedback was created */
     createdAt?: Date;
+    /**
+     * Who recorded the feedback through `createFeedback`: the person an app acted for when they were
+     * signed in to Maven, or the app itself when it acted for no one. This is the caller, not the
+     * user the feedback came from, which is `userId`. Only the `createFeedback` response returns
+     * it; the `Feedback` sent to a developer app's `feedbackCreatedOrUpdated` hook doesn't carry it.
+     * Absent when no one was recorded.
+     */
+    createdBy?: MavenAGI.ChangeAuthor;
 }

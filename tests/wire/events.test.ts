@@ -32,6 +32,18 @@ describe("EventsClient", () => {
                 referenceId: "x",
             },
             createdAt: "2024-01-15T09:30:00Z",
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
             eventName: "BUTTON_CLICKED",
             userInfo: {
                 id: {
@@ -138,6 +150,18 @@ describe("EventsClient", () => {
                 referenceId: "x",
             },
             createdAt: new Date("2024-01-15T09:30:00.000Z"),
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
             eventName: "BUTTON_CLICKED",
             userInfo: {
                 id: {
@@ -489,6 +513,18 @@ describe("EventsClient", () => {
                         referenceId: "x",
                     },
                     createdAt: "2024-01-15T09:30:00Z",
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                     eventName: "BUTTON_CLICKED",
                     userInfo: {
                         id: {
@@ -578,6 +614,18 @@ describe("EventsClient", () => {
                         referenceId: "x",
                     },
                     createdAt: "2024-01-15T09:30:00Z",
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                     eventName: "BUTTON_CLICKED",
                     userInfo: {
                         id: {
@@ -686,6 +734,18 @@ describe("EventsClient", () => {
                         referenceId: "x",
                     },
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                     eventName: "BUTTON_CLICKED",
                     userInfo: {
                         id: {
@@ -801,6 +861,18 @@ describe("EventsClient", () => {
                         referenceId: "x",
                     },
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
                     eventName: "BUTTON_CLICKED",
                     userInfo: {
                         id: {
@@ -1076,6 +1148,18 @@ describe("EventsClient", () => {
                 referenceId: "x",
             },
             createdAt: "2024-01-15T09:30:00Z",
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
             eventName: "BUTTON_CLICKED",
             userInfo: {
                 id: {
@@ -1166,6 +1250,18 @@ describe("EventsClient", () => {
                 referenceId: "x",
             },
             createdAt: new Date("2024-01-15T09:30:00.000Z"),
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
             eventName: "BUTTON_CLICKED",
             userInfo: {
                 id: {

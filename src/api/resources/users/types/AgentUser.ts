@@ -51,6 +51,19 @@ export interface AgentUser {
     createdAt: Date;
     /** The date and time the agent user was last updated */
     updatedAt: Date;
+    /**
+     * Who created the agent user: the caller of the first request that named one of its app users,
+     * either `users.createOrUpdate` or, for an anonymous user, a conversation, event, or feedback
+     * request naming a user Maven didn't know yet. Absent when no one was recorded.
+     */
+    createdBy?: MavenAGI.ChangeAuthor;
+    /**
+     * Who last changed the agent user, as `updatedAt` dates it. A `users.createOrUpdate` that
+     * identifies a user who was anonymous changes it; a change to an app user's data or identifiers
+     * doesn't.
+     * Absent when no one was recorded.
+     */
+    updatedBy?: MavenAGI.ChangeAuthor;
     /** All identifiers for the agent user. This is a merged set of identifiers from the app created users. */
     identifiers: MavenAGI.AppUserIdentifier[];
     /**

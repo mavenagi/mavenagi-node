@@ -35,4 +35,15 @@ export interface ActionPatchRequest {
      * A null value clears it back to undeclared.
      */
     sideEffects?: MavenAGI.SideEffects | null;
+    /**
+     * The Function version to bind this action to. A null value unbinds it, so the app's
+     * own handler runs it again.
+     */
+    functionBinding?: MavenAGI.FunctionVersionBinding | null;
+    /**
+     * The parameters the action collects. A bound action's parameters must match its
+     * Function version's exactly, so moving to a version that declares different
+     * parameters sends them with `functionBinding` in the same request.
+     */
+    userFormParameters?: MavenAGI.ActionParameter[];
 }

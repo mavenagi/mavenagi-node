@@ -5,6 +5,7 @@ import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { CapabilityBase } from "../../commons/types/CapabilityBase";
 import { EntityId } from "../../commons/types/EntityId";
+import { FunctionVersionBinding } from "../../commons/types/FunctionVersionBinding";
 import { EventTriggerBase } from "./EventTriggerBase";
 
 export const EventTriggerResponse: core.serialization.ObjectSchema<
@@ -14,6 +15,7 @@ export const EventTriggerResponse: core.serialization.ObjectSchema<
     .object({
         triggerId: EntityId,
         enabled: core.serialization.boolean(),
+        functionBinding: FunctionVersionBinding.optional(),
         nextFireAt: core.serialization.date().optional(),
         timingActive: core.serialization.boolean().optional(),
     })
@@ -24,6 +26,7 @@ export declare namespace EventTriggerResponse {
     export interface Raw extends EventTriggerBase.Raw, CapabilityBase.Raw {
         triggerId: EntityId.Raw;
         enabled: boolean;
+        functionBinding?: FunctionVersionBinding.Raw | null;
         nextFireAt?: string | null;
         timingActive?: boolean | null;
     }

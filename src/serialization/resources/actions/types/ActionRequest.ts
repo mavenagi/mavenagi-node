@@ -5,16 +5,19 @@ import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { ActionBase } from "../../commons/types/ActionBase";
 import { EntityIdBase } from "../../commons/types/EntityIdBase";
+import { FunctionVersionBinding } from "../../commons/types/FunctionVersionBinding";
 
 export const ActionRequest: core.serialization.ObjectSchema<serializers.ActionRequest.Raw, MavenAGI.ActionRequest> =
     core.serialization
         .object({
             actionId: EntityIdBase,
+            functionBinding: FunctionVersionBinding.optional(),
         })
         .extend(ActionBase);
 
 export declare namespace ActionRequest {
     export interface Raw extends ActionBase.Raw {
         actionId: EntityIdBase.Raw;
+        functionBinding?: FunctionVersionBinding.Raw | null;
     }
 }

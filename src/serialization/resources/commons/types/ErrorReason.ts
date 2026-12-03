@@ -16,8 +16,10 @@ export const ErrorReason: core.serialization.Schema<serializers.ErrorReason.Raw,
         "CANNOT_ARCHIVE_LIVE_VARIANT",
         "VARIANT_HAS_STAGED_EDITS",
         "VARIANT_REQUIRED",
+        "CHARTER_MODE_REQUIRED",
         "INTELLIGENT_FIELD_TYPE_CHANGED",
         "WORKING_SET_HAS_UNVERSIONED_EDITS",
+        "INVALID_SETTINGS",
     ]);
 
 export declare namespace ErrorReason {
@@ -32,6 +34,8 @@ export declare namespace ErrorReason {
         | "CANNOT_ARCHIVE_LIVE_VARIANT"
         | "VARIANT_HAS_STAGED_EDITS"
         | "VARIANT_REQUIRED"
+        | "CHARTER_MODE_REQUIRED"
         | "INTELLIGENT_FIELD_TYPE_CHANGED"
-        | "WORKING_SET_HAS_UNVERSIONED_EDITS";
+        | "WORKING_SET_HAS_UNVERSIONED_EDITS"
+        | "INVALID_SETTINGS";
 }

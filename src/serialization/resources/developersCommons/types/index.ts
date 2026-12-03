@@ -1,5 +1,7 @@
 export * from "./AppCapability";
 export * from "./AppCategory";
+export * from "./AppDirectoryDetails";
+export * from "./AppDirectoryListing";
 export * from "./AppInstalled";
 export * from "./AppsFilter";
 export * from "./AppsResponse";

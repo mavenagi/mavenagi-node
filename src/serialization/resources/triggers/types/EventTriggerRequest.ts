@@ -4,6 +4,7 @@ import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { EntityIdBase } from "../../commons/types/EntityIdBase";
+import { FunctionVersionBinding } from "../../commons/types/FunctionVersionBinding";
 import { EventTriggerBase } from "./EventTriggerBase";
 
 export const EventTriggerRequest: core.serialization.ObjectSchema<
@@ -14,6 +15,7 @@ export const EventTriggerRequest: core.serialization.ObjectSchema<
         name: core.serialization.string().optional(),
         description: core.serialization.string(),
         triggerId: EntityIdBase,
+        functionBinding: FunctionVersionBinding.optional(),
     })
     .extend(EventTriggerBase);
 
@@ -22,5 +24,6 @@ export declare namespace EventTriggerRequest {
         name?: string | null;
         description: string;
         triggerId: EntityIdBase.Raw;
+        functionBinding?: FunctionVersionBinding.Raw | null;
     }
 }

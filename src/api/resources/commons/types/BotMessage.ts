@@ -16,4 +16,13 @@ export interface BotMessage extends MavenAGI.ConversationMessageBase {
      * A `FAILED` message without a reason failed for some other cause, such as the model returning no answer.
      */
     statusReason?: MavenAGI.BotMessageStatusReason;
+    /**
+     * Problems the agent ran into while generating this response that did not stop it from answering,
+     * such as a user attachment the model could not read. Empty or absent when there were none.
+     */
+    warnings?: MavenAGI.BotMessageWarning[];
+    /** Whoever's request produced this message, such as the app or person that called `ask`, rather than the agent that wrote the reply. Absent when no one was recorded. */
+    createdBy?: MavenAGI.ChangeAuthor;
+    /** Who last changed this message. Saving more of a streamed reply's text can move `updatedAt` without changing it. Absent when no one was recorded. */
+    updatedBy?: MavenAGI.ChangeAuthor;
 }

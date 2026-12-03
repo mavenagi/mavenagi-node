@@ -13,6 +13,10 @@ export interface BaseConversationResponse {
     createdAt?: Date;
     /** The date and time the conversation was last updated */
     updatedAt?: Date;
+    /** The caller whose request started the conversation. Absent when no one was recorded. */
+    createdBy?: MavenAGI.ChangeAuthor;
+    /** Who last changed the conversation, as `updatedAt` dates it. Maven's own background work on the conversation, such as categorizing it or detecting its language, counts as a change and reads "Maven AGI" with no `actingAppId`, so this often names Maven rather than the last caller. Absent when no one was recorded. */
+    updatedBy?: MavenAGI.ChangeAuthor;
     /** The tags of the conversation. Used for filtering in Agent Designer. */
     tags?: Set<string>;
     /** The metadata of the conversation supplied by the app which created the conversation. */

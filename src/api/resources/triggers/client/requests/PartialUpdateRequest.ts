@@ -19,4 +19,9 @@ export interface PartialUpdateRequest {
     wait?: MavenAGI.TriggerWait | null;
     /** Caps how often the trigger is delivered. Omitted leaves the rate limit alone; an explicit null removes it. */
     rateLimit?: MavenAGI.TriggerRateLimit | null;
+    /**
+     * The Function version to bind this trigger to. A null value unbinds it, so the app's
+     * own handler runs it again.
+     */
+    functionBinding?: MavenAGI.FunctionVersionBinding | null;
 }

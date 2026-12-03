@@ -6,6 +6,7 @@ import { AgentVariantsClient } from "./api/resources/agentVariants/client/Client
 import { AnalyticsClient } from "./api/resources/analytics/client/Client";
 import { AppDirectoryClient } from "./api/resources/appDirectory/client/Client";
 import { AppSettingsClient } from "./api/resources/appSettings/client/Client";
+import { AppsClient } from "./api/resources/apps/client/Client";
 import { AssetsClient } from "./api/resources/assets/client/Client";
 import { CapabilitiesClient } from "./api/resources/capabilities/client/Client";
 import { ChartersClient } from "./api/resources/charters/client/Client";
@@ -42,6 +43,7 @@ export class MavenAGIClient {
     protected _analytics: AnalyticsClient | undefined;
     protected _appDirectory: AppDirectoryClient | undefined;
     protected _appSettings: AppSettingsClient | undefined;
+    protected _apps: AppsClient | undefined;
     protected _assets: AssetsClient | undefined;
     protected _capabilities: CapabilitiesClient | undefined;
     protected _charters: ChartersClient | undefined;
@@ -87,6 +89,10 @@ export class MavenAGIClient {
 
     public get appSettings(): AppSettingsClient {
         return (this._appSettings ??= new AppSettingsClient(this._options));
+    }
+
+    public get apps(): AppsClient {
+        return (this._apps ??= new AppsClient(this._options));
     }
 
     public get assets(): AssetsClient {

@@ -7,6 +7,14 @@ export interface UserEvent extends MavenAGI.EventBaseNoId {
     id: MavenAGI.EntityId;
     /** The date and time the event was created */
     createdAt?: Date;
+    /**
+     * Who recorded the event: the caller of `events.create`, or of `conversation.createFeedback` for
+     * feedback Maven also records as an event. That is the person an app acted for when they were
+     * signed in to Maven, or the app itself when it acted for no one. It is not the user the event is
+     * about, which is `userInfo`. A developer app's `eventCreatedOrUpdated` hook doesn't receive it.
+     * Absent when no one was recorded.
+     */
+    createdBy?: MavenAGI.ChangeAuthor;
     /** The name of the event. Shown in Agent Designer as "Event type". */
     eventName: MavenAGI.UserEventName;
     /** Information about the user who triggered the event */

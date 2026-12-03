@@ -1002,6 +1002,18 @@ describe("AgentVariantsClient", () => {
                 actingAppId: "actingAppId",
             },
             updatedAt: "2024-01-15T09:30:00Z",
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
         };
 
         server
@@ -1054,6 +1066,18 @@ describe("AgentVariantsClient", () => {
                 actingAppId: "actingAppId",
             },
             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
         });
     });
 
@@ -4476,6 +4500,18 @@ describe("AgentVariantsClient", () => {
                 actingAppId: "actingAppId",
             },
             updatedAt: "2024-01-15T09:30:00Z",
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
         };
 
         server
@@ -4534,6 +4570,18 @@ describe("AgentVariantsClient", () => {
                 actingAppId: "actingAppId",
             },
             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
         });
     });
 

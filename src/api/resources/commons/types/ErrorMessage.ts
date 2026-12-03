@@ -11,4 +11,6 @@ export interface ErrorMessage {
     message?: string;
     /** Machine-readable reason for the failure, when the API defines one. Match on this rather than on `message`, whose wording may change. */
     reason?: MavenAGI.ErrorReason;
+    /** The fields the request was rejected for, each with its own message. Set with reason `INVALID_SETTINGS`. */
+    fieldErrors?: MavenAGI.FieldError[];
 }

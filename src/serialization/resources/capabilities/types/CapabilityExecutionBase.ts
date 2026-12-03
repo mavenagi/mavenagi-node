@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { ChangeAuthor } from "../../commons/types/ChangeAuthor";
 import { EntityId } from "../../commons/types/EntityId";
 import { CapabilityRunBase } from "./CapabilityRunBase";
 
@@ -13,6 +14,7 @@ export const CapabilityExecutionBase: core.serialization.ObjectSchema<
     .object({
         subjectId: EntityId,
         createdAt: core.serialization.date(),
+        createdBy: ChangeAuthor.optional(),
     })
     .extend(CapabilityRunBase);
 
@@ -20,5 +22,6 @@ export declare namespace CapabilityExecutionBase {
     export interface Raw extends CapabilityRunBase.Raw {
         subjectId: EntityId.Raw;
         createdAt: string;
+        createdBy?: ChangeAuthor.Raw | null;
     }
 }

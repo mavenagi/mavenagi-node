@@ -22,4 +22,9 @@ export interface CreateConversationKickoffRequest {
     name: string;
     /** What the kickoff does, shown to whoever manages the agent. */
     description?: string;
+    /**
+     * The Function version to bind this kickoff to. A bound kickoff runs exactly this
+     * version. Omitting it keeps the kickoff's existing binding.
+     */
+    functionBinding?: MavenAGI.FunctionVersionBinding;
 }

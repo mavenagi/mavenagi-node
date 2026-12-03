@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../../api/index";
 import * as core from "../../../../../core";
 import * as serializers from "../../../../index";
+import { FunctionVersionBinding } from "../../../commons/types/FunctionVersionBinding";
 import { TriggerRateLimit } from "../../types/TriggerRateLimit";
 import { TriggerSchedule } from "../../types/TriggerSchedule";
 import { TriggerWait } from "../../types/TriggerWait";
@@ -16,6 +17,7 @@ export const PartialUpdateRequest: core.serialization.Schema<
     schedule: TriggerSchedule.optionalNullable(),
     wait: TriggerWait.optionalNullable(),
     rateLimit: TriggerRateLimit.optionalNullable(),
+    functionBinding: FunctionVersionBinding.optionalNullable(),
 });
 
 export declare namespace PartialUpdateRequest {
@@ -25,5 +27,6 @@ export declare namespace PartialUpdateRequest {
         schedule?: (TriggerSchedule.Raw | null | undefined) | null;
         wait?: (TriggerWait.Raw | null | undefined) | null;
         rateLimit?: (TriggerRateLimit.Raw | null | undefined) | null;
+        functionBinding?: (FunctionVersionBinding.Raw | null | undefined) | null;
     }
 }

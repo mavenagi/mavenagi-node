@@ -29,4 +29,9 @@ import type * as MavenAGI from "../../../index";
 export interface ActionRequest extends MavenAGI.ActionBase {
     /** ID that uniquely identifies this action */
     actionId: MavenAGI.EntityIdBase;
+    /**
+     * The Function version to bind this action to. A bound action runs exactly this version.
+     * Omitting it keeps the action's existing binding.
+     */
+    functionBinding?: MavenAGI.FunctionVersionBinding;
 }

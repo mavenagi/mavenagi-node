@@ -6,8 +6,10 @@ import type * as serializers from "../../../index";
 import { BotConversationMessageType } from "./BotConversationMessageType";
 import { BotLogic } from "./BotLogic";
 import { BotMessageStatusReason } from "./BotMessageStatusReason";
+import { BotMessageWarning } from "./BotMessageWarning";
 import { BotResponse } from "./BotResponse";
 import { BotResponseMetadata } from "./BotResponseMetadata";
+import { ChangeAuthor } from "./ChangeAuthor";
 import { ConversationMessageBase } from "./ConversationMessageBase";
 import { EntityId } from "./EntityId";
 import { MessageStatus } from "./MessageStatus";
@@ -22,6 +24,9 @@ export const BotMessage: core.serialization.ObjectSchema<serializers.BotMessage.
             status: MessageStatus,
             logic: BotLogic.optional(),
             statusReason: BotMessageStatusReason.optional(),
+            warnings: core.serialization.list(BotMessageWarning).optional(),
+            createdBy: ChangeAuthor.optional(),
+            updatedBy: ChangeAuthor.optional(),
         })
         .extend(ConversationMessageBase);
 
@@ -34,5 +39,8 @@ export declare namespace BotMessage {
         status: MessageStatus.Raw;
         logic?: BotLogic.Raw | null;
         statusReason?: BotMessageStatusReason.Raw | null;
+        warnings?: BotMessageWarning.Raw[] | null;
+        createdBy?: ChangeAuthor.Raw | null;
+        updatedBy?: ChangeAuthor.Raw | null;
     }
 }

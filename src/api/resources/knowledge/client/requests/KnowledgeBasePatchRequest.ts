@@ -53,4 +53,9 @@ export interface KnowledgeBasePatchRequest {
     segmentIds?: MavenAGI.EntityId[];
     /** How often the knowledge base should be refreshed. */
     refreshFrequency?: MavenAGI.KnowledgeBaseRefreshFrequency;
+    /**
+     * The Function versions that sync this knowledge base. A null value unbinds it, so the
+     * app's own handler syncs it again.
+     */
+    functionBindings?: MavenAGI.KnowledgeBaseFunctionBindings | null;
 }

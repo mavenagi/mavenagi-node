@@ -14,7 +14,7 @@ export interface ChangeAuthor {
      * change made with no signed-in caller, and older changes.
      */
     mavenUserId?: MavenAGI.LeveledEntityId;
-    /** Who made the change, as their name read at the time; it does not change if they rename later. When an app acted for a person signed in to Maven, their name (absent if they have no name on record). When an app acted for no person, the app's ID. Changes recorded before people were tracked usually name the app. A change made with no signed-in caller, such as background setup work, reads "Anonymous", and some older changes name a dashboard user. */
+    /** Who made the change, as their name read at the time; it does not change if they rename later. When an app acted for a person signed in to Maven, their name (absent if they have no name on record). When an app acted for no person, the app's ID. Changes recorded before people were tracked usually name the app. Work Maven ran on its own, such as analyzing a conversation in the background, reads "Maven AGI" with no `actingAppId`. A change made with no signed-in caller reads "Anonymous", and some older changes name a dashboard user. */
     name?: string;
     /** The ID of the app that made the change. Absent when no app made it, such as a change with no signed-in caller, and for older changes where no app was recorded. */
     actingAppId?: string;

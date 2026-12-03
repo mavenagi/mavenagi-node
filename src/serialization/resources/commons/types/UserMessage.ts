@@ -4,6 +4,7 @@ import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { AttachmentResponse } from "./AttachmentResponse";
+import { ChangeAuthor } from "./ChangeAuthor";
 import { EntityId } from "./EntityId";
 import { MessageStatus } from "./MessageStatus";
 import { UserMessageBase } from "./UserMessageBase";
@@ -18,6 +19,8 @@ export const UserMessage: core.serialization.ObjectSchema<serializers.UserMessag
             agentUserId: core.serialization.string().optional(),
             userDisplayName: core.serialization.string().optional(),
             status: MessageStatus,
+            createdBy: ChangeAuthor.optional(),
+            updatedBy: ChangeAuthor.optional(),
             responseState: UserMessageResponseState.optional(),
             timezone: core.serialization.string().optional(),
         })
@@ -31,6 +34,8 @@ export declare namespace UserMessage {
         agentUserId?: string | null;
         userDisplayName?: string | null;
         status: MessageStatus.Raw;
+        createdBy?: ChangeAuthor.Raw | null;
+        updatedBy?: ChangeAuthor.Raw | null;
         responseState?: UserMessageResponseState.Raw | null;
         timezone?: string | null;
     }

@@ -23,8 +23,9 @@ export interface AskRequestFields {
      */
     text?: string;
     /**
-     * The attachments to the message. Image attachments will be sent to the LLM as additional data.
-     * Non-image attachments can be stored and downloaded from the API but will not be sent to the LLM.
+     * The attachments to the message. Image and PDF attachments within the LLM's size limit are sent to the LLM as additional data.
+     * Other attachments can be stored and downloaded from the API but are not sent to the LLM.
+     * The bot message, as returned by `ask` or a conversation read, lists each attachment the LLM did not see in its `warnings`.
      */
     attachments?: MavenAGI.AttachmentRequest[];
     /** Transient data which the Maven platform will not persist. This data will only be forwarded to actions taken by this ask request. For example, one may put in user tokens as transient data. */

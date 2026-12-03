@@ -4,6 +4,7 @@ import type * as MavenAGI from "../../../../../api/index";
 import * as core from "../../../../../core";
 import type * as serializers from "../../../../index";
 import { EntityIdBase } from "../../../commons/types/EntityIdBase";
+import { FunctionVersionBinding } from "../../../commons/types/FunctionVersionBinding";
 
 export const CreateConversationKickoffRequest: core.serialization.Schema<
     serializers.CreateConversationKickoffRequest.Raw,
@@ -12,6 +13,7 @@ export const CreateConversationKickoffRequest: core.serialization.Schema<
     kickoffId: EntityIdBase,
     name: core.serialization.string(),
     description: core.serialization.string().optional(),
+    functionBinding: FunctionVersionBinding.optional(),
 });
 
 export declare namespace CreateConversationKickoffRequest {
@@ -19,5 +21,6 @@ export declare namespace CreateConversationKickoffRequest {
         kickoffId: EntityIdBase.Raw;
         name: string;
         description?: string | null;
+        functionBinding?: FunctionVersionBinding.Raw | null;
     }
 }

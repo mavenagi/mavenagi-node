@@ -27,4 +27,6 @@ import type * as MavenAGI from "../../../index";
 export interface ConversationKickoff extends MavenAGI.CapabilityBase {
     /** ID that uniquely identifies this Conversation Kickoff. */
     kickoffId: MavenAGI.EntityId;
+    /** The Function version this kickoff runs. Absent when the app's own handler runs it. */
+    functionBinding?: MavenAGI.FunctionVersionBinding;
 }

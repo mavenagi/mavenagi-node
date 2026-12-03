@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { ChangeAuthor } from "./ChangeAuthor";
 import { EntityId } from "./EntityId";
 import { InboxItemSeverity } from "./InboxItemSeverity";
 import { InboxItemStatus } from "./InboxItemStatus";
@@ -12,6 +13,8 @@ export const InboxItemBase: core.serialization.ObjectSchema<serializers.InboxIte
         id: EntityId,
         createdAt: core.serialization.date(),
         updatedAt: core.serialization.date(),
+        createdBy: ChangeAuthor.optional(),
+        updatedBy: ChangeAuthor.optional(),
         status: InboxItemStatus,
         severity: InboxItemSeverity,
         tags: core.serialization.set(core.serialization.string()).optional(),
@@ -22,6 +25,8 @@ export declare namespace InboxItemBase {
         id: EntityId.Raw;
         createdAt: string;
         updatedAt: string;
+        createdBy?: ChangeAuthor.Raw | null;
+        updatedBy?: ChangeAuthor.Raw | null;
         status: InboxItemStatus.Raw;
         severity: InboxItemSeverity.Raw;
         tags?: string[] | null;

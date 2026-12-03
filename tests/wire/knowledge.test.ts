@@ -97,6 +97,20 @@ describe("KnowledgeClient", () => {
                         failedCount: 1000000,
                     },
                     progress: { message: "message", completedCount: 1000000, totalCount: 1000000 },
+                    functionBindings: {
+                        fetchMetadata: {
+                            functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                            versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                        },
+                        fetchDocuments: {
+                            functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                            versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                        },
+                        convertDocuments: {
+                            functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                            versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                        },
+                    },
                     name: "name",
                     precondition: {
                         preconditionType: "user",
@@ -188,6 +202,20 @@ describe("KnowledgeClient", () => {
                         failedCount: 1000000,
                     },
                     progress: { message: "message", completedCount: 1000000, totalCount: 1000000 },
+                    functionBindings: {
+                        fetchMetadata: {
+                            functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                            versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                        },
+                        fetchDocuments: {
+                            functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                            versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                        },
+                        convertDocuments: {
+                            functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                            versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                        },
+                    },
                     name: "name",
                     precondition: {
                         preconditionType: "user",
@@ -304,6 +332,44 @@ describe("KnowledgeClient", () => {
                         completedCount: 1000000,
                         totalCount: 1000000,
                     },
+                    functionBindings: {
+                        fetchMetadata: {
+                            functionId: {
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                            versionId: {
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                        },
+                        fetchDocuments: {
+                            functionId: {
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                            versionId: {
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                        },
+                        convertDocuments: {
+                            functionId: {
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                            versionId: {
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                        },
+                    },
                     name: "name",
                     precondition: {
                         preconditionType: "user",
@@ -404,6 +470,44 @@ describe("KnowledgeClient", () => {
                         message: "message",
                         completedCount: 1000000,
                         totalCount: 1000000,
+                    },
+                    functionBindings: {
+                        fetchMetadata: {
+                            functionId: {
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                            versionId: {
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                        },
+                        fetchDocuments: {
+                            functionId: {
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                            versionId: {
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                        },
+                        convertDocuments: {
+                            functionId: {
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                            versionId: {
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                        },
                     },
                     name: "name",
                     precondition: {

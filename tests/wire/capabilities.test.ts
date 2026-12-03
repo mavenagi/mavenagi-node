@@ -26,6 +26,10 @@ describe("CapabilitiesClient", () => {
                 appId: "appId",
                 referenceId: "x",
             },
+            functionBinding: {
+                functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+            },
             instructions: "instructions",
             llmInclusionStatus: "ALWAYS",
             segmentId: {
@@ -127,10 +131,6 @@ describe("CapabilitiesClient", () => {
                 name: "name",
                 actingAppId: "actingAppId",
             },
-            functionBinding: {
-                functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
-                versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
-            },
         };
 
         server
@@ -150,6 +150,18 @@ describe("CapabilitiesClient", () => {
                 type: "AGENT",
                 appId: "appId",
                 referenceId: "x",
+            },
+            functionBinding: {
+                functionId: {
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                versionId: {
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
             },
             instructions: "instructions",
             llmInclusionStatus: "ALWAYS",
@@ -443,6 +455,10 @@ describe("CapabilitiesClient", () => {
                 appId: "appId",
                 referenceId: "x",
             },
+            functionBinding: {
+                functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+            },
             instructions: "instructions",
             llmInclusionStatus: "ALWAYS",
             segmentId: {
@@ -544,10 +560,6 @@ describe("CapabilitiesClient", () => {
                 name: "name",
                 actingAppId: "actingAppId",
             },
-            functionBinding: {
-                functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
-                versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
-            },
         };
 
         server
@@ -568,6 +580,18 @@ describe("CapabilitiesClient", () => {
                 type: "AGENT",
                 appId: "appId",
                 referenceId: "x",
+            },
+            functionBinding: {
+                functionId: {
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                versionId: {
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
             },
             instructions: "instructions",
             llmInclusionStatus: "ALWAYS",

@@ -4,6 +4,7 @@ import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { AppUserIdentifier } from "../../commons/types/AppUserIdentifier";
+import { ChangeAuthor } from "../../commons/types/ChangeAuthor";
 import { ExecutionMode } from "../../commons/types/ExecutionMode";
 import { IntelligentFieldValueResponse } from "../../commons/types/IntelligentFieldValueResponse";
 import { AppUserSummary } from "./AppUserSummary";
@@ -13,6 +14,8 @@ export const AgentUser: core.serialization.ObjectSchema<serializers.AgentUser.Ra
         id: core.serialization.string(),
         createdAt: core.serialization.date(),
         updatedAt: core.serialization.date(),
+        createdBy: ChangeAuthor.optional(),
+        updatedBy: ChangeAuthor.optional(),
         identifiers: core.serialization.list(AppUserIdentifier),
         defaultName: core.serialization.string().optional(),
         users: core.serialization.list(AppUserSummary),
@@ -25,6 +28,8 @@ export declare namespace AgentUser {
         id: string;
         createdAt: string;
         updatedAt: string;
+        createdBy?: ChangeAuthor.Raw | null;
+        updatedBy?: ChangeAuthor.Raw | null;
         identifiers: AppUserIdentifier.Raw[];
         defaultName?: string | null;
         users: AppUserSummary.Raw[];

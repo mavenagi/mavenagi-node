@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { ChangeAuthor } from "./ChangeAuthor";
 import { EntityId } from "./EntityId";
 import { FeedbackBase } from "./FeedbackBase";
 
@@ -13,6 +14,7 @@ export const Feedback: core.serialization.ObjectSchema<serializers.Feedback.Raw,
         conversationMessageId: EntityId,
         userId: EntityId.optional(),
         createdAt: core.serialization.date().optional(),
+        createdBy: ChangeAuthor.optional(),
     })
     .extend(FeedbackBase);
 
@@ -23,5 +25,6 @@ export declare namespace Feedback {
         conversationMessageId: EntityId.Raw;
         userId?: EntityId.Raw | null;
         createdAt?: string | null;
+        createdBy?: ChangeAuthor.Raw | null;
     }
 }

@@ -6,12 +6,14 @@ import type * as serializers from "../../../index";
 import { ActionProperties } from "./ActionProperties";
 import { CapabilityBase } from "./CapabilityBase";
 import { EntityId } from "./EntityId";
+import { FunctionVersionBinding } from "./FunctionVersionBinding";
 import { LlmInclusionStatus } from "./LlmInclusionStatus";
 
 export const ActionResponse: core.serialization.ObjectSchema<serializers.ActionResponse.Raw, MavenAGI.ActionResponse> =
     core.serialization
         .object({
             actionId: EntityId,
+            functionBinding: FunctionVersionBinding.optional(),
             instructions: core.serialization.string().optional(),
             llmInclusionStatus: LlmInclusionStatus,
             segmentId: EntityId.optional(),
@@ -24,6 +26,7 @@ export const ActionResponse: core.serialization.ObjectSchema<serializers.ActionR
 export declare namespace ActionResponse {
     export interface Raw extends ActionProperties.Raw, CapabilityBase.Raw {
         actionId: EntityId.Raw;
+        functionBinding?: FunctionVersionBinding.Raw | null;
         instructions?: string | null;
         llmInclusionStatus: LlmInclusionStatus.Raw;
         segmentId?: EntityId.Raw | null;

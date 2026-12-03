@@ -31,6 +31,9 @@ export const EntityType = {
     Scenario: "SCENARIO",
     ScenarioSuite: "SCENARIO_SUITE",
     ScenarioRun: "SCENARIO_RUN",
+    /**
+     * The outcome of one scenario in one run. Minted by Maven, so `appId` is `maven`. */
+    ScenarioResult: "SCENARIO_RESULT",
     Function: "FUNCTION",
     FunctionVersion: "FUNCTION_VERSION",
     /**

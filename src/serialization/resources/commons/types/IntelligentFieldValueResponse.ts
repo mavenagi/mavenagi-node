@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { ChangeAuthor } from "./ChangeAuthor";
 import { EntityId } from "./EntityId";
 
 export const IntelligentFieldValueResponse: core.serialization.ObjectSchema<
@@ -16,6 +17,7 @@ export const IntelligentFieldValueResponse: core.serialization.ObjectSchema<
     confidence: core.serialization.number().optional(),
     rationale: core.serialization.string().optional(),
     createdAt: core.serialization.date().optional(),
+    createdBy: ChangeAuthor.optional(),
 });
 
 export declare namespace IntelligentFieldValueResponse {
@@ -27,5 +29,6 @@ export declare namespace IntelligentFieldValueResponse {
         confidence?: number | null;
         rationale?: string | null;
         createdAt?: string | null;
+        createdBy?: ChangeAuthor.Raw | null;
     }
 }

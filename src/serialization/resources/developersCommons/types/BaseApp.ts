@@ -3,38 +3,30 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
-import { AppCapability } from "./AppCapability";
-import { AppCategory } from "./AppCategory";
+import { AppDirectoryListing } from "./AppDirectoryListing";
 import { AppVisibility } from "./AppVisibility";
 import { DeveloperOrganization } from "./DeveloperOrganization";
 
-export const BaseApp: core.serialization.ObjectSchema<serializers.BaseApp.Raw, MavenAGI.BaseApp> =
-    core.serialization.object({
+export const BaseApp: core.serialization.ObjectSchema<serializers.BaseApp.Raw, MavenAGI.BaseApp> = core.serialization
+    .object({
         id: core.serialization.string(),
         name: core.serialization.string(),
         developerOrganizationId: core.serialization.string(),
         creator: DeveloperOrganization.optional(),
         visibility: AppVisibility,
-        description: core.serialization.string().optional(),
-        shortDescription: core.serialization.string().optional(),
         logoUrl: core.serialization.string().optional(),
-        categories: core.serialization.list(AppCategory),
-        capabilities: core.serialization.list(AppCapability),
         isAgentApp: core.serialization.boolean().optional(),
-    });
+    })
+    .extend(AppDirectoryListing);
 
 export declare namespace BaseApp {
-    export interface Raw {
+    export interface Raw extends AppDirectoryListing.Raw {
         id: string;
         name: string;
         developerOrganizationId: string;
         creator?: DeveloperOrganization.Raw | null;
         visibility: AppVisibility.Raw;
-        description?: string | null;
-        shortDescription?: string | null;
         logoUrl?: string | null;
-        categories: AppCategory.Raw[];
-        capabilities: AppCapability.Raw[];
         isAgentApp?: boolean | null;
     }
 }

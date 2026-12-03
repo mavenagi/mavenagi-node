@@ -46,6 +46,8 @@ import type * as MavenAGI from "../../../index";
 export interface ActionResponse extends MavenAGI.ActionProperties, MavenAGI.CapabilityBase {
     /** ID that uniquely identifies this action */
     actionId: MavenAGI.EntityId;
+    /** The Function version this action runs. Absent when the app's own handler runs it. */
+    functionBinding?: MavenAGI.FunctionVersionBinding;
     /**
      * The instructions given to the LLM when determining whether to execute the action.
      * This field defaults to the `description` field if not provided. Use the `patch` API to update.

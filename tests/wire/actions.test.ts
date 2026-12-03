@@ -27,6 +27,10 @@ describe("ActionsClient", () => {
                         appId: "appId",
                         referenceId: "x",
                     },
+                    functionBinding: {
+                        functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                        versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                    },
                     instructions: "instructions",
                     llmInclusionStatus: "ALWAYS",
                     segmentId: {
@@ -136,6 +140,10 @@ describe("ActionsClient", () => {
                         type: "AGENT",
                         appId: "appId",
                         referenceId: "x",
+                    },
+                    functionBinding: {
+                        functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                        versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
                     },
                     instructions: "instructions",
                     llmInclusionStatus: "ALWAYS",
@@ -265,6 +273,18 @@ describe("ActionsClient", () => {
                         type: "AGENT",
                         appId: "appId",
                         referenceId: "x",
+                    },
+                    functionBinding: {
+                        functionId: {
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        versionId: {
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
                     },
                     instructions: "instructions",
                     llmInclusionStatus: "ALWAYS",
@@ -407,6 +427,18 @@ describe("ActionsClient", () => {
                         type: "AGENT",
                         appId: "appId",
                         referenceId: "x",
+                    },
+                    functionBinding: {
+                        functionId: {
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        versionId: {
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
                     },
                     instructions: "instructions",
                     llmInclusionStatus: "ALWAYS",

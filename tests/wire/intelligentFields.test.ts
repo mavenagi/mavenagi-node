@@ -1133,6 +1133,7 @@ describe("IntelligentFieldsClient", () => {
                     rationale:
                         "The conversation mentions a production outage affecting multiple customers, indicating high urgency and impact.",
                     createdAt: "2024-01-15T10:30:00Z",
+                    createdBy: { name: "Maven AGI" },
                 },
             ],
             totalElements: 1,
@@ -1201,6 +1202,9 @@ describe("IntelligentFieldsClient", () => {
                     rationale:
                         "The conversation mentions a production outage affecting multiple customers, indicating high urgency and impact.",
                     createdAt: new Date("2024-01-15T10:30:00.000Z"),
+                    createdBy: {
+                        name: "Maven AGI",
+                    },
                 },
             ],
             totalElements: 1,

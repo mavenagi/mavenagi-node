@@ -5,6 +5,7 @@ import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { CapabilityBase } from "../../commons/types/CapabilityBase";
 import { EntityId } from "../../commons/types/EntityId";
+import { FunctionVersionBinding } from "../../commons/types/FunctionVersionBinding";
 
 export const ConversationKickoff: core.serialization.ObjectSchema<
     serializers.ConversationKickoff.Raw,
@@ -12,11 +13,13 @@ export const ConversationKickoff: core.serialization.ObjectSchema<
 > = core.serialization
     .object({
         kickoffId: EntityId,
+        functionBinding: FunctionVersionBinding.optional(),
     })
     .extend(CapabilityBase);
 
 export declare namespace ConversationKickoff {
     export interface Raw extends CapabilityBase.Raw {
         kickoffId: EntityId.Raw;
+        functionBinding?: FunctionVersionBinding.Raw | null;
     }
 }

@@ -25,7 +25,10 @@ import type * as MavenAGI from "../../../index";
  *         value: "HIGH",
  *         confidence: 0.95,
  *         rationale: "The conversation mentions a production outage affecting multiple customers, indicating high urgency and impact.",
- *         createdAt: new Date("2024-01-15T10:30:00.000Z")
+ *         createdAt: new Date("2024-01-15T10:30:00.000Z"),
+ *         createdBy: {
+ *             name: "Maven AGI"
+ *         }
  *     }
  */
 export interface IntelligentFieldValueResponse {
@@ -43,4 +46,13 @@ export interface IntelligentFieldValueResponse {
     rationale?: string;
     /** The date and time this value was computed */
     createdAt?: Date;
+    /**
+     * Who recorded this value. Most values are computed in the background and read "Maven AGI"
+     * with no `actingAppId`. A value computed for a caller's request can name that caller
+     * instead, or read "Anonymous" when it was saved with no signed-in caller. Only
+     * `intelligentFields.searchValues` returns it; the values a conversation or agent user
+     * response carries come from the search index, which stores no author, so they never have
+     * it. Absent when no one was recorded.
+     */
+    createdBy?: MavenAGI.ChangeAuthor;
 }

@@ -24,7 +24,10 @@ import type * as MavenAGI from "../../../index";
  *                 value: "HIGH",
  *                 confidence: 0.95,
  *                 rationale: "The conversation mentions a production outage affecting multiple customers, indicating high urgency and impact.",
- *                 createdAt: new Date("2024-01-15T10:30:00.000Z")
+ *                 createdAt: new Date("2024-01-15T10:30:00.000Z"),
+ *                 createdBy: {
+ *                     name: "Maven AGI"
+ *                 }
  *             }],
  *         totalElements: 1,
  *         totalPages: 1,

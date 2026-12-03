@@ -3,7 +3,9 @@
 import type * as MavenAGI from "../../../../../api/index";
 import * as core from "../../../../../core";
 import type * as serializers from "../../../../index";
+import { ActionParameter } from "../../../commons/types/ActionParameter";
 import { EntityId } from "../../../commons/types/EntityId";
+import { FunctionVersionBinding } from "../../../commons/types/FunctionVersionBinding";
 import { LlmInclusionStatus } from "../../../commons/types/LlmInclusionStatus";
 import { SideEffects } from "../../../commons/types/SideEffects";
 
@@ -16,6 +18,8 @@ export const ActionPatchRequest: core.serialization.Schema<
     llmInclusionStatus: LlmInclusionStatus.optional(),
     segmentId: EntityId.optionalNullable(),
     sideEffects: SideEffects.optionalNullable(),
+    functionBinding: FunctionVersionBinding.optionalNullable(),
+    userFormParameters: core.serialization.list(ActionParameter).optional(),
 });
 
 export declare namespace ActionPatchRequest {
@@ -25,5 +29,7 @@ export declare namespace ActionPatchRequest {
         llmInclusionStatus?: LlmInclusionStatus.Raw | null;
         segmentId?: (EntityId.Raw | null | undefined) | null;
         sideEffects?: (SideEffects.Raw | null | undefined) | null;
+        functionBinding?: (FunctionVersionBinding.Raw | null | undefined) | null;
+        userFormParameters?: ActionParameter.Raw[] | null;
     }
 }

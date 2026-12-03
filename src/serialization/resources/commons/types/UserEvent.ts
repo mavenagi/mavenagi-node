@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { ChangeAuthor } from "./ChangeAuthor";
 import { CsatInfo } from "./CsatInfo";
 import { EntityId } from "./EntityId";
 import { EventBaseNoId } from "./EventBaseNoId";
@@ -16,6 +17,7 @@ export const UserEvent: core.serialization.ObjectSchema<serializers.UserEvent.Ra
         .object({
             id: EntityId,
             createdAt: core.serialization.date().optional(),
+            createdBy: ChangeAuthor.optional(),
             eventName: UserEventName,
             userInfo: EventUserInfo,
             feedbackInfo: core.serialization.list(FeedbackInfo).optional(),
@@ -28,6 +30,7 @@ export declare namespace UserEvent {
     export interface Raw extends EventBaseNoId.Raw {
         id: EntityId.Raw;
         createdAt?: string | null;
+        createdBy?: ChangeAuthor.Raw | null;
         eventName: UserEventName.Raw;
         userInfo: EventUserInfo.Raw;
         feedbackInfo?: FeedbackInfo.Raw[] | null;

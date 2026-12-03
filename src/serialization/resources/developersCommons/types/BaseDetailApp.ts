@@ -2,27 +2,20 @@
 
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
-import * as serializers from "../../../index";
+import type * as serializers from "../../../index";
+import { AppDirectoryDetails } from "./AppDirectoryDetails";
 import { BaseApp } from "./BaseApp";
-import { Link } from "./Link";
 
 export const BaseDetailApp: core.serialization.ObjectSchema<serializers.BaseDetailApp.Raw, MavenAGI.BaseDetailApp> =
     core.serialization
         .object({
-            installationInstructions: core.serialization.string().optional(),
-            instructions: core.serialization.string().optional(),
             previewUrl: core.serialization.string().optional(),
-            links: core.serialization.list(Link),
-            settingsSchema: core.serialization.lazy(() => serializers.SettingsSchema),
         })
-        .extend(BaseApp);
+        .extend(BaseApp)
+        .extend(AppDirectoryDetails);
 
 export declare namespace BaseDetailApp {
-    export interface Raw extends BaseApp.Raw {
-        installationInstructions?: string | null;
-        instructions?: string | null;
+    export interface Raw extends BaseApp.Raw, AppDirectoryDetails.Raw {
         previewUrl?: string | null;
-        links: Link.Raw[];
-        settingsSchema: serializers.SettingsSchema.Raw;
     }
 }

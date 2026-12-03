@@ -19,4 +19,9 @@ export interface EventTriggerRequest extends MavenAGI.EventTriggerBase {
     description: string;
     /** ID that uniquely identifies this event trigger */
     triggerId: MavenAGI.EntityIdBase;
+    /**
+     * The Function version to bind this trigger to. A bound trigger runs exactly this version.
+     * Omitting it keeps the trigger's existing binding.
+     */
+    functionBinding?: MavenAGI.FunctionVersionBinding;
 }

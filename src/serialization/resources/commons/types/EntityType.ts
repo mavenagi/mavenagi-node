@@ -32,6 +32,7 @@ export const EntityType: core.serialization.Schema<serializers.EntityType.Raw, M
         "SCENARIO",
         "SCENARIO_SUITE",
         "SCENARIO_RUN",
+        "SCENARIO_RESULT",
         "FUNCTION",
         "FUNCTION_VERSION",
         "MAVEN_USER",
@@ -65,6 +66,7 @@ export declare namespace EntityType {
         | "SCENARIO"
         | "SCENARIO_SUITE"
         | "SCENARIO_RUN"
+        | "SCENARIO_RESULT"
         | "FUNCTION"
         | "FUNCTION_VERSION"
         | "MAVEN_USER";

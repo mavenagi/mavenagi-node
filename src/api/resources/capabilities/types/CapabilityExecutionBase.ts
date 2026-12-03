@@ -16,4 +16,11 @@ export interface CapabilityExecutionBase extends MavenAGI.CapabilityRunBase {
     subjectId: MavenAGI.EntityId;
     /** When the execution was recorded. Results are ordered by this field. */
     createdAt: Date;
+    /**
+     * Who the execution was recorded for. Event Triggers usually fire in the background, so
+     * most trigger executions read "Maven AGI" with no `actingAppId`; one recorded while
+     * handling a caller's request names that caller. Always absent on Conversation Kickoff
+     * executions, which record no author, and absent when no one was recorded.
+     */
+    createdBy?: MavenAGI.ChangeAuthor;
 }

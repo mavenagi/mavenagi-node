@@ -30,6 +30,8 @@ export interface EventTriggerResponse extends MavenAGI.EventTriggerBase, MavenAG
      * Whether this trigger will be called by Maven.
      */
     enabled: boolean;
+    /** The Function version this trigger runs. Absent when the app's own handler runs it. */
+    functionBinding?: MavenAGI.FunctionVersionBinding;
     /**
      * When a scheduled trigger is next due, approximately. Absent for event triggers, for a
      * disabled or uninstalled trigger, and for a schedule that has ended (past `endAt`, or

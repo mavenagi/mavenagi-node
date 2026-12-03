@@ -6,6 +6,7 @@ import type * as serializers from "../../../index";
 import { ChangeAuthor } from "../../commons/types/ChangeAuthor";
 import { EntityId } from "../../commons/types/EntityId";
 import { LlmInclusionStatus } from "../../commons/types/LlmInclusionStatus";
+import { KnowledgeBaseFunctionBindings } from "./KnowledgeBaseFunctionBindings";
 import { KnowledgeBaseIndexingProgressState } from "./KnowledgeBaseIndexingProgressState";
 import { KnowledgeBaseProperties } from "./KnowledgeBaseProperties";
 import { KnowledgeBaseRefreshFrequency } from "./KnowledgeBaseRefreshFrequency";
@@ -35,6 +36,7 @@ export const KnowledgeBaseResponse: core.serialization.ObjectSchema<
         url: core.serialization.string().optional(),
         indexingState: KnowledgeBaseIndexingProgressState.optional(),
         progress: KnowledgeBaseVersionProgress.optional(),
+        functionBindings: KnowledgeBaseFunctionBindings.optional(),
     })
     .extend(KnowledgeBaseProperties);
 
@@ -57,5 +59,6 @@ export declare namespace KnowledgeBaseResponse {
         url?: string | null;
         indexingState?: KnowledgeBaseIndexingProgressState.Raw | null;
         progress?: KnowledgeBaseVersionProgress.Raw | null;
+        functionBindings?: KnowledgeBaseFunctionBindings.Raw | null;
     }
 }
