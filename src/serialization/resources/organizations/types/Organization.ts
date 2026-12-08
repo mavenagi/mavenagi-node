@@ -6,6 +6,7 @@ import type * as serializers from "../../../index";
 import { ChangeAuthor } from "../../commons/types/ChangeAuthor";
 import { EntityIdBase } from "../../commons/types/EntityIdBase";
 import { BaseOrganization } from "./BaseOrganization";
+import { OrganizationStatus } from "./OrganizationStatus";
 
 export const Organization: core.serialization.ObjectSchema<serializers.Organization.Raw, MavenAGI.Organization> =
     core.serialization
@@ -15,6 +16,7 @@ export const Organization: core.serialization.ObjectSchema<serializers.Organizat
             updatedAt: core.serialization.date().optional(),
             createdBy: ChangeAuthor.optional(),
             updatedBy: ChangeAuthor.optional(),
+            status: OrganizationStatus,
         })
         .extend(BaseOrganization);
 
@@ -25,5 +27,6 @@ export declare namespace Organization {
         updatedAt?: string | null;
         createdBy?: ChangeAuthor.Raw | null;
         updatedBy?: ChangeAuthor.Raw | null;
+        status: OrganizationStatus.Raw;
     }
 }

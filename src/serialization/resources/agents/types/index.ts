@@ -6,6 +6,7 @@ export * from "./AgentMigrations";
 export * from "./AgentMigrationsPatch";
 export * from "./AgentPrompting";
 export * from "./AgentSettingName";
+export * from "./AgentStatus";
 export * from "./AgentsSearchRequest";
 export * from "./AgentsSearchResponse";
 export * from "./CreateAgentRequest";

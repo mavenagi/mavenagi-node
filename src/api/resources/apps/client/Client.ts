@@ -37,9 +37,9 @@ export class AppsClient {
      * runs as Functions, which you add with the Functions API. Making the app public, sharing it with
      * other organizations, and setting its logo can't be done through this API.
      *
-     * It can't change an app with a hosted deployment, made in App Studio, or an agent's own app (409),
-     * and it can't change the permissions of an app other organizations can install, because the change
-     * would reach them with no consent (409).
+     * It can't change an app with a hosted deployment, made in App Studio (409), and it can't change
+     * the permissions of an app other organizations can install, because the change would reach them
+     * with no consent (409).
      *
      * <Note>**Required permission:** `edit:apps`</Note>
      *
@@ -190,13 +190,143 @@ export class AppsClient {
     }
 
     /**
+     * Get an app your organization owns, as `createOrUpdate`, `patch` and `search` return it. An app
+     * your organization doesn't own, or that doesn't exist, is a 403.
+     *
+     * <Note>**Required permission:** `read:apps`</Note>
+     *
+     * @param {string} appId - The ID of the app.
+     * @param {AppsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link MavenAGI.NotFoundError}
+     * @throws {@link MavenAGI.BadRequestError}
+     * @throws {@link MavenAGI.PayloadTooLargeError}
+     * @throws {@link MavenAGI.TooManyRequestsError}
+     * @throws {@link MavenAGI.ServerError}
+     * @throws {@link errors.MavenAGIError}
+     * @throws {@link errors.MavenAGITimeoutError}
+     *
+     * @example
+     *     await client.apps.get("appId")
+     */
+    public get(appId: string, requestOptions?: AppsClient.RequestOptions): core.HttpResponsePromise<MavenAGI.App> {
+        return core.HttpResponsePromise.fromPromise(this.__get(appId, requestOptions));
+    }
+
+    private async __get(
+        appId: string,
+        requestOptions?: AppsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<MavenAGI.App>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Organization-Id": requestOptions?.organizationId ?? this._options?.organizationId,
+                "X-Agent-Id": requestOptions?.agentId ?? this._options?.agentId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.MavenAGIEnvironment.Production,
+                `/v1/apps/${core.url.encodePathParam(appId, errors.MavenAGIError)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.App.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new MavenAGI.NotFoundError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 400:
+                    throw new MavenAGI.BadRequestError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 413:
+                    throw new MavenAGI.PayloadTooLargeError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new MavenAGI.TooManyRequestsError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new MavenAGI.ServerError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.MavenAGIError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/apps/{appId}");
+    }
+
+    /**
      * Change some fields of an app your organization owns. Fields the request leaves out keep their
      * values. Set a text field to null to clear it; send `[]` to empty a list.
      *
      * An app your organization doesn't own, or that doesn't exist, is a 403. Requesting a permission
-     * you don't hold is a 403. It can't change an app with a hosted deployment, made in App Studio, or
-     * an agent's own app (409), and it can't change the permissions of an app other organizations can
-     * install, because the change would reach them with no consent (409).
+     * you don't hold is a 403. It can't change an app with a hosted deployment, made in App Studio
+     * (409), and it can't change the permissions of an app other organizations can install, because
+     * the change would reach them with no consent (409).
      *
      * <Note>**Required permission:** `edit:apps`</Note>
      *
@@ -338,7 +468,7 @@ export class AppsClient {
 
     /**
      * Search the apps your organization owns, newest first unless `sortDesc` is false, with how many
-     * agents each is installed on. Leaves out each agent's own app.
+     * agents each is installed on. Includes each agent's own app, which holds that agent's Functions.
      *
      * <Note>**Required permission:** `read:apps`</Note>
      *

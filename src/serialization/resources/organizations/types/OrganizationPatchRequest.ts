@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { OrganizationStatus } from "./OrganizationStatus";
 
 export const OrganizationPatchRequest: core.serialization.ObjectSchema<
     serializers.OrganizationPatchRequest.Raw,
@@ -10,11 +11,13 @@ export const OrganizationPatchRequest: core.serialization.ObjectSchema<
 > = core.serialization.object({
     name: core.serialization.string().optional(),
     defaultLanguage: core.serialization.string().optional(),
+    status: OrganizationStatus.optional(),
 });
 
 export declare namespace OrganizationPatchRequest {
     export interface Raw {
         name?: string | null;
         defaultLanguage?: string | null;
+        status?: OrganizationStatus.Raw | null;
     }
 }

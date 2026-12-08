@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../../api/index";
 import * as core from "../../../../../core";
 import * as serializers from "../../../../index";
+import { EventTriggerType } from "../../../commons/types/EventTriggerType";
 import { FunctionVersionBinding } from "../../../commons/types/FunctionVersionBinding";
 import { TriggerRateLimit } from "../../types/TriggerRateLimit";
 import { TriggerSchedule } from "../../types/TriggerSchedule";
@@ -12,6 +13,7 @@ export const PartialUpdateRequest: core.serialization.Schema<
     serializers.PartialUpdateRequest.Raw,
     Omit<MavenAGI.PartialUpdateRequest, "appId">
 > = core.serialization.object({
+    type: EventTriggerType.optional(),
     enabled: core.serialization.boolean().optional(),
     condition: core.serialization.lazy(() => serializers.EventCondition).optionalNullable(),
     schedule: TriggerSchedule.optionalNullable(),
@@ -22,6 +24,7 @@ export const PartialUpdateRequest: core.serialization.Schema<
 
 export declare namespace PartialUpdateRequest {
     export interface Raw {
+        type?: EventTriggerType.Raw | null;
         enabled?: boolean | null;
         condition?: (serializers.EventCondition.Raw | null | undefined) | null;
         schedule?: (TriggerSchedule.Raw | null | undefined) | null;

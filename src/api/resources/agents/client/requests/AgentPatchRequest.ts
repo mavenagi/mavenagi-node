@@ -11,6 +11,8 @@ export interface AgentPatchRequest {
     name?: string;
     /** The environment of the agent. */
     environment?: MavenAGI.AgentEnvironment;
+    /** Archive the agent with `INACTIVE`, or bring an archived agent back with `ACTIVE`. See `Agent.status`. */
+    status?: MavenAGI.AgentStatus;
     /** The agent's default timezone. This is used when a timezone is not set on a conversation. */
     defaultTimezone?: string;
     /**

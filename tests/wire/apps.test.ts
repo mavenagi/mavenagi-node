@@ -426,6 +426,271 @@ describe("AppsClient", () => {
         }).rejects.toThrow(MavenAGI.ServerError);
     });
 
+    test("get (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            requestedPermissions: ["requestedPermissions", "requestedPermissions"],
+            installCount: 1,
+            previewUrl: "previewUrl",
+            id: "id",
+            name: "name",
+            developerOrganizationId: "developerOrganizationId",
+            creator: {
+                organizationId: "organizationId",
+                name: "name",
+                website: "website",
+                email: "email",
+                phone: "phone",
+            },
+            visibility: "IN_DEVELOPMENT",
+            logoUrl: "logoUrl",
+            isAgentApp: true,
+            description: "description",
+            shortDescription: "shortDescription",
+            categories: ["COMMUNICATION", "COMMUNICATION"],
+            capabilities: ["ACTIONS", "ACTIONS"],
+            installationInstructions: "installationInstructions",
+            instructions: "instructions",
+            links: [
+                { title: "title", description: "description", url: "url" },
+                { title: "title", description: "description", url: "url" },
+            ],
+            settingsSchema: [
+                {
+                    type: "text",
+                    defaultValue: "defaultValue",
+                    validation: { pattern: "pattern", errorMessage: "errorMessage" },
+                    validations: [
+                        { pattern: "pattern", errorMessage: "errorMessage" },
+                        { pattern: "pattern", errorMessage: "errorMessage" },
+                    ],
+                    key: "key",
+                    displayName: "displayName",
+                    description: "description",
+                    visibility: "VISIBLE",
+                    required: true,
+                },
+                {
+                    type: "text",
+                    defaultValue: "defaultValue",
+                    validation: { pattern: "pattern", errorMessage: "errorMessage" },
+                    validations: [
+                        { pattern: "pattern", errorMessage: "errorMessage" },
+                        { pattern: "pattern", errorMessage: "errorMessage" },
+                    ],
+                    key: "key",
+                    displayName: "displayName",
+                    description: "description",
+                    visibility: "VISIBLE",
+                    required: true,
+                },
+            ],
+        };
+
+        server.mockEndpoint().get("/v1/apps/appId").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
+
+        const response = await client.apps.get("appId");
+        expect(response).toEqual({
+            requestedPermissions: ["requestedPermissions", "requestedPermissions"],
+            installCount: 1,
+            previewUrl: "previewUrl",
+            id: "id",
+            name: "name",
+            developerOrganizationId: "developerOrganizationId",
+            creator: {
+                organizationId: "organizationId",
+                name: "name",
+                website: "website",
+                email: "email",
+                phone: "phone",
+            },
+            visibility: "IN_DEVELOPMENT",
+            logoUrl: "logoUrl",
+            isAgentApp: true,
+            description: "description",
+            shortDescription: "shortDescription",
+            categories: ["COMMUNICATION", "COMMUNICATION"],
+            capabilities: ["ACTIONS", "ACTIONS"],
+            installationInstructions: "installationInstructions",
+            instructions: "instructions",
+            links: [
+                {
+                    title: "title",
+                    description: "description",
+                    url: "url",
+                },
+                {
+                    title: "title",
+                    description: "description",
+                    url: "url",
+                },
+            ],
+            settingsSchema: [
+                {
+                    type: "text",
+                    defaultValue: "defaultValue",
+                    validation: {
+                        pattern: "pattern",
+                        errorMessage: "errorMessage",
+                    },
+                    validations: [
+                        {
+                            pattern: "pattern",
+                            errorMessage: "errorMessage",
+                        },
+                        {
+                            pattern: "pattern",
+                            errorMessage: "errorMessage",
+                        },
+                    ],
+                    key: "key",
+                    displayName: "displayName",
+                    description: "description",
+                    visibility: "VISIBLE",
+                    required: true,
+                },
+                {
+                    type: "text",
+                    defaultValue: "defaultValue",
+                    validation: {
+                        pattern: "pattern",
+                        errorMessage: "errorMessage",
+                    },
+                    validations: [
+                        {
+                            pattern: "pattern",
+                            errorMessage: "errorMessage",
+                        },
+                        {
+                            pattern: "pattern",
+                            errorMessage: "errorMessage",
+                        },
+                    ],
+                    key: "key",
+                    displayName: "displayName",
+                    description: "description",
+                    visibility: "VISIBLE",
+                    required: true,
+                },
+            ],
+        });
+    });
+
+    test("get (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server.mockEndpoint().get("/v1/apps/appId").respondWith().statusCode(404).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.apps.get("appId");
+        }).rejects.toThrow(MavenAGI.NotFoundError);
+    });
+
+    test("get (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server.mockEndpoint().get("/v1/apps/appId").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.apps.get("appId");
+        }).rejects.toThrow(MavenAGI.BadRequestError);
+    });
+
+    test("get (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server.mockEndpoint().get("/v1/apps/appId").respondWith().statusCode(413).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.apps.get("appId");
+        }).rejects.toThrow(MavenAGI.PayloadTooLargeError);
+    });
+
+    test("get (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server.mockEndpoint().get("/v1/apps/appId").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.apps.get("appId");
+        }).rejects.toThrow(MavenAGI.TooManyRequestsError);
+    });
+
+    test("get (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server.mockEndpoint().get("/v1/apps/appId").respondWith().statusCode(500).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.apps.get("appId");
+        }).rejects.toThrow(MavenAGI.ServerError);
+    });
+
     test("patch (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new MavenAGIClient({

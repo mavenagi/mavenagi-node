@@ -1229,6 +1229,251 @@ describe("CapabilitiesClient", () => {
         }).rejects.toThrow(MavenAGI.ServerError);
     });
 
+    test("checkForUpgrade (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            functionBinding: {
+                functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+            },
+            publishedVersion: {
+                functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+            },
+            upgradeAvailable: true,
+            parameterChanges: {
+                added: [
+                    { name: "name", type: "STRING" },
+                    { name: "name", type: "STRING" },
+                ],
+                removed: [
+                    { name: "name", type: "STRING" },
+                    { name: "name", type: "STRING" },
+                ],
+                typeChanged: [
+                    { name: "name", from: "STRING", to: "STRING" },
+                    { name: "name", from: "STRING", to: "STRING" },
+                ],
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v1/capabilities/ACTION/referenceId/check-for-upgrade")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.capabilities.checkForUpgrade("ACTION", "referenceId");
+        expect(response).toEqual({
+            functionBinding: {
+                functionId: {
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                versionId: {
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+            },
+            publishedVersion: {
+                functionId: {
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                versionId: {
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+            },
+            upgradeAvailable: true,
+            parameterChanges: {
+                added: [
+                    {
+                        name: "name",
+                        type: "STRING",
+                    },
+                    {
+                        name: "name",
+                        type: "STRING",
+                    },
+                ],
+                removed: [
+                    {
+                        name: "name",
+                        type: "STRING",
+                    },
+                    {
+                        name: "name",
+                        type: "STRING",
+                    },
+                ],
+                typeChanged: [
+                    {
+                        name: "name",
+                        from: "STRING",
+                        to: "STRING",
+                    },
+                    {
+                        name: "name",
+                        from: "STRING",
+                        to: "STRING",
+                    },
+                ],
+            },
+        });
+    });
+
+    test("checkForUpgrade (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/capabilities/ACTION/referenceId/check-for-upgrade")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.capabilities.checkForUpgrade("ACTION", "referenceId");
+        }).rejects.toThrow(MavenAGI.NotFoundError);
+    });
+
+    test("checkForUpgrade (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/capabilities/ACTION/referenceId/check-for-upgrade")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.capabilities.checkForUpgrade("ACTION", "referenceId");
+        }).rejects.toThrow(MavenAGI.BadRequestError);
+    });
+
+    test("checkForUpgrade (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/capabilities/ACTION/referenceId/check-for-upgrade")
+            .respondWith()
+            .statusCode(413)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.capabilities.checkForUpgrade("ACTION", "referenceId");
+        }).rejects.toThrow(MavenAGI.PayloadTooLargeError);
+    });
+
+    test("checkForUpgrade (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/capabilities/ACTION/referenceId/check-for-upgrade")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.capabilities.checkForUpgrade("ACTION", "referenceId");
+        }).rejects.toThrow(MavenAGI.TooManyRequestsError);
+    });
+
+    test("checkForUpgrade (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/capabilities/ACTION/referenceId/check-for-upgrade")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.capabilities.checkForUpgrade("ACTION", "referenceId");
+        }).rejects.toThrow(MavenAGI.ServerError);
+    });
+
     test("searchCapabilities (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new MavenAGIClient({

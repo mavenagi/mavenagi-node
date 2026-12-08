@@ -4,17 +4,20 @@ import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { EntityId } from "./EntityId";
+import { LeveledEntityId } from "./LeveledEntityId";
 import { NovelSystemEventNoId } from "./NovelSystemEventNoId";
 
 export const SystemEvent: core.serialization.ObjectSchema<serializers.SystemEvent.Raw, MavenAGI.SystemEvent> =
     core.serialization
         .object({
-            id: EntityId,
+            id: EntityId.optional(),
+            leveledId: LeveledEntityId.optional(),
         })
         .extend(NovelSystemEventNoId);
 
 export declare namespace SystemEvent {
     export interface Raw extends NovelSystemEventNoId.Raw {
-        id: EntityId.Raw;
+        id?: EntityId.Raw | null;
+        leveledId?: LeveledEntityId.Raw | null;
     }
 }

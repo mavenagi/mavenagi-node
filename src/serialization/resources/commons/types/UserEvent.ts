@@ -9,6 +9,7 @@ import { EntityId } from "./EntityId";
 import { EventBaseNoId } from "./EventBaseNoId";
 import { EventUserInfo } from "./EventUserInfo";
 import { FeedbackInfo } from "./FeedbackInfo";
+import { LeveledEntityId } from "./LeveledEntityId";
 import { PageInfo } from "./PageInfo";
 import { UserEventName } from "./UserEventName";
 
@@ -16,6 +17,7 @@ export const UserEvent: core.serialization.ObjectSchema<serializers.UserEvent.Ra
     core.serialization
         .object({
             id: EntityId,
+            leveledId: LeveledEntityId.optional(),
             createdAt: core.serialization.date().optional(),
             createdBy: ChangeAuthor.optional(),
             eventName: UserEventName,
@@ -29,6 +31,7 @@ export const UserEvent: core.serialization.ObjectSchema<serializers.UserEvent.Ra
 export declare namespace UserEvent {
     export interface Raw extends EventBaseNoId.Raw {
         id: EntityId.Raw;
+        leveledId?: LeveledEntityId.Raw | null;
         createdAt?: string | null;
         createdBy?: ChangeAuthor.Raw | null;
         eventName: UserEventName.Raw;

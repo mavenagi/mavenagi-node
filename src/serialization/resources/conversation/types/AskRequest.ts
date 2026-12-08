@@ -9,12 +9,12 @@ import { AskRequestBase } from "./AskRequestBase";
 export const AskRequest: core.serialization.ObjectSchema<serializers.AskRequest.Raw, MavenAGI.AskRequest> =
     core.serialization
         .object({
-            userId: EntityIdBase,
+            userId: EntityIdBase.optional(),
         })
         .extend(AskRequestBase);
 
 export declare namespace AskRequest {
     export interface Raw extends AskRequestBase.Raw {
-        userId: EntityIdBase.Raw;
+        userId?: EntityIdBase.Raw | null;
     }
 }

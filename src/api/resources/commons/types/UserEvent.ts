@@ -3,8 +3,14 @@
 import type * as MavenAGI from "../../../index";
 
 export interface UserEvent extends MavenAGI.EventBaseNoId {
-    /** The unique ID of the event */
+    /** The unique ID of the event. `leveledId` carries the same ID with its level. */
     id: MavenAGI.EntityId;
+    /**
+     * The unique ID of the event, with the level it lives at, always `AGENT`: a user event
+     * belongs to an agent. Set on every event a search, get, or create returns; event hooks
+     * don't carry it yet.
+     */
+    leveledId?: MavenAGI.LeveledEntityId;
     /** The date and time the event was created */
     createdAt?: Date;
     /**

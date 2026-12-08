@@ -232,4 +232,261 @@ describe("ConversationKickoffsClient", () => {
             });
         }).rejects.toThrow(MavenAGI.ServerError);
     });
+
+    test("patch (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            kickoffId: {
+                organizationId: "organizationId",
+                agentId: "agentId",
+                type: "AGENT",
+                appId: "appId",
+                referenceId: "x",
+            },
+            functionBinding: {
+                functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+            },
+            name: "name",
+            description: "description",
+            createdAt: "2024-01-15T09:30:00Z",
+            updatedAt: "2024-01-15T09:30:00Z",
+            status: "ACTIVE",
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/v1/conversation-kickoffs/kickoffReferenceId")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.conversationKickoffs.patch("kickoffReferenceId");
+        expect(response).toEqual({
+            kickoffId: {
+                organizationId: "organizationId",
+                agentId: "agentId",
+                type: "AGENT",
+                appId: "appId",
+                referenceId: "x",
+            },
+            functionBinding: {
+                functionId: {
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                versionId: {
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+            },
+            name: "name",
+            description: "description",
+            createdAt: new Date("2024-01-15T09:30:00.000Z"),
+            updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            status: "ACTIVE",
+            createdBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
+            updatedBy: {
+                mavenUserId: {
+                    level: "AGENT",
+                    organizationId: "organizationId",
+                    agentId: "agentId",
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                name: "name",
+                actingAppId: "actingAppId",
+            },
+        });
+    });
+
+    test("patch (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .patch("/v1/conversation-kickoffs/kickoffReferenceId")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversationKickoffs.patch("kickoffReferenceId");
+        }).rejects.toThrow(MavenAGI.NotFoundError);
+    });
+
+    test("patch (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .patch("/v1/conversation-kickoffs/kickoffReferenceId")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversationKickoffs.patch("kickoffReferenceId");
+        }).rejects.toThrow(MavenAGI.BadRequestError);
+    });
+
+    test("patch (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .patch("/v1/conversation-kickoffs/kickoffReferenceId")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(413)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversationKickoffs.patch("kickoffReferenceId");
+        }).rejects.toThrow(MavenAGI.PayloadTooLargeError);
+    });
+
+    test("patch (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .patch("/v1/conversation-kickoffs/kickoffReferenceId")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversationKickoffs.patch("kickoffReferenceId");
+        }).rejects.toThrow(MavenAGI.TooManyRequestsError);
+    });
+
+    test("patch (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .patch("/v1/conversation-kickoffs/kickoffReferenceId")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversationKickoffs.patch("kickoffReferenceId");
+        }).rejects.toThrow(MavenAGI.ServerError);
+    });
 });

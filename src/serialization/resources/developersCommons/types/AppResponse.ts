@@ -3,7 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
-import { BaseDetailApp } from "../../developersCommons/types/BaseDetailApp";
+import { BaseDetailApp } from "./BaseDetailApp";
 
 export const AppResponse: core.serialization.ObjectSchema<serializers.AppResponse.Raw, MavenAGI.AppResponse> =
     core.serialization

@@ -9,6 +9,12 @@ import type * as MavenAGI from "../../../../index";
 export interface PartialUpdateRequest {
     /** The App ID of the trigger to update. If not provided, the ID of the calling app will be used. */
     appId?: string;
+    /**
+     * The type of event the trigger handles. Only a trigger bound to a Function, after
+     * this request, takes it; for any other trigger the request fails with a 400, because
+     * the app that registered the trigger sets its type again on every install and update.
+     */
+    type?: MavenAGI.EventTriggerType;
     /** Whether the trigger will be called by Maven. */
     enabled?: boolean;
     /** Narrows which events fire this trigger. Omitted leaves the current condition alone; an explicit null removes it, so the trigger fires for every event again. */
@@ -22,6 +28,12 @@ export interface PartialUpdateRequest {
     /**
      * The Function version to bind this trigger to. A null value unbinds it, so the app's
      * own handler runs it again.
+     *
+     * Bind a Function only to a trigger that your own app created, for example through Agent
+     * Designer or the Maven MCP server. An installed app registers its triggers again on every
+     * install and update, which replaces what it set, so a trigger it owns can stop matching the
+     * Function. To run new code in place of such a trigger, create a new trigger owned by your app
+     * and bind that. The Function itself can belong to any app.
      */
     functionBinding?: MavenAGI.FunctionVersionBinding | null;
 }

@@ -10,6 +10,7 @@ import { PiiCategory } from "../../commons/types/PiiCategory";
 import { AgentEnvironment } from "./AgentEnvironment";
 import { AgentMigrations } from "./AgentMigrations";
 import { AgentPrompting } from "./AgentPrompting";
+import { AgentStatus } from "./AgentStatus";
 
 export const Agent: core.serialization.ObjectSchema<serializers.Agent.Raw, MavenAGI.Agent> = core.serialization.object({
     agentId: EntityId,
@@ -19,6 +20,7 @@ export const Agent: core.serialization.ObjectSchema<serializers.Agent.Raw, Maven
     createdBy: ChangeAuthor.optional(),
     updatedBy: ChangeAuthor.optional(),
     environment: AgentEnvironment,
+    status: AgentStatus,
     defaultTimezone: core.serialization.string(),
     enabledPiiCategories: core.serialization.set(PiiCategory),
     migrations: AgentMigrations,
@@ -36,6 +38,7 @@ export declare namespace Agent {
         createdBy?: ChangeAuthor.Raw | null;
         updatedBy?: ChangeAuthor.Raw | null;
         environment: AgentEnvironment.Raw;
+        status: AgentStatus.Raw;
         defaultTimezone: string;
         enabledPiiCategories: PiiCategory.Raw[];
         migrations: AgentMigrations.Raw;

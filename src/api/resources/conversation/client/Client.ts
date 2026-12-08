@@ -36,7 +36,7 @@ export class ConversationClient {
      *
      * After initialization,
      * - metadata can be changed using the `updateConversationMetadata` API.
-     * - messages can be added to the conversation with the `appendNewMessages` or `ask` APIs.
+     * - messages can be added to the conversation with the `appendNewMessages`, `askSync` or `ask` APIs.
      *
      * <Note>**Required permission:** `ask:agent`</Note>
      *
@@ -842,6 +842,11 @@ export class ConversationClient {
     }
 
     /**
+     * @deprecated
+     *
+     * Deprecated: use `askSync`, which takes the same request and returns only the agent's reply instead of the
+     * whole conversation.
+     *
      * Get an answer from Maven for a given user question. If the user question or its answer already exists,
      * they will be reused and will not be updated. Messages do not allow modification once generated.
      *
@@ -1021,6 +1026,188 @@ export class ConversationClient {
             _response.rawResponse,
             "POST",
             "/v1/conversations/{conversationId}/ask",
+        );
+    }
+
+    /**
+     * Get an answer from Maven for a given user question, and return only the agent's reply to it. It takes the same
+     * request as `ask`, which returns the whole conversation. If the user question or its answer already
+     * exists, they will be reused and will not be updated.
+     *
+     * If no conversation with this ID exists for the calling app, `askSync` creates one, and it is live, not a
+     * simulation: its actions run against real systems. To test without acting on real systems, call `initialize`
+     * first with a `simulationContext` whose `defaultActionBehavior` is a `fixedResponse`. The lookup uses only the calling
+     * app. An ID from another app's conversation starts a new conversation under the calling app.
+     *
+     * The reply has no `logic`. To read the `logic`, the `summary` or the `analysis`, call `get`.
+     *
+     * A closed conversation (`open` set to false) takes no new questions and returns a 400. A conversation with
+     * `llmEnabled` set to false records the question and returns a 400, since the agent writes no reply.
+     *
+     * Concurrency Behavior:
+     * - If another API call is made for the same user question while a response is mid-stream, partial answers may be returned.
+     * - The second caller will receive a truncated or partial response depending on where the first stream is in its processing. The first caller's stream will remain unaffected and continue delivering the full response.
+     *
+     * Known Limitation:
+     * - The API does not currently expose metadata indicating whether a response or message is incomplete. This will be addressed in a future update.
+     *
+     * <Note>**Required permission:** `ask:agent`</Note>
+     *
+     * @param {string} conversationId - The ID of a new or existing conversation to use as context for the question
+     * @param {MavenAGI.AskRequest} request
+     * @param {ConversationClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link MavenAGI.NotFoundError}
+     * @throws {@link MavenAGI.BadRequestError}
+     * @throws {@link MavenAGI.PayloadTooLargeError}
+     * @throws {@link MavenAGI.TooManyRequestsError}
+     * @throws {@link MavenAGI.ServerError}
+     * @throws {@link errors.MavenAGIError}
+     * @throws {@link errors.MavenAGITimeoutError}
+     *
+     * @example
+     *     await client.conversation.askSync("conversation-0", {
+     *         conversationMessageId: {
+     *             referenceId: "message-0"
+     *         },
+     *         userId: {
+     *             referenceId: "user-0"
+     *         },
+     *         text: "How do I reset my password?",
+     *         attachments: [{
+     *                 type: "image/png",
+     *                 content: "iVBORw0KGgo..."
+     *             }],
+     *         transientData: {
+     *             "userToken": "abcdef123",
+     *             "queryApiKey": "foobar456"
+     *         },
+     *         timezone: "America/New_York"
+     *     })
+     */
+    public askSync(
+        conversationId: string,
+        request: MavenAGI.AskRequest,
+        requestOptions?: ConversationClient.RequestOptions,
+    ): core.HttpResponsePromise<MavenAGI.BotMessage> {
+        return core.HttpResponsePromise.fromPromise(this.__askSync(conversationId, request, requestOptions));
+    }
+
+    private async __askSync(
+        conversationId: string,
+        request: MavenAGI.AskRequest,
+        requestOptions?: ConversationClient.RequestOptions,
+    ): Promise<core.WithRawResponse<MavenAGI.BotMessage>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Organization-Id": requestOptions?.organizationId ?? this._options?.organizationId,
+                "X-Agent-Id": requestOptions?.agentId ?? this._options?.agentId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.MavenAGIEnvironment.Production,
+                `/v1/conversations/${core.url.encodePathParam(conversationId, errors.MavenAGIError)}/ask_sync`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(
+                serializers.AskRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
+                requestOptions?.additionalBodyParameters,
+            ),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.BotMessage.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new MavenAGI.NotFoundError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 400:
+                    throw new MavenAGI.BadRequestError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 413:
+                    throw new MavenAGI.PayloadTooLargeError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new MavenAGI.TooManyRequestsError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new MavenAGI.ServerError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.MavenAGIError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v1/conversations/{conversationId}/ask_sync",
         );
     }
 
@@ -1334,6 +1521,8 @@ export class ConversationClient {
      * `TEXT_INSERTED` for inserts.
      *
      * Update feedback or create it if it doesn't exist.
+     *
+     * Once the conversation has been deleted, the request can be refused with `409 Conflict`.
      *
      * @param {MavenAGI.FeedbackRequest} request
      * @param {ConversationClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -1973,7 +2162,7 @@ export class ConversationClient {
      * - Without `sort`, `search` returns the oldest conversations first. `searchCursor` returns the
      *   newest first unless `sortDesc` is `false`.
      * - Without a `filter`, `search` returns conversations of every `billable` value.
-     *   `searchCursor` leaves out `INELIGIBLE` ones unless `filter.billable` includes it.
+     *   `searchCursor` leaves out `INELIGIBLE` ones unless `filter.billable` includes it; a `resolutionStatus` filter replaces that default.
      *
      * <Note>**Required permission:** `read:conversations`</Note>
      *
@@ -2405,7 +2594,7 @@ export class ConversationClient {
      *
      * Shown in Agent Designer as "Import questions".
      *
-     * <Note>**Required permission:** `ask:agent`. Importing simulations also needs `read:agents` and `edit:agents`.</Note>
+     * <Note>**Required permission:** `create:simulations`. Importing simulations also needs `ask:agent`, `read:agents` and `edit:agents`.</Note>
      *
      * @param {core.file.Uploadable} file
      * @param {MavenAGI.SimulationImportRequest} request

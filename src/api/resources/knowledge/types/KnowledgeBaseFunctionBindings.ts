@@ -3,7 +3,8 @@
 import type * as MavenAGI from "../../../index";
 
 /**
- * The three Function versions that sync a knowledge base, all in its own app.
+ * The three Function versions that sync a knowledge base. Each Function is in the knowledge
+ * base's own app or in an app installed on its agent.
  */
 export interface KnowledgeBaseFunctionBindings {
     /** Fetches the lookup data the other two Functions need, once per sync. */

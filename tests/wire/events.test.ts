@@ -31,6 +31,14 @@ describe("EventsClient", () => {
                 appId: "appId",
                 referenceId: "x",
             },
+            leveledId: {
+                level: "AGENT",
+                organizationId: "organizationId",
+                agentId: "agentId",
+                type: "AGENT",
+                appId: "appId",
+                referenceId: "x",
+            },
             createdAt: "2024-01-15T09:30:00Z",
             createdBy: {
                 mavenUserId: {
@@ -143,6 +151,14 @@ describe("EventsClient", () => {
         expect(response).toEqual({
             eventType: "userEvent",
             id: {
+                organizationId: "organizationId",
+                agentId: "agentId",
+                type: "AGENT",
+                appId: "appId",
+                referenceId: "x",
+            },
+            leveledId: {
+                level: "AGENT",
                 organizationId: "organizationId",
                 agentId: "agentId",
                 type: "AGENT",
@@ -512,6 +528,14 @@ describe("EventsClient", () => {
                         appId: "appId",
                         referenceId: "x",
                     },
+                    leveledId: {
+                        level: "AGENT",
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
                     createdAt: "2024-01-15T09:30:00Z",
                     createdBy: {
                         mavenUserId: {
@@ -607,6 +631,14 @@ describe("EventsClient", () => {
                 {
                     eventType: "userEvent",
                     id: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    leveledId: {
+                        level: "AGENT",
                         organizationId: "organizationId",
                         agentId: "agentId",
                         type: "AGENT",
@@ -727,6 +759,14 @@ describe("EventsClient", () => {
                 {
                     eventType: "userEvent",
                     id: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    leveledId: {
+                        level: "AGENT",
                         organizationId: "organizationId",
                         agentId: "agentId",
                         type: "AGENT",
@@ -854,6 +894,14 @@ describe("EventsClient", () => {
                 {
                     eventType: "userEvent",
                     id: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    leveledId: {
+                        level: "AGENT",
                         organizationId: "organizationId",
                         agentId: "agentId",
                         type: "AGENT",
@@ -1147,6 +1195,14 @@ describe("EventsClient", () => {
                 appId: "appId",
                 referenceId: "x",
             },
+            leveledId: {
+                level: "AGENT",
+                organizationId: "organizationId",
+                agentId: "agentId",
+                type: "AGENT",
+                appId: "appId",
+                referenceId: "x",
+            },
             createdAt: "2024-01-15T09:30:00Z",
             createdBy: {
                 mavenUserId: {
@@ -1243,6 +1299,14 @@ describe("EventsClient", () => {
         expect(response).toEqual({
             eventType: "userEvent",
             id: {
+                organizationId: "organizationId",
+                agentId: "agentId",
+                type: "AGENT",
+                appId: "appId",
+                referenceId: "x",
+            },
+            leveledId: {
+                level: "AGENT",
                 organizationId: "organizationId",
                 agentId: "agentId",
                 type: "AGENT",

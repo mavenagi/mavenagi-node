@@ -4,7 +4,7 @@ import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { Page } from "../../commons/types/Page";
-import { AppResponse } from "./AppResponse";
+import { AppResponse } from "../../developersCommons/types/AppResponse";
 
 export const AppsSearchResponse: core.serialization.ObjectSchema<
     serializers.AppsSearchResponse.Raw,

@@ -19,6 +19,13 @@ import type * as MavenAGI from "../../../../index";
 export interface ActionPatchRequest {
     /** The App ID of the action to patch. If not provided the ID of the calling app will be used. */
     appId?: string;
+    /**
+     * Whether the action requires user interaction to execute. An action with a `FILE`
+     * parameter must require it. Only an action bound to a Function, after this request,
+     * takes it; for any other action the request fails with a 400, because the app that
+     * registered the action sets this value again on every install and update.
+     */
+    userInteractionRequired?: boolean;
     /** The instructions given to the LLM when determining whether to execute the action. */
     instructions?: string;
     /** Determines whether the action is sent to the LLM as part of a conversation. */
@@ -38,6 +45,12 @@ export interface ActionPatchRequest {
     /**
      * The Function version to bind this action to. A null value unbinds it, so the app's
      * own handler runs it again.
+     *
+     * Bind a Function only to a action that your own app created, for example through Agent
+     * Designer or the Maven MCP server. An installed app registers its actions again on every
+     * install and update, which replaces what it set, so a action it owns can stop matching the
+     * Function. To run new code in place of such a action, create a new action owned by your app
+     * and bind that. The Function itself can belong to any app.
      */
     functionBinding?: MavenAGI.FunctionVersionBinding | null;
     /**

@@ -24,4 +24,11 @@ export interface PatchCapabilityByTypeRequest {
      * deleting is done through the delete endpoint, so DELETED is rejected here.
      */
     status?: MavenAGI.CapabilityStatus;
+    /** The capability's display name. Must not be blank. */
+    name?: string;
+    /**
+     * What the capability does. Must not be blank. An intelligent field's description
+     * is at most 1024 characters.
+     */
+    description?: string;
 }

@@ -13,4 +13,6 @@ export interface Organization extends MavenAGI.BaseOrganization {
     createdBy?: MavenAGI.ChangeAuthor;
     /** Who last changed the organization, as `updatedAt` dates it. Absent when no one was recorded. */
     updatedBy?: MavenAGI.ChangeAuthor;
+    /** Whether the organization is archived (`INACTIVE`). Set through `patch`. Organizations start `ACTIVE`. */
+    status: MavenAGI.OrganizationStatus;
 }

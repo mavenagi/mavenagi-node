@@ -14,6 +14,7 @@ export const ActionPatchRequest: core.serialization.Schema<
     MavenAGI.ActionPatchRequest
 > = core.serialization.object({
     appId: core.serialization.string().optional(),
+    userInteractionRequired: core.serialization.boolean().optional(),
     instructions: core.serialization.string().optional(),
     llmInclusionStatus: LlmInclusionStatus.optional(),
     segmentId: EntityId.optionalNullable(),
@@ -25,6 +26,7 @@ export const ActionPatchRequest: core.serialization.Schema<
 export declare namespace ActionPatchRequest {
     export interface Raw {
         appId?: string | null;
+        userInteractionRequired?: boolean | null;
         instructions?: string | null;
         llmInclusionStatus?: LlmInclusionStatus.Raw | null;
         segmentId?: (EntityId.Raw | null | undefined) | null;

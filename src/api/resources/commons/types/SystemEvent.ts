@@ -3,6 +3,15 @@
 import type * as MavenAGI from "../../../index";
 
 export interface SystemEvent extends MavenAGI.NovelSystemEventNoId {
-    /** The unique ID of the event */
-    id: MavenAGI.EntityId;
+    /**
+     * The unique ID of the event. Use `leveledId`. An organization's own event, which belongs to
+     * none of its agents, has none.
+     */
+    id?: MavenAGI.EntityId;
+    /**
+     * The unique ID of the event, with the level it lives at: `AGENT`, or `ORGANIZATION` for an
+     * organization's own event, which only a search or get made without an agent returns. Set on
+     * every event a search, get, or create returns; event hooks don't carry it yet.
+     */
+    leveledId?: MavenAGI.LeveledEntityId;
 }

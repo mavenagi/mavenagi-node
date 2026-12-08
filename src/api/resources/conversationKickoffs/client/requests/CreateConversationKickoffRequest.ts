@@ -25,6 +25,12 @@ export interface CreateConversationKickoffRequest {
     /**
      * The Function version to bind this kickoff to. A bound kickoff runs exactly this
      * version. Omitting it keeps the kickoff's existing binding.
+     *
+     * Bind a Function only to a kickoff that your own app created, for example through Agent
+     * Designer or the Maven MCP server. An installed app registers its kickoffs again on every
+     * install and update, which replaces what it set, so a kickoff it owns can stop matching the
+     * Function. To run new code in place of such a kickoff, create a new kickoff owned by your app
+     * and bind that. The Function itself can belong to any app.
      */
     functionBinding?: MavenAGI.FunctionVersionBinding;
 }

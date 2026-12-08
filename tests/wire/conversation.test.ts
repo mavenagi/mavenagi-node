@@ -3575,7 +3575,7 @@ describe("ConversationClient", () => {
             agentId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { userId: { referenceId: "x" }, conversationMessageId: { referenceId: "x" } };
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
         const rawResponseBody = {};
 
         server
@@ -3589,9 +3589,6 @@ describe("ConversationClient", () => {
 
         await expect(async () => {
             return await client.conversation.ask("conversationId", {
-                userId: {
-                    referenceId: "x",
-                },
                 conversationMessageId: {
                     referenceId: "x",
                 },
@@ -3610,7 +3607,7 @@ describe("ConversationClient", () => {
             agentId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { userId: { referenceId: "x" }, conversationMessageId: { referenceId: "x" } };
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
         const rawResponseBody = {};
 
         server
@@ -3624,9 +3621,6 @@ describe("ConversationClient", () => {
 
         await expect(async () => {
             return await client.conversation.ask("conversationId", {
-                userId: {
-                    referenceId: "x",
-                },
                 conversationMessageId: {
                     referenceId: "x",
                 },
@@ -3645,7 +3639,7 @@ describe("ConversationClient", () => {
             agentId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { userId: { referenceId: "x" }, conversationMessageId: { referenceId: "x" } };
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
         const rawResponseBody = {};
 
         server
@@ -3659,9 +3653,6 @@ describe("ConversationClient", () => {
 
         await expect(async () => {
             return await client.conversation.ask("conversationId", {
-                userId: {
-                    referenceId: "x",
-                },
                 conversationMessageId: {
                     referenceId: "x",
                 },
@@ -3680,7 +3671,7 @@ describe("ConversationClient", () => {
             agentId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { userId: { referenceId: "x" }, conversationMessageId: { referenceId: "x" } };
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
         const rawResponseBody = {};
 
         server
@@ -3694,9 +3685,6 @@ describe("ConversationClient", () => {
 
         await expect(async () => {
             return await client.conversation.ask("conversationId", {
-                userId: {
-                    referenceId: "x",
-                },
                 conversationMessageId: {
                     referenceId: "x",
                 },
@@ -3715,7 +3703,7 @@ describe("ConversationClient", () => {
             agentId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { userId: { referenceId: "x" }, conversationMessageId: { referenceId: "x" } };
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
         const rawResponseBody = {};
 
         server
@@ -3729,9 +3717,251 @@ describe("ConversationClient", () => {
 
         await expect(async () => {
             return await client.conversation.ask("conversationId", {
-                userId: {
+                conversationMessageId: {
                     referenceId: "x",
                 },
+            });
+        }).rejects.toThrow(MavenAGI.ServerError);
+    });
+
+    test("askSync (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            conversationMessageId: { referenceId: "message-0" },
+            userId: { referenceId: "user-0" },
+            text: "How do I reset my password?",
+            attachments: [{ type: "image/png", content: "iVBORw0KGgo..." }],
+            transientData: { userToken: "abcdef123", queryApiKey: "foobar456" },
+            timezone: "America/New_York",
+        };
+        const rawResponseBody = {
+            botMessageType: "BOT_RESPONSE",
+            conversationMessageId: {
+                referenceId: "message-1",
+                appId: "myapp",
+                organizationId: "acme",
+                agentId: "support",
+                type: "CONVERSATION_MESSAGE",
+            },
+            status: "SENT",
+            responses: [{ type: "text", text: "Hi! Go to acme.com/reset-password" }],
+            metadata: { followupQuestions: ["What if I did not get the reset email?"], sources: [] },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v1/conversations/conversation-0/ask_sync")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.conversation.askSync("conversation-0", {
+            conversationMessageId: {
+                referenceId: "message-0",
+            },
+            userId: {
+                referenceId: "user-0",
+            },
+            text: "How do I reset my password?",
+            attachments: [
+                {
+                    type: "image/png",
+                    content: "iVBORw0KGgo...",
+                },
+            ],
+            transientData: {
+                userToken: "abcdef123",
+                queryApiKey: "foobar456",
+            },
+            timezone: "America/New_York",
+        });
+        expect(response).toEqual({
+            botMessageType: "BOT_RESPONSE",
+            conversationMessageId: {
+                referenceId: "message-1",
+                appId: "myapp",
+                organizationId: "acme",
+                agentId: "support",
+                type: "CONVERSATION_MESSAGE",
+            },
+            status: "SENT",
+            responses: [
+                {
+                    type: "text",
+                    text: "Hi! Go to acme.com/reset-password",
+                },
+            ],
+            metadata: {
+                followupQuestions: ["What if I did not get the reset email?"],
+                sources: [],
+            },
+        });
+    });
+
+    test("askSync (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/conversations/conversationId/ask_sync")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversation.askSync("conversationId", {
+                conversationMessageId: {
+                    referenceId: "x",
+                },
+            });
+        }).rejects.toThrow(MavenAGI.NotFoundError);
+    });
+
+    test("askSync (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/conversations/conversationId/ask_sync")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversation.askSync("conversationId", {
+                conversationMessageId: {
+                    referenceId: "x",
+                },
+            });
+        }).rejects.toThrow(MavenAGI.BadRequestError);
+    });
+
+    test("askSync (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/conversations/conversationId/ask_sync")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(413)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversation.askSync("conversationId", {
+                conversationMessageId: {
+                    referenceId: "x",
+                },
+            });
+        }).rejects.toThrow(MavenAGI.PayloadTooLargeError);
+    });
+
+    test("askSync (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/conversations/conversationId/ask_sync")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversation.askSync("conversationId", {
+                conversationMessageId: {
+                    referenceId: "x",
+                },
+            });
+        }).rejects.toThrow(MavenAGI.TooManyRequestsError);
+    });
+
+    test("askSync (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/conversations/conversationId/ask_sync")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversation.askSync("conversationId", {
                 conversationMessageId: {
                     referenceId: "x",
                 },
@@ -3856,7 +4086,7 @@ describe("ConversationClient", () => {
             agentId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { userId: { referenceId: "x" }, conversationMessageId: { referenceId: "x" } };
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
         const rawResponseBody = {};
 
         server
@@ -3870,9 +4100,6 @@ describe("ConversationClient", () => {
 
         await expect(async () => {
             return await client.conversation.askStream("conversationId", {
-                userId: {
-                    referenceId: "x",
-                },
                 conversationMessageId: {
                     referenceId: "x",
                 },
@@ -3891,7 +4118,7 @@ describe("ConversationClient", () => {
             agentId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { userId: { referenceId: "x" }, conversationMessageId: { referenceId: "x" } };
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
         const rawResponseBody = {};
 
         server
@@ -3905,9 +4132,6 @@ describe("ConversationClient", () => {
 
         await expect(async () => {
             return await client.conversation.askStream("conversationId", {
-                userId: {
-                    referenceId: "x",
-                },
                 conversationMessageId: {
                     referenceId: "x",
                 },
@@ -3926,7 +4150,7 @@ describe("ConversationClient", () => {
             agentId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { userId: { referenceId: "x" }, conversationMessageId: { referenceId: "x" } };
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
         const rawResponseBody = {};
 
         server
@@ -3940,9 +4164,6 @@ describe("ConversationClient", () => {
 
         await expect(async () => {
             return await client.conversation.askStream("conversationId", {
-                userId: {
-                    referenceId: "x",
-                },
                 conversationMessageId: {
                     referenceId: "x",
                 },
@@ -3961,7 +4182,7 @@ describe("ConversationClient", () => {
             agentId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { userId: { referenceId: "x" }, conversationMessageId: { referenceId: "x" } };
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
         const rawResponseBody = {};
 
         server
@@ -3975,9 +4196,6 @@ describe("ConversationClient", () => {
 
         await expect(async () => {
             return await client.conversation.askStream("conversationId", {
-                userId: {
-                    referenceId: "x",
-                },
                 conversationMessageId: {
                     referenceId: "x",
                 },
@@ -3996,7 +4214,7 @@ describe("ConversationClient", () => {
             agentId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { userId: { referenceId: "x" }, conversationMessageId: { referenceId: "x" } };
+        const rawRequestBody = { conversationMessageId: { referenceId: "x" } };
         const rawResponseBody = {};
 
         server
@@ -4010,9 +4228,6 @@ describe("ConversationClient", () => {
 
         await expect(async () => {
             return await client.conversation.askStream("conversationId", {
-                userId: {
-                    referenceId: "x",
-                },
                 conversationMessageId: {
                     referenceId: "x",
                 },

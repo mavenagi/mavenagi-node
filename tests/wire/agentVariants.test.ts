@@ -2649,6 +2649,410 @@ describe("AgentVariantsClient", () => {
         }).rejects.toThrow(MavenAGI.ServerError);
     });
 
+    test("listEdits (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            variantId: {
+                organizationId: "organizationId",
+                agentId: "agentId",
+                type: "AGENT",
+                appId: "appId",
+                referenceId: "x",
+            },
+            workingSetRevision: 1000000,
+            data: [
+                {
+                    editType: "intelligentField",
+                    edit: {
+                        entityId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                        debugInfo: { version: 1000000, parentVersion: 1000000 },
+                        payload: {
+                            name: "name",
+                            description: "description",
+                            status: "ACTIVE",
+                            validationType: "STRING",
+                            definition: "definition",
+                            enumOptions: [
+                                { value: "value", label: "label", description: "description" },
+                                { value: "value", label: "label", description: "description" },
+                            ],
+                        },
+                        updatedAt: "2024-01-15T09:30:00Z",
+                        updatedBy: {
+                            mavenUserId: {
+                                level: "AGENT",
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                            name: "name",
+                            actingAppId: "actingAppId",
+                        },
+                    },
+                },
+                {
+                    editType: "intelligentField",
+                    edit: {
+                        entityId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                        debugInfo: { version: 1000000, parentVersion: 1000000 },
+                        payload: {
+                            name: "name",
+                            description: "description",
+                            status: "ACTIVE",
+                            validationType: "STRING",
+                            definition: "definition",
+                            enumOptions: [
+                                { value: "value", label: "label", description: "description" },
+                                { value: "value", label: "label", description: "description" },
+                            ],
+                        },
+                        updatedAt: "2024-01-15T09:30:00Z",
+                        updatedBy: {
+                            mavenUserId: {
+                                level: "AGENT",
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                            name: "name",
+                            actingAppId: "actingAppId",
+                        },
+                    },
+                },
+            ],
+            agentSettingEdits: {
+                staged: {
+                    systemFallbackMessage: "systemFallbackMessage",
+                    contentSafetyViolationResponsePromptText: "contentSafetyViolationResponsePromptText",
+                },
+                cleared: ["SYSTEM_FALLBACK_MESSAGE"],
+                debugInfo: { SYSTEM_FALLBACK_MESSAGE: { version: 1000000, parentVersion: 1000000 } },
+                updatedAt: { SYSTEM_FALLBACK_MESSAGE: "2024-01-15T09:30:00Z" },
+                updatedBy: {
+                    SYSTEM_FALLBACK_MESSAGE: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                },
+            },
+            number: 1,
+            size: 1,
+            totalElements: 1000000,
+            totalPages: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v1/agent-variants/variantReferenceId/working-set")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.agentVariants.listEdits("variantReferenceId", {});
+        expect(response).toEqual({
+            variantId: {
+                organizationId: "organizationId",
+                agentId: "agentId",
+                type: "AGENT",
+                appId: "appId",
+                referenceId: "x",
+            },
+            workingSetRevision: 1000000,
+            data: [
+                {
+                    editType: "intelligentField",
+                    edit: {
+                        entityId: {
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        debugInfo: {
+                            version: 1000000,
+                            parentVersion: 1000000,
+                        },
+                        payload: {
+                            name: "name",
+                            description: "description",
+                            status: "ACTIVE",
+                            validationType: "STRING",
+                            definition: "definition",
+                            enumOptions: [
+                                {
+                                    value: "value",
+                                    label: "label",
+                                    description: "description",
+                                },
+                                {
+                                    value: "value",
+                                    label: "label",
+                                    description: "description",
+                                },
+                            ],
+                        },
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        updatedBy: {
+                            mavenUserId: {
+                                level: "AGENT",
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                            name: "name",
+                            actingAppId: "actingAppId",
+                        },
+                    },
+                },
+                {
+                    editType: "intelligentField",
+                    edit: {
+                        entityId: {
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        debugInfo: {
+                            version: 1000000,
+                            parentVersion: 1000000,
+                        },
+                        payload: {
+                            name: "name",
+                            description: "description",
+                            status: "ACTIVE",
+                            validationType: "STRING",
+                            definition: "definition",
+                            enumOptions: [
+                                {
+                                    value: "value",
+                                    label: "label",
+                                    description: "description",
+                                },
+                                {
+                                    value: "value",
+                                    label: "label",
+                                    description: "description",
+                                },
+                            ],
+                        },
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        updatedBy: {
+                            mavenUserId: {
+                                level: "AGENT",
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                            name: "name",
+                            actingAppId: "actingAppId",
+                        },
+                    },
+                },
+            ],
+            agentSettingEdits: {
+                staged: {
+                    systemFallbackMessage: "systemFallbackMessage",
+                    contentSafetyViolationResponsePromptText: "contentSafetyViolationResponsePromptText",
+                },
+                cleared: new Set(["SYSTEM_FALLBACK_MESSAGE"]),
+                debugInfo: {
+                    SYSTEM_FALLBACK_MESSAGE: {
+                        version: 1000000,
+                        parentVersion: 1000000,
+                    },
+                },
+                updatedAt: {
+                    SYSTEM_FALLBACK_MESSAGE: new Date("2024-01-15T09:30:00.000Z"),
+                },
+                updatedBy: {
+                    SYSTEM_FALLBACK_MESSAGE: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                },
+            },
+            number: 1,
+            size: 1,
+            totalElements: 1000000,
+            totalPages: 1,
+        });
+    });
+
+    test("listEdits (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/agent-variants/variantReferenceId/working-set")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentVariants.listEdits("variantReferenceId", {});
+        }).rejects.toThrow(MavenAGI.NotFoundError);
+    });
+
+    test("listEdits (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/agent-variants/variantReferenceId/working-set")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentVariants.listEdits("variantReferenceId", {});
+        }).rejects.toThrow(MavenAGI.BadRequestError);
+    });
+
+    test("listEdits (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/agent-variants/variantReferenceId/working-set")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(413)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentVariants.listEdits("variantReferenceId", {});
+        }).rejects.toThrow(MavenAGI.PayloadTooLargeError);
+    });
+
+    test("listEdits (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/agent-variants/variantReferenceId/working-set")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentVariants.listEdits("variantReferenceId", {});
+        }).rejects.toThrow(MavenAGI.TooManyRequestsError);
+    });
+
+    test("listEdits (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/agent-variants/variantReferenceId/working-set")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agentVariants.listEdits("variantReferenceId", {});
+        }).rejects.toThrow(MavenAGI.ServerError);
+    });
+
     test("getEntityEdit (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new MavenAGIClient({

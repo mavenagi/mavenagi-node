@@ -8,7 +8,7 @@ export type ConversationAudience =
     | MavenAGI.ConversationAudience.AllUsers
     /**
      * Only the listed users may take part in the conversation. A `USER` message from anyone else is
-     * rejected with a 400 on `ask`, `askStream` and `appendNewMessages`, and on the `initialize` that
+     * rejected with a 400 on `ask`, `askSync`, `askStream` and `appendNewMessages`, and on the `initialize` that
      * creates the conversation; a repeat `initialize` saves no messages. Messages from human agents and
      * external systems are not checked, and voice caller messages are not checked yet. */
     | MavenAGI.ConversationAudience.Users;

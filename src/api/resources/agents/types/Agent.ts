@@ -17,6 +17,8 @@ export interface Agent {
     updatedBy?: MavenAGI.ChangeAuthor;
     /** The environment of the agent. Default is `DEMO`. */
     environment: MavenAGI.AgentEnvironment;
+    /** Whether the agent is archived (`INACTIVE`) or in use (`ACTIVE`). Agents start `ACTIVE`; set it through `patch`. */
+    status: MavenAGI.AgentStatus;
     /** The agent's default timezone. This is used when a timezone is not set on a conversation. */
     defaultTimezone: string;
     /**

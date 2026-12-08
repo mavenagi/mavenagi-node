@@ -10,10 +10,14 @@ export const PatchCapabilityByTypeRequest: core.serialization.Schema<
     Omit<MavenAGI.PatchCapabilityByTypeRequest, "appId" | "variantReferenceId" | "variantAppId">
 > = core.serialization.object({
     status: CapabilityStatus.optional(),
+    name: core.serialization.string().optional(),
+    description: core.serialization.string().optional(),
 });
 
 export declare namespace PatchCapabilityByTypeRequest {
     export interface Raw {
         status?: CapabilityStatus.Raw | null;
+        name?: string | null;
+        description?: string | null;
     }
 }

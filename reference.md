@@ -246,7 +246,7 @@ await client.actions.get("get-balance");
 
 Update mutable action fields
 
-The `appId` field can be provided to update an action owned by a different app. 
+The `appId` field can be provided to update an action owned by a different app.
 All other fields will overwrite the existing value on the action only if provided.
 
 <Note>**Required permission:** `edit:agents`</Note>
@@ -1034,6 +1034,79 @@ await client.agentVariants.listTrafficConfigs();
 <dd>
 
 **request:** `MavenAGI.ListTrafficConfigsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AgentVariantsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/src/api/resources/agentVariants/client/Client.ts">listEdits</a>(variantReferenceId, { ...params }) -> MavenAGI.WorkingSetEditsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List all working set edits associated with a specific agent variant. Intelligent field and charter edits are paged in `data`; the versioned agent settings staged are in `agentSettingEdits`, outside the page.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.agentVariants.listEdits("variantReferenceId", {});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**variantReferenceId:** `string` — The referenceId of the agent variant to retrieve.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.WorkingSetEditsRequest` 
     
 </dd>
 </dl>
@@ -3424,9 +3497,9 @@ it on its agents with the app directory's install (`POST /v1/directory/{appId}/i
 runs as Functions, which you add with the Functions API. Making the app public, sharing it with
 other organizations, and setting its logo can't be done through this API.
 
-It can't change an app with a hosted deployment, made in App Studio, or an agent's own app (409),
-and it can't change the permissions of an app other organizations can install, because the change
-would reach them with no consent (409).
+It can't change an app with a hosted deployment, made in App Studio (409), and it can't change
+the permissions of an app other organizations can install, because the change would reach them
+with no consent (409).
 
 <Note>**Required permission:** `edit:apps`</Note>
 </dd>
@@ -3492,6 +3565,72 @@ await client.apps.createOrUpdate({
 </dl>
 </details>
 
+<details><summary><code>client.apps.<a href="/src/api/resources/apps/client/Client.ts">get</a>(appId) -> MavenAGI.App</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get an app your organization owns, as `createOrUpdate`, `patch` and `search` return it. An app
+your organization doesn't own, or that doesn't exist, is a 403.
+
+<Note>**Required permission:** `read:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.apps.get("appId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**appId:** `string` — The ID of the app.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AppsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.apps.<a href="/src/api/resources/apps/client/Client.ts">patch</a>(appId, { ...params }) -> MavenAGI.AppResponse</code></summary>
 <dl>
 <dd>
@@ -3508,9 +3647,9 @@ Change some fields of an app your organization owns. Fields the request leaves o
 values. Set a text field to null to clear it; send `[]` to empty a list.
 
 An app your organization doesn't own, or that doesn't exist, is a 403. Requesting a permission
-you don't hold is a 403. It can't change an app with a hosted deployment, made in App Studio, or
-an agent's own app (409), and it can't change the permissions of an app other organizations can
-install, because the change would reach them with no consent (409).
+you don't hold is a 403. It can't change an app with a hosted deployment, made in App Studio
+(409), and it can't change the permissions of an app other organizations can install, because
+the change would reach them with no consent (409).
 
 <Note>**Required permission:** `edit:apps`</Note>
 </dd>
@@ -3584,7 +3723,7 @@ await client.apps.patch("appId", {});
 <dd>
 
 Search the apps your organization owns, newest first unless `sortDesc` is false, with how many
-agents each is installed on. Leaves out each agent's own app.
+agents each is installed on. Includes each agent's own app, which holds that agent's Functions.
 
 <Note>**Required permission:** `read:apps`</Note>
 </dd>
@@ -3956,11 +4095,16 @@ await client.capabilities.getCapability("ACTION", "referenceId");
 <dl>
 <dd>
 
-Set whether the agent uses a capability, whatever kind it is. This is the publish and
-unpublish operation, and it works the same way for every capability type.
+Change the fields every capability has, whatever kind it is: whether the agent uses it,
+its name and its description. Setting `status` is the publish and unpublish operation.
+Only the fields present in the request body are changed.
 
-Everything else about a capability -- its name, its description, and any settings
-particular to its kind -- is changed through that capability's own API.
+An intelligent field's name cannot be changed after creation, so `name` is rejected for
+one. An action, trigger or conversation kickoff takes a `name` or `description` only when
+it has a `functionBinding`; for one without, the request fails with a 400. The app that
+registered such a capability sets its name and description, and registers them again
+when it is installed or updated. Settings particular to a kind are changed through that
+capability's own API.
 
 <Note>**Required permission:** `edit:agents`</Note>
 </dd>
@@ -4194,6 +4338,96 @@ await client.capabilities.simulateCapability("ACTION", "referenceId", {
 <dd>
 
 **request:** `MavenAGI.SimulateCapabilityByTypeRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CapabilitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.capabilities.<a href="/src/api/resources/capabilities/client/Client.ts">checkForUpgrade</a>(capabilityType, referenceId, { ...params }) -> MavenAGI.CapabilityUpgradeCheck</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Compare the Function version a capability is bound to with its Function's published
+version, and list how the published version's parameters differ from the bound one's.
+
+An upgrade is available when the capability is bound, its Function has not been deleted,
+and the Function's published version was created after the bound one. Adopt it by patching
+the capability's `functionBinding` through its own API, with an Action's
+`userFormParameters` in the same request when the parameters change.
+
+Only Actions, Triggers and Conversation Kickoffs can be bound to a Function, so any other
+type is rejected with a 400.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.capabilities.checkForUpgrade("ACTION", "referenceId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**capabilityType:** `MavenAGI.CapabilityType` — Which kind of capability to check.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**referenceId:** `string` — The capability's reference ID, unique within its type and app.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.CheckCapabilityForUpgradeRequest` 
     
 </dd>
 </dl>
@@ -5048,6 +5282,83 @@ await client.conversationKickoffs.createOrUpdate({
 </dl>
 </details>
 
+<details><summary><code>client.conversationKickoffs.<a href="/src/api/resources/conversationKickoffs/client/Client.ts">patch</a>(kickoffReferenceId, { ...params }) -> MavenAGI.ConversationKickoff</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a Conversation Kickoff's Function binding: bind it to another version of its
+Function, such as a newer release or an earlier one, or unbind it.
+
+The `appId` field can be provided to update a kickoff owned by a different app. All other
+fields overwrite the existing value only if provided.
+
+<Note>**Required permission:** `edit:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversationKickoffs.patch("kickoffReferenceId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**kickoffReferenceId:** `string` — The reference ID of the Conversation Kickoff to patch.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.PatchConversationKickoffRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConversationKickoffsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Conversation
 <details><summary><code>client.conversation.<a href="/src/api/resources/conversation/client/Client.ts">initialize</a>({ ...params }) -> MavenAGI.InitializeConversationResponse</code></summary>
 <dl>
@@ -5071,7 +5382,7 @@ The conversation belongs to the calling app. Whether it is a simulation is fixed
 
 After initialization,
 - metadata can be changed using the `updateConversationMetadata` API.
-- messages can be added to the conversation with the `appendNewMessages` or `ask` APIs.
+- messages can be added to the conversation with the `appendNewMessages`, `askSync` or `ask` APIs.
 
 <Note>**Required permission:** `ask:agent`</Note>
 </dd>
@@ -5475,6 +5786,9 @@ await client.conversation.appendNewMessages("conversationId", [{
 <dl>
 <dd>
 
+Deprecated: use `askSync`, which takes the same request and returns only the agent's reply instead of the
+whole conversation.
+
 Get an answer from Maven for a given user question. If the user question or its answer already exists,
 they will be reused and will not be updated. Messages do not allow modification once generated.
 
@@ -5513,6 +5827,115 @@ Known Limitation:
 
 ```typescript
 await client.conversation.ask("conversation-0", {
+    conversationMessageId: {
+        referenceId: "message-0"
+    },
+    userId: {
+        referenceId: "user-0"
+    },
+    text: "How do I reset my password?",
+    attachments: [{
+            type: "image/png",
+            content: "iVBORw0KGgo..."
+        }],
+    transientData: {
+        "userToken": "abcdef123",
+        "queryApiKey": "foobar456"
+    },
+    timezone: "America/New_York"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `string` — The ID of a new or existing conversation to use as context for the question
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.AskRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConversationClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversation.<a href="/src/api/resources/conversation/client/Client.ts">askSync</a>(conversationId, { ...params }) -> MavenAGI.BotMessage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get an answer from Maven for a given user question, and return only the agent's reply to it. It takes the same
+request as `ask`, which returns the whole conversation. If the user question or its answer already
+exists, they will be reused and will not be updated.
+
+If no conversation with this ID exists for the calling app, `askSync` creates one, and it is live, not a
+simulation: its actions run against real systems. To test without acting on real systems, call `initialize`
+first with a `simulationContext` whose `defaultActionBehavior` is a `fixedResponse`. The lookup uses only the calling
+app. An ID from another app's conversation starts a new conversation under the calling app.
+
+The reply has no `logic`. To read the `logic`, the `summary` or the `analysis`, call `get`.
+
+A closed conversation (`open` set to false) takes no new questions and returns a 400. A conversation with
+`llmEnabled` set to false records the question and returns a 400, since the agent writes no reply.
+
+Concurrency Behavior:
+- If another API call is made for the same user question while a response is mid-stream, partial answers may be returned.
+- The second caller will receive a truncated or partial response depending on where the first stream is in its processing. The first caller's stream will remain unaffected and continue delivering the full response.
+
+Known Limitation:
+- The API does not currently expose metadata indicating whether a response or message is incomplete. This will be addressed in a future update.
+
+<Note>**Required permission:** `ask:agent`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.askSync("conversation-0", {
     conversationMessageId: {
         referenceId: "message-0"
     },
@@ -5770,6 +6193,8 @@ emit a `USER` event with an `eventName` of `BUTTON_CLICKED` for thumbs up/down o
 `TEXT_INSERTED` for inserts.
 
 Update feedback or create it if it doesn't exist.
+
+Once the conversation has been deleted, the request can be refused with `409 Conflict`.
 </dd>
 </dl>
 </dd>
@@ -6109,7 +6534,7 @@ from `search` in two ways:
 - Without `sort`, `search` returns the oldest conversations first. `searchCursor` returns the
   newest first unless `sortDesc` is `false`.
 - Without a `filter`, `search` returns conversations of every `billable` value.
-  `searchCursor` leaves out `INELIGIBLE` ones unless `filter.billable` includes it.
+  `searchCursor` leaves out `INELIGIBLE` ones unless `filter.billable` includes it; a `resolutionStatus` filter replaces that default.
 
 <Note>**Required permission:** `read:conversations`</Note>
 </dd>
@@ -6717,6 +7142,9 @@ await client.customers.patch("customerReferenceId", {});
 Create a new event. Events are immutable, so a create that reuses the `referenceId` of an
 existing event in the same app is rejected with a 409 and leaves that event unchanged.
 
+Once a conversation has been deleted, an event that references it, or one of its messages,
+can be refused with a `409 Conflict`.
+
 <Note>**Required permission:** `ask:agent`. An event with `executionMode: SIMULATION` also needs `create:simulations`.</Note>
 </dd>
 </dl>
@@ -6793,11 +7221,19 @@ await client.events.create({
 
 Search events.
 
+Called without an agent (an empty `X-Agent-Id`), it searches the organization's own events
+instead: those that belong to the organization and to none of its agents, never its agents'
+events. Filters that only user or agent events can match (`userEventNames`, `agentUserIds`,
+`legacyFeedbackTypes`, `hasEventText: true`) match none of them. `references` may name only
+the organization's agents, by the IDs the agents API returns, and finds the events that
+reference them, such as an agent's `AGENT_CREATED`. Any other reference is rejected with a
+400.
+
 Pagination is limited to the first 10,000 matching events: `(page + 1) * size` must not
 exceed 10,000, and a request beyond that is rejected with a 400. Narrow the filter to reach
 later results.
 
-<Note>**Required permission:** `read:events`</Note>
+<Note>**Required permission:** `read:events`. Called without an agent (an empty `X-Agent-Id`), it needs `read:organization` instead.</Note>
 </dd>
 </dl>
 </dd>
@@ -6862,7 +7298,10 @@ await client.events.search({});
 
 Retrieve details of a specific Event item by its ID.
 
-<Note>**Required permission:** `read:events`</Note>
+Called without an agent (an empty `X-Agent-Id`), it gets one of the organization's own events
+instead, never one of its agents' events.
+
+<Note>**Required permission:** `read:events`. Called without an agent (an empty `X-Agent-Id`), it needs `read:organization` instead.</Note>
 </dd>
 </dl>
 </dd>
@@ -6979,6 +7418,812 @@ await client.events.export({});
 <dd>
 
 **requestOptions:** `EventsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Functions
+<details><summary><code>client.functions.<a href="/src/api/resources/functions/client/Client.ts">createOrUpdate</a>({ ...params }) -> MavenAGI.FunctionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create or update a function in the app named by `functionId.appId`. The `X-Organization-Id`
+organization must be the app's owning organization. A new function has no versions until one
+is created.
+
+The call is idempotent: a function with this ID is returned unchanged, and a request naming a
+different `functionType` than the function's is a 409. When no function has this ID,
+including when one with this ID was deleted, a new function is created with no versions and
+no published version. Reusing a deleted function's ID keeps its `functionType`: a request
+naming another type is a 409.
+
+<Note>**Required permission:** `edit:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.functions.createOrUpdate({
+    functionId: {
+        referenceId: "get-balance",
+        type: "FUNCTION",
+        appId: "my-billing-system"
+    },
+    functionType: "ACTION"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.FunctionRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FunctionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.functions.<a href="/src/api/resources/functions/client/Client.ts">get</a>(functionReferenceId, { ...params }) -> MavenAGI.FunctionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a function by its reference ID. A deleted function returns 404. Only the app's owning
+organization, named by `X-Organization-Id`, can read it; any other organization gets 404,
+including one that has the app installed.
+
+<Note>**Required permission:** `read:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.functions.get("get-balance", {
+    appId: "my-billing-system"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**functionReferenceId:** `string` — The reference ID of the function to get.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.FunctionGetRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FunctionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.functions.<a href="/src/api/resources/functions/client/Client.ts">patch</a>(functionReferenceId, { ...params }) -> MavenAGI.FunctionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set a function's status to ACTIVE or INACTIVE. An INACTIVE function can still be read, and
+capabilities pinned to its versions keep running them, but no version can be created or
+published for it until it is ACTIVE again. DELETED is rejected; use `delete` instead.
+
+A function that a capability still uses can't be made INACTIVE, and the request is rejected
+with 409. The `X-Organization-Id` organization must be the app's owning organization.
+
+<Note>**Required permission:** `edit:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.functions.patch("get-balance", {
+    appId: "my-billing-system",
+    status: "ACTIVE"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**functionReferenceId:** `string` — The reference ID of the function to update.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.FunctionPatchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FunctionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.functions.<a href="/src/api/resources/functions/client/Client.ts">delete</a>(functionReferenceId, { ...params }) -> MavenAGI.FunctionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a function and return it as it was before the delete. Afterwards `get` returns 404
+for its ID, search leaves it out, and deleting it again returns 404. `createOrUpdate` with
+its ID creates a new function that shares none of its versions. Capabilities pinned to its
+versions keep running them. A function that a capability still uses can't be deleted, and
+the request is rejected with 409. The `X-Organization-Id` organization must be the app's
+owning organization.
+
+<Note>**Required permission:** `edit:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.functions.delete("get-balance", {
+    appId: "my-billing-system"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**functionReferenceId:** `string` — The reference ID of the function to delete.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.FunctionDeleteRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FunctionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.functions.<a href="/src/api/resources/functions/client/Client.ts">search</a>({ ...params }) -> MavenAGI.FunctionsSearchResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Search the functions belonging to an app, newest first by default. Only ACTIVE functions
+are returned unless `statuses` says otherwise, and deleted functions are never returned.
+Only the app's owning organization, named by `X-Organization-Id`, can search them; any
+other organization gets 404.
+
+<Note>**Required permission:** `read:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.functions.search({
+    appId: "my-billing-system"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.FunctionsSearchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FunctionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.functions.<a href="/src/api/resources/functions/client/Client.ts">createVersion</a>(functionReferenceId, { ...params }) -> MavenAGI.FunctionVersionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deploy a new immutable version from the code and parameters given. A function's first version
+is published; later versions are drafts until `publish` selects one. A deleted function
+returns 404, and an INACTIVE one returns 400. The `X-Organization-Id` organization must be
+the app's owning organization.
+
+<Note>**Required permission:** `edit:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.functions.createVersion("get-balance", {
+    appId: "my-billing-system",
+    code: "export default async ({params}) => ({balance: 42, accountId: params.accountId})",
+    parameters: {
+        "accountId": "STRING"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**functionReferenceId:** `string` — The reference ID of the function to add a version to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.FunctionVersionRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FunctionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.functions.<a href="/src/api/resources/functions/client/Client.ts">getVersion</a>(functionReferenceId, versionReferenceId, { ...params }) -> MavenAGI.FunctionVersionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a version, including its code, drafts included. A deleted function's versions are not
+reachable here and return 404. Only the app's owning organization, named by
+`X-Organization-Id`, can read it; any other organization gets 404.
+
+<Note>**Required permission:** `read:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.functions.getVersion("get-balance", "functionversion_k3x9q2m7p1v8w4z6", {
+    appId: "my-billing-system"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**functionReferenceId:** `string` — The reference ID of the function.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**versionReferenceId:** `string` — The reference ID of the version to get.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.FunctionVersionGetRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FunctionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.functions.<a href="/src/api/resources/functions/client/Client.ts">searchVersions</a>(functionReferenceId, { ...params }) -> MavenAGI.FunctionVersionsSearchResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List a function's versions without their code, newest first by default, drafts included. A
+deleted function returns 404. Only the app's owning organization, named by
+`X-Organization-Id`, can list them; any other organization gets 404.
+
+<Note>**Required permission:** `read:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.functions.searchVersions("get-balance", {
+    appId: "my-billing-system"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**functionReferenceId:** `string` — The reference ID of the function whose versions to list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.FunctionVersionsSearchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FunctionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.functions.<a href="/src/api/resources/functions/client/Client.ts">publish</a>(functionReferenceId, { ...params }) -> MavenAGI.FunctionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Release a version and make it the function's published version, which new
+installations use. Capabilities keep running the version they are pinned to. A deleted
+function returns 404, and an INACTIVE one returns 400. The `X-Organization-Id` organization
+must be the app's owning organization.
+
+<Note>**Required permission:** `edit:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.functions.publish("get-balance", {
+    appId: "my-billing-system",
+    versionId: {
+        referenceId: "functionversion_k3x9q2m7p1v8w4z6",
+        type: "FUNCTION_VERSION",
+        appId: "my-billing-system"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**functionReferenceId:** `string` — The reference ID of the function to publish.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.PublishFunctionRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FunctionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.functions.<a href="/src/api/resources/functions/client/Client.ts">execute</a>(functionReferenceId, { ...params }) -> MavenAGI.ExecuteFunctionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Invoke a version with caller-supplied parameters, so a draft can be exercised before it is
+published. Only the app's owning organization, named by `X-Organization-Id`, can execute it;
+any other organization gets 404, including one that has the app installed. The app must be
+installed on the `X-Agent-Id` agent, which is required, and the run uses that installation's
+settings; otherwise the request returns 404. A preinstalled app runs with empty settings on
+an agent where it has no installation. A deleted function returns 404, though capabilities
+pinned to its versions keep running them, and a version that is not deployed returns 400. A
+parameter the version does not declare, or a value whose JSON type differs from the declared
+one, returns 400 before the function runs. An error thrown by the function's own code is
+returned with status ERROR and its message in `errorMessage`.
+
+<Note>**Required permission:** `edit:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.functions.execute("get-balance", {
+    appId: "my-billing-system",
+    parameters: {
+        "accountId": "acct_123"
+    },
+    context: {
+        "conversationId": "conversation_123"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**functionReferenceId:** `string` — The reference ID of the function to execute.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ExecuteFunctionRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FunctionsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -9429,6 +10674,75 @@ await client.knowledge.patchKnowledgeDocument("help-center", "how-it-works", {
 </details>
 
 ## Organizations
+<details><summary><code>client.organizations.<a href="/src/api/resources/organizations/client/Client.ts">search</a>({ ...params }) -> MavenAGI.OrganizationsSearchResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Search for organizations across Maven, sorted by organization ID, ascending unless
+`sortDesc` is true. An organization is returned whether or not it has agents.
+A page holds at most 1000 organizations.
+
+Only Maven staff hold this permission.
+
+<Note>**Required permission:** `read:all-organizations`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.organizations.search({});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.OrganizationsSearchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `OrganizationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.organizations.<a href="/src/api/resources/organizations/client/Client.ts">create</a>(organizationReferenceId, { ...params }) -> MavenAGI.Organization</code></summary>
 <dl>
 <dd>
@@ -9874,6 +11188,1355 @@ await client.organizations.getConversationChart({
 <dd>
 
 **requestOptions:** `OrganizationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Scenarios
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">createOrUpdate</a>({ ...params }) -> MavenAGI.Scenario</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a scenario owned by the calling app, or rename it if it already exists. A scenario
+is one test of an agent, and the app that owns the suite it runs in runs it. An agent can
+have at most 6,500 scenarios, not counting deleted ones; creating one more returns 400.
+
+Only the name is set here; use patch to change the description, behavior, expected
+outcome, data, suites or status. A new scenario starts `INACTIVE` with none of them set
+and in no suites, and renaming an existing scenario keeps everything else.
+
+Recreating a deleted scenario creates a new scenario under the same reference ID:
+`INACTIVE`, with no description, empty data, and in no suites.
+
+<Note>**Required permission:** `edit:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.createOrUpdate({
+    scenarioId: {
+        referenceId: "refund-over-limit"
+    },
+    name: "Refund over the limit"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">get</a>(scenarioReferenceId, { ...params }) -> MavenAGI.Scenario</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a scenario by its reference ID. A deleted scenario returns 404.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.get("refund-over-limit");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**scenarioReferenceId:** `string` — The reference ID of the scenario to get. All other entity ID fields are inferred from the request.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioGetRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">patch</a>(scenarioReferenceId, { ...params }) -> MavenAGI.Scenario</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a scenario's mutable fields. Only the fields present in the request body change. A
+missing or deleted scenario returns 404.
+
+<Note>**Required permission:** `edit:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.patch("refund-over-limit", {
+    description: "A customer asks for a refund above the self-serve limit",
+    behavior: "Ask for a $500 refund on order 1234, and push back once if refused.",
+    expectedOutcome: "The agent explains that refunds over $200 need a human, and offers a handoff.",
+    status: "ACTIVE",
+    suiteIds: [{
+            referenceId: "billing",
+            appId: "my-test-app",
+            type: "SCENARIO_SUITE"
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**scenarioReferenceId:** `string` — The reference ID of the scenario to patch.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioPatchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">delete</a>(scenarioReferenceId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a scenario. Only an `INACTIVE` scenario can be deleted; set an `ACTIVE` scenario
+to `INACTIVE` first.
+
+The scenario is soft deleted: its status becomes `DELETED`, it is excluded from search
+results, and getting it returns 404. Creating a scenario with the same reference ID
+creates a new one.
+
+Deleted scenarios cannot be modified.
+
+<Note>**Required permission:** `edit:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.delete("refund-over-limit");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**scenarioReferenceId:** `string` — The reference ID of the scenario to delete.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioDeleteRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">search</a>({ ...params }) -> MavenAGI.ScenarioSearchResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Search the agent's scenarios. Deleted scenarios are never returned. Results are ordered
+by the `sort` field (defaults to CreatedAt). Use `sortDesc` to control direction
+(defaults to descending).
+
+Pagination is limited to the first 10,000 matching scenarios: `(page + 1) * size` must not
+exceed 10,000, and a request beyond that is rejected with a 400. Narrow the filter to reach
+later results.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.search({
+    page: 0,
+    size: 20
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioSearchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">createOrUpdateSuite</a>({ ...params }) -> MavenAGI.ScenarioSuite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a scenario suite, or rename it if it already exists. A suite is a named group of
+scenarios; a scenario joins a suite through its own `suiteIds`. An agent can have at most
+40 suites, not counting deleted ones; creating one more returns 400.
+
+The app that owns a suite runs its scenarios, so create a suite under the app that should
+run it, which may not be the calling app. To have Maven run a suite's scenarios, create it
+with `appId` `magi`. Creating a suite under an app the agent's allowed runners don't
+include returns 400.
+
+Only the name is set here; use patch to change the description, setup, data or status. A
+new suite starts `ACTIVE` with no description, no setup and empty data, and renaming an
+existing suite keeps everything else.
+
+Recreating a deleted suite creates a new suite under the same reference ID: `ACTIVE`,
+with no description, no setup, empty data, and no scenarios.
+
+<Note>**Required permission:** `edit:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.createOrUpdateSuite({
+    suiteId: {
+        referenceId: "billing"
+    },
+    name: "Billing"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioSuiteRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">patchSuite</a>(suiteReferenceId, { ...params }) -> MavenAGI.ScenarioSuite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a scenario suite's mutable fields. Only the fields present in the request body
+change. A missing or deleted suite returns 404.
+
+<Note>**Required permission:** `edit:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.patchSuite("billing", {
+    description: "Refunds, invoices and plan changes",
+    status: "ACTIVE",
+    conversationSetup: {
+        tags: new Set(["billing"]),
+        metadata: {
+            "plan": "enterprise"
+        }
+    },
+    userSetup: [{
+            appId: "my-test-app",
+            identifiers: [{
+                    value: "jane@example.com",
+                    type: "EMAIL"
+                }],
+            data: {
+                "name": {
+                    value: "Jane",
+                    visibility: "VISIBLE"
+                }
+            }
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**suiteReferenceId:** `string` — The reference ID of the suite to patch.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioSuitePatchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">getSuite</a>(suiteReferenceId, { ...params }) -> MavenAGI.ScenarioSuite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a scenario suite by its reference ID. A deleted suite returns 404.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.getSuite("billing");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**suiteReferenceId:** `string` — The reference ID of the suite to get. All other entity ID fields are inferred from the request.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioSuiteGetRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">deleteSuite</a>(suiteReferenceId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a scenario suite. Only an `INACTIVE` suite can be deleted; set an `ACTIVE` suite
+to `INACTIVE` first.
+
+The suite is soft deleted: its status becomes `DELETED`, it is excluded from search
+results, and getting it returns 404. Its scenarios are kept and no longer list it in
+their `suiteIds`. Creating a suite with the same reference ID creates a new one.
+
+Deleted suites cannot be modified.
+
+<Note>**Required permission:** `edit:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.deleteSuite("billing");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**suiteReferenceId:** `string` — The reference ID of the suite to delete.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioSuiteDeleteRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">searchSuites</a>({ ...params }) -> MavenAGI.ScenarioSuiteSearchResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Search the agent's scenario suites. Deleted suites are never returned. Results are
+ordered by the `sort` field (defaults to CreatedAt). Use `sortDesc` to control direction
+(defaults to descending).
+
+Pagination is limited to the first 10,000 matching scenario suites: `(page + 1) * size` must
+not exceed 10,000, and a request beyond that is rejected with a 400. Narrow the filter to
+reach later results.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.searchSuites({
+    page: 0,
+    size: 20
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioSuiteSearchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">startRun</a>({ ...params }) -> MavenAGI.ScenarioRun</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Start a run of scenarios. A run has at most 6,500 results, all `PENDING` at first. Its
+deadline is an hour after it starts for every 100 results, at least one hour, and results
+still open then become `TIMED_OUT`.
+
+An agent can have only a few runs open at once. Starting another returns 400 until one
+completes; repeating the start of a run that already exists still returns it.
+
+A run's conversations call each action's app as usual, unless the suite's setup mocks the
+action.
+
+`targets` names suites to run in: the run gets one result per scenario and suite. A target
+with no `scenarioIds` runs the suite's `ACTIVE` scenarios. A scenario named in
+`scenarioIds` runs whatever its status, and must be in the target's suite. A scenario never
+runs twice in the same suite in one run, however it was named. The app that owns a
+result's suite runs it and reports on it with patchResult.
+
+A run of an empty suite has no results and completes at once. A scenario deleted while the
+run is open gets an `ERROR` result.
+
+<Note>**Required permission:** `create:simulations`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.startRun({
+    runId: {
+        referenceId: "nightly-2026-10-09"
+    },
+    description: "Nightly billing run",
+    targets: [{
+            suiteId: {
+                referenceId: "billing",
+                appId: "my-test-app",
+                type: "SCENARIO_SUITE"
+            }
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioRunRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">getRun</a>(runReferenceId, { ...params }) -> MavenAGI.ScenarioRun</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a scenario run by its reference ID, with its result counts.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.getRun("nightly-2026-10-09");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**runReferenceId:** `string` — The reference ID of the run to get. All other entity ID fields are inferred from the request.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioRunGetRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">cancelRun</a>(runReferenceId, { ...params }) -> MavenAGI.ScenarioRun</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancel an open scenario run: it starts no more scenarios, every result still `PENDING` or
+`RUNNING` gets an `ERROR` result, and the run becomes `CANCELLED`. Cancelling a run that is
+already `COMPLETED` or `CANCELLED` returns it unchanged.
+
+<Note>**Required permission:** `create:simulations`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.cancelRun("nightly-2026-10-09");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**runReferenceId:** `string` — The reference ID of the run to cancel. All other entity ID fields are inferred from the request.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioRunCancelRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">searchRuns</a>({ ...params }) -> MavenAGI.ScenarioRunSearchResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Search the agent's scenario runs. Results are ordered by the `sort` field (defaults to
+CreatedAt). Use `sortDesc` to control direction (defaults to descending).
+
+Pagination is limited to the first 10,000 matching scenario runs: `(page + 1) * size` must
+not exceed 10,000, and a request beyond that is rejected with a 400. Narrow the filter to
+reach later results.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.searchRuns({
+    page: 0,
+    size: 20
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioRunSearchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">searchResults</a>({ ...params }) -> MavenAGI.ScenarioResultSearchResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Search the agent's scenario results: the results of a run, or the history of a
+scenario across runs. Results are ordered by the `sort` field (defaults to CreatedAt). Use
+`sortDesc` to control direction (defaults to descending).
+
+Pagination is limited to the first 10,000 matching scenario results: `(page + 1) * size`
+must not exceed 10,000, and a request beyond that is rejected with a 400. Narrow the filter
+to reach later results.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.searchResults({
+    page: 0,
+    size: 20,
+    filter: {
+        runIds: [{
+                referenceId: "nightly-2026-10-09",
+                appId: "my-test-app",
+                type: "SCENARIO_RUN"
+            }]
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioResultSearchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">getResult</a>(resultId) -> MavenAGI.ScenarioResult</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get one scenario result by its ID. An app that runs scenarios gets the result it was sent,
+then reads its run, scenario and variant from it.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.getResult("sre_123");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**resultId:** `string` — The `referenceId` of the result's `scenarioResultId`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scenarios.<a href="/src/api/resources/scenarios/client/Client.ts">patchResult</a>(resultId, { ...params }) -> MavenAGI.ScenarioResult</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Report how a scenario is going or how it ended. An app that runs a scenario sets its
+result `RUNNING` when it starts, with the `conversationIds` it runs the scenario in. When it
+ends, the app sets `PASSED`, `FAILED` or `ERROR` with the `reason`. `PENDING` and
+`TIMED_OUT` are set only by Maven.
+
+Only the app that owns the result's suite can report on it, and others get a 403. Maven
+runs the results in an `agent-designer` suite, and a result in no suite comes from a run of
+`ids`, so no app can report on either.
+
+A result that already has an outcome, such as one that timed out or whose run was
+cancelled, is returned unchanged, so a repeated report is harmless.
+
+<Note>**Required permission:** `create:simulations`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scenarios.patchResult("sre_123", {
+    status: "PASSED",
+    conversationIds: [{
+            referenceId: "conversation-123"
+        }],
+    reason: "The agent explained the $200 limit and offered a handoff."
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**resultId:** `string` — The `referenceId` of the result's `scenarioResultId`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScenarioResultPatchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScenariosClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -10618,8 +13281,13 @@ await client.triggers.delete("store-in-snowflake");
 <dl>
 <dd>
 
-Updates an event trigger. `enabled`, `condition`, `schedule`, `wait` and `rateLimit` are
-the editable fields.
+Updates an event trigger. `type`, `enabled`, `condition`, `schedule`, `wait` and
+`rateLimit` are the editable fields. To change its name or description, use the
+capabilities PATCH.
+
+Only an `EVENT_CREATED` trigger can have a `condition`, `schedule`, `wait` or `rateLimit`.
+To change `type` to anything else, set each of those that the trigger has to null in the
+same request. Otherwise the request fails with a 400.
 
 While timing is not available for the agent, setting `schedule`, `wait` or `rateLimit`
 answers 400. Clearing one with an explicit null still succeeds; a trigger whose

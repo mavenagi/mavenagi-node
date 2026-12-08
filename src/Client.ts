@@ -14,11 +14,13 @@ import { ConversationClient } from "./api/resources/conversation/client/Client";
 import { ConversationKickoffsClient } from "./api/resources/conversationKickoffs/client/Client";
 import { CustomersClient } from "./api/resources/customers/client/Client";
 import { EventsClient } from "./api/resources/events/client/Client";
+import { FunctionsClient } from "./api/resources/functions/client/Client";
 import { InboxClient } from "./api/resources/inbox/client/Client";
 import { IntegrationsClient } from "./api/resources/integrations/client/Client";
 import { IntelligentFieldsClient } from "./api/resources/intelligentFields/client/Client";
 import { KnowledgeClient } from "./api/resources/knowledge/client/Client";
 import { OrganizationsClient } from "./api/resources/organizations/client/Client";
+import { ScenariosClient } from "./api/resources/scenarios/client/Client";
 import { SegmentsClient } from "./api/resources/segments/client/Client";
 import { TranslationsClient } from "./api/resources/translations/client/Client";
 import { TriggersClient } from "./api/resources/triggers/client/Client";
@@ -51,11 +53,13 @@ export class MavenAGIClient {
     protected _conversation: ConversationClient | undefined;
     protected _customers: CustomersClient | undefined;
     protected _events: EventsClient | undefined;
+    protected _functions: FunctionsClient | undefined;
     protected _inbox: InboxClient | undefined;
     protected _integrations: IntegrationsClient | undefined;
     protected _intelligentFields: IntelligentFieldsClient | undefined;
     protected _knowledge: KnowledgeClient | undefined;
     protected _organizations: OrganizationsClient | undefined;
+    protected _scenarios: ScenariosClient | undefined;
     protected _segments: SegmentsClient | undefined;
     protected _translations: TranslationsClient | undefined;
     protected _triggers: TriggersClient | undefined;
@@ -123,6 +127,10 @@ export class MavenAGIClient {
         return (this._events ??= new EventsClient(this._options));
     }
 
+    public get functions(): FunctionsClient {
+        return (this._functions ??= new FunctionsClient(this._options));
+    }
+
     public get inbox(): InboxClient {
         return (this._inbox ??= new InboxClient(this._options));
     }
@@ -141,6 +149,10 @@ export class MavenAGIClient {
 
     public get organizations(): OrganizationsClient {
         return (this._organizations ??= new OrganizationsClient(this._options));
+    }
+
+    public get scenarios(): ScenariosClient {
+        return (this._scenarios ??= new ScenariosClient(this._options));
     }
 
     public get segments(): SegmentsClient {

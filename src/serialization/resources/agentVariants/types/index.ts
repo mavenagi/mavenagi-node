@@ -33,3 +33,5 @@ export * from "./TrafficFraction";
 export * from "./TrafficRule";
 export * from "./UpdateTrafficConfigRequest";
 export * from "./WorkingSetDiffResponse";
+export * from "./WorkingSetEditsRequest";
+export * from "./WorkingSetEditsResponse";

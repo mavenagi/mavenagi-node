@@ -185,11 +185,16 @@ export class CapabilitiesClient {
     }
 
     /**
-     * Set whether the agent uses a capability, whatever kind it is. This is the publish and
-     * unpublish operation, and it works the same way for every capability type.
+     * Change the fields every capability has, whatever kind it is: whether the agent uses it,
+     * its name and its description. Setting `status` is the publish and unpublish operation.
+     * Only the fields present in the request body are changed.
      *
-     * Everything else about a capability -- its name, its description, and any settings
-     * particular to its kind -- is changed through that capability's own API.
+     * An intelligent field's name cannot be changed after creation, so `name` is rejected for
+     * one. An action, trigger or conversation kickoff takes a `name` or `description` only when
+     * it has a `functionBinding`; for one without, the request fails with a 400. The app that
+     * registered such a capability sets its name and description, and registers them again
+     * when it is installed or updated. Settings particular to a kind are changed through that
+     * capability's own API.
      *
      * <Note>**Required permission:** `edit:agents`</Note>
      *
@@ -674,6 +679,168 @@ export class CapabilitiesClient {
             _response.rawResponse,
             "POST",
             "/v1/capabilities/{capabilityType}/{referenceId}/simulate",
+        );
+    }
+
+    /**
+     * Compare the Function version a capability is bound to with its Function's published
+     * version, and list how the published version's parameters differ from the bound one's.
+     *
+     * An upgrade is available when the capability is bound, its Function has not been deleted,
+     * and the Function's published version was created after the bound one. Adopt it by patching
+     * the capability's `functionBinding` through its own API, with an Action's
+     * `userFormParameters` in the same request when the parameters change.
+     *
+     * Only Actions, Triggers and Conversation Kickoffs can be bound to a Function, so any other
+     * type is rejected with a 400.
+     *
+     * <Note>**Required permission:** `read:agents`</Note>
+     *
+     * @param {MavenAGI.CapabilityType} capabilityType - Which kind of capability to check.
+     * @param {string} referenceId - The capability's reference ID, unique within its type and app.
+     * @param {MavenAGI.CheckCapabilityForUpgradeRequest} request
+     * @param {CapabilitiesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link MavenAGI.NotFoundError}
+     * @throws {@link MavenAGI.BadRequestError}
+     * @throws {@link MavenAGI.PayloadTooLargeError}
+     * @throws {@link MavenAGI.TooManyRequestsError}
+     * @throws {@link MavenAGI.ServerError}
+     * @throws {@link errors.MavenAGIError}
+     * @throws {@link errors.MavenAGITimeoutError}
+     *
+     * @example
+     *     await client.capabilities.checkForUpgrade("ACTION", "referenceId")
+     */
+    public checkForUpgrade(
+        capabilityType: MavenAGI.CapabilityType,
+        referenceId: string,
+        request: MavenAGI.CheckCapabilityForUpgradeRequest = {},
+        requestOptions?: CapabilitiesClient.RequestOptions,
+    ): core.HttpResponsePromise<MavenAGI.CapabilityUpgradeCheck> {
+        return core.HttpResponsePromise.fromPromise(
+            this.__checkForUpgrade(capabilityType, referenceId, request, requestOptions),
+        );
+    }
+
+    private async __checkForUpgrade(
+        capabilityType: MavenAGI.CapabilityType,
+        referenceId: string,
+        request: MavenAGI.CheckCapabilityForUpgradeRequest = {},
+        requestOptions?: CapabilitiesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<MavenAGI.CapabilityUpgradeCheck>> {
+        const { appId } = request;
+        const _queryParams: Record<string, unknown> = {
+            appId,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Organization-Id": requestOptions?.organizationId ?? this._options?.organizationId,
+                "X-Agent-Id": requestOptions?.agentId ?? this._options?.agentId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.MavenAGIEnvironment.Production,
+                `/v1/capabilities/${core.url.encodePathParam(serializers.CapabilityType.jsonOrThrow(capabilityType), errors.MavenAGIError)}/${core.url.encodePathParam(referenceId, errors.MavenAGIError)}/check-for-upgrade`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.CapabilityUpgradeCheck.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new MavenAGI.NotFoundError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 400:
+                    throw new MavenAGI.BadRequestError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 413:
+                    throw new MavenAGI.PayloadTooLargeError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new MavenAGI.TooManyRequestsError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new MavenAGI.ServerError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.MavenAGIError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v1/capabilities/{capabilityType}/{referenceId}/check-for-upgrade",
         );
     }
 

@@ -8,6 +8,7 @@ import { LlmPersona } from "../../../commons/types/LlmPersona";
 import { PiiCategory } from "../../../commons/types/PiiCategory";
 import { AgentEnvironment } from "../../types/AgentEnvironment";
 import { AgentMigrationsPatch } from "../../types/AgentMigrationsPatch";
+import { AgentStatus } from "../../types/AgentStatus";
 
 export const AgentPatchRequest: core.serialization.Schema<
     serializers.AgentPatchRequest.Raw,
@@ -15,6 +16,7 @@ export const AgentPatchRequest: core.serialization.Schema<
 > = core.serialization.object({
     name: core.serialization.string().optional(),
     environment: AgentEnvironment.optional(),
+    status: AgentStatus.optional(),
     defaultTimezone: core.serialization.string().optional(),
     enabledPiiCategories: core.serialization.set(PiiCategory).optional(),
     migrations: AgentMigrationsPatch.optional(),
@@ -31,6 +33,7 @@ export declare namespace AgentPatchRequest {
     export interface Raw {
         name?: string | null;
         environment?: AgentEnvironment.Raw | null;
+        status?: AgentStatus.Raw | null;
         defaultTimezone?: string | null;
         enabledPiiCategories?: PiiCategory.Raw[] | null;
         migrations?: AgentMigrationsPatch.Raw | null;

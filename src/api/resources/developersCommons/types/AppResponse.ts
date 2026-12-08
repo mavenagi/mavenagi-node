@@ -25,7 +25,10 @@ import type * as MavenAGI from "../../../index";
  *     }
  */
 export interface AppResponse extends MavenAGI.BaseDetailApp {
-    /** The Maven API permissions the app's Functions get when they run. */
+    /**
+     * The Maven API permissions the app gets: its Functions when they run, and an app with a hosted
+     * deployment when it calls the API.
+     */
     requestedPermissions: string[];
     /** The number of agents the app is installed on. */
     installCount: number;
