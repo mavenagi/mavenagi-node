@@ -8,6 +8,7 @@ import { ChangeAuthor } from "./ChangeAuthor";
 import { EntityId } from "./EntityId";
 import { MessageStatus } from "./MessageStatus";
 import { UserMessageBase } from "./UserMessageBase";
+import { UserMessageLogic } from "./UserMessageLogic";
 import { UserMessageResponseState } from "./UserMessageResponseState";
 
 export const UserMessage: core.serialization.ObjectSchema<serializers.UserMessage.Raw, MavenAGI.UserMessage> =
@@ -23,6 +24,7 @@ export const UserMessage: core.serialization.ObjectSchema<serializers.UserMessag
             updatedBy: ChangeAuthor.optional(),
             responseState: UserMessageResponseState.optional(),
             timezone: core.serialization.string().optional(),
+            logic: UserMessageLogic.optional(),
         })
         .extend(UserMessageBase);
 
@@ -38,5 +40,6 @@ export declare namespace UserMessage {
         updatedBy?: ChangeAuthor.Raw | null;
         responseState?: UserMessageResponseState.Raw | null;
         timezone?: string | null;
+        logic?: UserMessageLogic.Raw | null;
     }
 }

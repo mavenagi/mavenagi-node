@@ -19,7 +19,11 @@ import type * as MavenAGI from "../../../index";
  *         updatedAt: new Date("2025-02-01T00:00:00.000Z"),
  *         metadata: {
  *             "key": "value"
- *         }
+ *         },
+ *         fixes: [{
+ *                 name: "Clear the prompt text",
+ *                 instructions: "Ask the person whether to clear the unused prompt text on the agent. If they agree, call `agents.patch` with `\"additionalPromptText\": null`."
+ *             }]
  *     }
  */
 export type InboxItem =

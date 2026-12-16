@@ -3,7 +3,7 @@
 import type * as MavenAGI from "../../../index";
 
 /**
- * The fields every app exposes, whatever the surface it is returned from.
+ * The fields every app exposes, whatever the surface it is returned from, a search included.
  */
 export interface BaseApp extends MavenAGI.AppDirectoryListing {
     /** Unique, immutable identifier for the app, used as `appId` everywhere in the API. */
@@ -12,16 +12,12 @@ export interface BaseApp extends MavenAGI.AppDirectoryListing {
     name: string;
     /** Id of the organization that authored the app, which is not the organization it is installed in. */
     developerOrganizationId: string;
-    /** Public profile of the authoring organization, for attribution in the directory. */
-    creator?: MavenAGI.DeveloperOrganization;
     /**
      * Who can discover the app. PUBLIC is listed for every organization; PRIVATE is limited to the
      * authoring organization and any organization it has been shared with; IN_DEVELOPMENT is not
      * yet listed.
      */
     visibility: MavenAGI.AppVisibility;
-    /** URL of the app's logo. Presigned and short-lived when the logo is stored by Maven. */
-    logoUrl?: string;
     /** Whether this app is an auto-provisioned agent app created for a specific agent. */
     isAgentApp?: boolean;
 }

@@ -3,9 +3,12 @@
 import type * as MavenAGI from "../../../index";
 
 /**
- * A minimal app definition used when rendering the main app directory page
+ * An app as the app directory's search lists it, with what its card shows. The directory's `get`
+ * returns the rest: its full description, settings schema, instructions, links and preview URL.
  */
-export interface MarketplaceApp extends MavenAGI.BaseApp {
+export interface MarketplaceApp extends MavenAGI.BaseApp, MavenAGI.AppAttribution {
+    /** Never set. Call the app directory's `get` for the app's full description. */
+    description?: string;
     /** Whether this app is currently installed on the agent the request was scoped to. */
     installed: MavenAGI.AppInstalled;
 }

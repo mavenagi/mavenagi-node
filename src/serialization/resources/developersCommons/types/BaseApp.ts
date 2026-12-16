@@ -5,16 +5,13 @@ import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { AppDirectoryListing } from "./AppDirectoryListing";
 import { AppVisibility } from "./AppVisibility";
-import { DeveloperOrganization } from "./DeveloperOrganization";
 
 export const BaseApp: core.serialization.ObjectSchema<serializers.BaseApp.Raw, MavenAGI.BaseApp> = core.serialization
     .object({
         id: core.serialization.string(),
         name: core.serialization.string(),
         developerOrganizationId: core.serialization.string(),
-        creator: DeveloperOrganization.optional(),
         visibility: AppVisibility,
-        logoUrl: core.serialization.string().optional(),
         isAgentApp: core.serialization.boolean().optional(),
     })
     .extend(AppDirectoryListing);
@@ -24,9 +21,7 @@ export declare namespace BaseApp {
         id: string;
         name: string;
         developerOrganizationId: string;
-        creator?: DeveloperOrganization.Raw | null;
         visibility: AppVisibility.Raw;
-        logoUrl?: string | null;
         isAgentApp?: boolean | null;
     }
 }

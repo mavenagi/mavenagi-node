@@ -4,18 +4,11 @@ import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { BaseDetailApp } from "./BaseDetailApp";
+import { OwnedAppFields } from "./OwnedAppFields";
 
 export const AppResponse: core.serialization.ObjectSchema<serializers.AppResponse.Raw, MavenAGI.AppResponse> =
-    core.serialization
-        .object({
-            requestedPermissions: core.serialization.list(core.serialization.string()),
-            installCount: core.serialization.number(),
-        })
-        .extend(BaseDetailApp);
+    core.serialization.object({}).extend(BaseDetailApp).extend(OwnedAppFields);
 
 export declare namespace AppResponse {
-    export interface Raw extends BaseDetailApp.Raw {
-        requestedPermissions: string[];
-        installCount: number;
-    }
+    export interface Raw extends BaseDetailApp.Raw, OwnedAppFields.Raw {}
 }

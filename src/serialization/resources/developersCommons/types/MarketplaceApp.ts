@@ -3,18 +3,22 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { AppAttribution } from "./AppAttribution";
 import { AppInstalled } from "./AppInstalled";
 import { BaseApp } from "./BaseApp";
 
 export const MarketplaceApp: core.serialization.ObjectSchema<serializers.MarketplaceApp.Raw, MavenAGI.MarketplaceApp> =
     core.serialization
         .object({
+            description: core.serialization.string().optional(),
             installed: AppInstalled,
         })
-        .extend(BaseApp);
+        .extend(BaseApp)
+        .extend(AppAttribution);
 
 export declare namespace MarketplaceApp {
-    export interface Raw extends BaseApp.Raw {
+    export interface Raw extends BaseApp.Raw, AppAttribution.Raw {
+        description?: string | null;
         installed: AppInstalled.Raw;
     }
 }

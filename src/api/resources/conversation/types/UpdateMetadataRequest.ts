@@ -10,7 +10,7 @@
  *     }
  */
 export interface UpdateMetadataRequest {
-    /** The App ID of the conversation to modify metadata for. If not provided the ID of the calling app will be used. */
+    /** The App ID of the conversation to modify metadata for. If not provided the ID of the calling app will be used. It only finds the conversation; the values are always saved under the calling app. */
     appId?: string;
     /**
      * Set of 16 key-value pairs that can be attached to an object. This can be useful for storing

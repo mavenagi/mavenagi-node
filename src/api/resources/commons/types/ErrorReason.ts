@@ -27,7 +27,7 @@ export const ErrorReason = {
      * The variant is receiving live traffic, so it can't be archived or deleted, including by a commit that archives its source. Move its traffic elsewhere first. */
     CannotArchiveLiveVariant: "CANNOT_ARCHIVE_LIVE_VARIANT",
     /**
-     * A traffic rule, a simulation or an eval run names a variant with staged edits. Publish or discard them first. */
+     * A traffic rule, a simulation or a scenario run names a variant with staged edits. Publish or discard them first. */
     VariantHasStagedEdits: "VARIANT_HAS_STAGED_EDITS",
     /**
      * The entity type is versioned on this agent, so the request must name the agent variant to read or write. Pass the variant's reference ID, and its owning app where the endpoint takes one; a request that names none is rejected. */

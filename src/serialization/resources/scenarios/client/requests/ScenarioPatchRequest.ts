@@ -4,6 +4,8 @@ import type * as MavenAGI from "../../../../../api/index";
 import * as core from "../../../../../core";
 import type * as serializers from "../../../../index";
 import { EntityIdWithoutAgent } from "../../../commons/types/EntityIdWithoutAgent";
+import { ScenarioAppUserSetup } from "../../types/ScenarioAppUserSetup";
+import { ScenarioConversationSetup } from "../../types/ScenarioConversationSetup";
 import { ScenarioStatus } from "../../types/ScenarioStatus";
 
 export const ScenarioPatchRequest: core.serialization.Schema<
@@ -16,6 +18,8 @@ export const ScenarioPatchRequest: core.serialization.Schema<
     behavior: core.serialization.string().optionalNullable(),
     expectedOutcome: core.serialization.string().optionalNullable(),
     data: core.serialization.record(core.serialization.string(), core.serialization.unknown()).optional(),
+    conversationSetup: ScenarioConversationSetup.optionalNullable(),
+    userSetup: core.serialization.list(ScenarioAppUserSetup).optionalNullable(),
     suiteIds: core.serialization.list(EntityIdWithoutAgent).optional(),
     status: ScenarioStatus.optional(),
 });
@@ -28,6 +32,8 @@ export declare namespace ScenarioPatchRequest {
         behavior?: (string | null | undefined) | null;
         expectedOutcome?: (string | null | undefined) | null;
         data?: Record<string, unknown> | null;
+        conversationSetup?: (ScenarioConversationSetup.Raw | null | undefined) | null;
+        userSetup?: (ScenarioAppUserSetup.Raw[] | null | undefined) | null;
         suiteIds?: EntityIdWithoutAgent.Raw[] | null;
         status?: ScenarioStatus.Raw | null;
     }

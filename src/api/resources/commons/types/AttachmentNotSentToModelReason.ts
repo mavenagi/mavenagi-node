@@ -5,10 +5,12 @@
  *
  * * `UNSUPPORTED_TYPE`: The model only reads images and PDFs. The attachment is still stored and can be downloaded.
  * * `TOO_LARGE`: The attachment is larger than the LLM's size limit.
+ * * `TOTAL_SIZE_EXCEEDED`: The attachment is within the size limit, but the message's attachments together are larger than the LLM accepts in one request, so this one was left out. Send fewer attachments at once.
  */
 export const AttachmentNotSentToModelReason = {
     UnsupportedType: "UNSUPPORTED_TYPE",
     TooLarge: "TOO_LARGE",
+    TotalSizeExceeded: "TOTAL_SIZE_EXCEEDED",
 } as const;
 export type AttachmentNotSentToModelReason =
     | (typeof AttachmentNotSentToModelReason)[keyof typeof AttachmentNotSentToModelReason]

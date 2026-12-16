@@ -11,6 +11,7 @@ export const AppRequest: core.serialization.ObjectSchema<serializers.AppRequest.
         .object({
             id: core.serialization.string(),
             name: core.serialization.string(),
+            description: core.serialization.string().optional(),
             requestedPermissions: core.serialization.list(core.serialization.string()).optional(),
         })
         .extend(AppDirectoryListing)
@@ -20,6 +21,7 @@ export declare namespace AppRequest {
     export interface Raw extends AppDirectoryListing.Raw, AppDirectoryDetails.Raw {
         id: string;
         name: string;
+        description?: string | null;
         requestedPermissions?: string[] | null;
     }
 }

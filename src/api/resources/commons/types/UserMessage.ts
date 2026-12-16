@@ -42,4 +42,10 @@ export interface UserMessage extends MavenAGI.UserMessageBase {
      * applied.
      */
     timezone?: string;
+    /**
+     * What Maven did to this message when it received it. Only present on the getConversation
+     * request, unless it passes `includeLogic=false`. Absent when Maven recorded nothing about
+     * the message.
+     */
+    logic?: MavenAGI.UserMessageLogic;
 }

@@ -11,13 +11,13 @@ export const ConversationReady: core.serialization.ObjectSchema<
 > = core.serialization
     .object({
         type: core.serialization.stringLiteral("conversation_ready"),
-        sessionId: core.serialization.string(),
+        conversationId: core.serialization.string(),
     })
     .extend(ServerEventBase);
 
 export declare namespace ConversationReady {
     export interface Raw extends ServerEventBase.Raw {
         type: "conversation_ready";
-        sessionId: string;
+        conversationId: string;
     }
 }

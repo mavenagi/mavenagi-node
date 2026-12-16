@@ -4,6 +4,7 @@ import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { AppDirectoryDetails } from "./AppDirectoryDetails";
+import { AppProfile } from "./AppProfile";
 import { BaseApp } from "./BaseApp";
 
 export const BaseDetailApp: core.serialization.ObjectSchema<serializers.BaseDetailApp.Raw, MavenAGI.BaseDetailApp> =
@@ -12,10 +13,11 @@ export const BaseDetailApp: core.serialization.ObjectSchema<serializers.BaseDeta
             previewUrl: core.serialization.string().optional(),
         })
         .extend(BaseApp)
+        .extend(AppProfile)
         .extend(AppDirectoryDetails);
 
 export declare namespace BaseDetailApp {
-    export interface Raw extends BaseApp.Raw, AppDirectoryDetails.Raw {
+    export interface Raw extends BaseApp.Raw, AppProfile.Raw, AppDirectoryDetails.Raw {
         previewUrl?: string | null;
     }
 }

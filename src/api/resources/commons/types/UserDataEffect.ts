@@ -3,11 +3,9 @@
 import type * as MavenAGI from "../../../index";
 
 export interface UserDataEffect {
-    /** Keys to set. Keys not named are left as they are. */
-    data?: Record<string, MavenAGI.UserDataPatch>;
     /**
-     * Keys to clear. Each is set to an empty string with `VISIBLE` visibility; there is no
-     * delete. A key may not also appear in `data`.
+     * Keys to set. Keys not named are left as they are. There is no delete; an empty string
+     * blanks a key's value.
      */
-    removeKeys?: string[];
+    data?: Record<string, MavenAGI.UserDataPatch>;
 }

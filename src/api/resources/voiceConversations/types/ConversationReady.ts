@@ -7,6 +7,6 @@ import type * as MavenAGI from "../../../index";
  */
 export interface ConversationReady extends MavenAGI.ServerEventBase {
     type: "conversation_ready";
-    /** The conversation ID the server created for this connection. */
-    sessionId: string;
+    /** The ID of the conversation this call belongs to. On a `connectVoice` call, it is the conversation you passed to `connectVoice`. */
+    conversationId: string;
 }

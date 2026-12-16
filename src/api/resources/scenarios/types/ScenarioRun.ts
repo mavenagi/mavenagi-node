@@ -64,4 +64,10 @@ export interface ScenarioRun {
     createdAt: Date;
     /** When the run was last updated. */
     updatedAt: Date;
+    /**
+     * Who started the run. `mavenUserId` names the person when an app started it for someone
+     * signed in to Maven, such as a person in Agent Designer; `actingAppId` names the app. Absent
+     * when no one was recorded.
+     */
+    createdBy?: MavenAGI.ChangeAuthor;
 }

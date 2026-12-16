@@ -4,5 +4,5 @@ import type * as MavenAGI from "../../../index";
 
 export interface AppsSearchResponse extends MavenAGI.Page {
     /** The apps on this page, newest first unless `sortDesc` is false. */
-    apps: MavenAGI.AppResponse[];
+    apps: MavenAGI.AppSummary[];
 }

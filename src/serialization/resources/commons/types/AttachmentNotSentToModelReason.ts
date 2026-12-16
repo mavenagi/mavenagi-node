@@ -7,8 +7,8 @@ import type * as serializers from "../../../index";
 export const AttachmentNotSentToModelReason: core.serialization.Schema<
     serializers.AttachmentNotSentToModelReason.Raw,
     MavenAGI.AttachmentNotSentToModelReason
-> = core.serialization.forwardCompatibleEnum_(["UNSUPPORTED_TYPE", "TOO_LARGE"]);
+> = core.serialization.forwardCompatibleEnum_(["UNSUPPORTED_TYPE", "TOO_LARGE", "TOTAL_SIZE_EXCEEDED"]);
 
 export declare namespace AttachmentNotSentToModelReason {
-    export type Raw = "UNSUPPORTED_TYPE" | "TOO_LARGE";
+    export type Raw = "UNSUPPORTED_TYPE" | "TOO_LARGE" | "TOTAL_SIZE_EXCEEDED";
 }

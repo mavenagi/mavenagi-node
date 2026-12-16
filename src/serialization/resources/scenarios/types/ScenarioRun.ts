@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { ChangeAuthor } from "../../commons/types/ChangeAuthor";
 import { EntityId } from "../../commons/types/EntityId";
 import { ScenarioRunCounts } from "./ScenarioRunCounts";
 import { ScenarioRunStatus } from "./ScenarioRunStatus";
@@ -20,6 +21,7 @@ export const ScenarioRun: core.serialization.ObjectSchema<serializers.ScenarioRu
         summary: core.serialization.string().optional(),
         createdAt: core.serialization.date(),
         updatedAt: core.serialization.date(),
+        createdBy: ChangeAuthor.optional(),
     });
 
 export declare namespace ScenarioRun {
@@ -35,5 +37,6 @@ export declare namespace ScenarioRun {
         summary?: string | null;
         createdAt: string;
         updatedAt: string;
+        createdBy?: ChangeAuthor.Raw | null;
     }
 }

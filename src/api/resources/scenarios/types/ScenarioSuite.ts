@@ -60,4 +60,8 @@ export interface ScenarioSuite {
     createdAt: Date;
     /** When the suite was last updated. */
     updatedAt: Date;
+    /** Who created the suite. Absent when no one was recorded. */
+    createdBy?: MavenAGI.ChangeAuthor;
+    /** Who last changed the suite, as `updatedAt` dates it. Absent when no one was recorded. */
+    updatedBy?: MavenAGI.ChangeAuthor;
 }

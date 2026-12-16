@@ -11,7 +11,7 @@ export interface PatchAgentVariantRequest {
     title?: string;
     /** An optional description for the agent variant. Can be set to null to remove. */
     description?: string | null;
-    /** The new status of the agent variant, ACTIVE or INACTIVE. DELETED is rejected; use delete instead. */
+    /** The new status of the agent variant, ACTIVE or INACTIVE. INACTIVE archives the variant ("Archived" in Agent Designer), and ACTIVE unarchives it. A variant with live traffic can't be archived (reason `CANNOT_ARCHIVE_LIVE_VARIANT`), so move its traffic first. DELETED is rejected; use delete instead. */
     status?: MavenAGI.AgentVariantStatus;
     /** The App ID of the agent variant field to patch. If not provided, the ID of the calling app will be used. */
     appId?: string;

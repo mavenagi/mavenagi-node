@@ -4,19 +4,19 @@ import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { Page } from "../../commons/types/Page";
-import { AppResponse } from "../../developersCommons/types/AppResponse";
+import { AppSummary } from "../../developersCommons/types/AppSummary";
 
 export const AppsSearchResponse: core.serialization.ObjectSchema<
     serializers.AppsSearchResponse.Raw,
     MavenAGI.AppsSearchResponse
 > = core.serialization
     .object({
-        apps: core.serialization.list(AppResponse),
+        apps: core.serialization.list(AppSummary),
     })
     .extend(Page);
 
 export declare namespace AppsSearchResponse {
     export interface Raw extends Page.Raw {
-        apps: AppResponse.Raw[];
+        apps: AppSummary.Raw[];
     }
 }

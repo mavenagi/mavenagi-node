@@ -5,6 +5,7 @@ import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { ActionExecutionParamValue } from "./ActionExecutionParamValue";
 import { BotLogicActionReviewedDetail } from "./BotLogicActionReviewedDetail";
+import { MockOutcome } from "./MockOutcome";
 
 export const BotLogicActionExecutedDetail: core.serialization.ObjectSchema<
     serializers.BotLogicActionExecutedDetail.Raw,
@@ -17,6 +18,7 @@ export const BotLogicActionExecutedDetail: core.serialization.ObjectSchema<
         data: core.serialization.record(core.serialization.string(), core.serialization.unknown()).optional(),
         startedAt: core.serialization.date().optional(),
         durationMs: core.serialization.number().optional(),
+        mockOutcome: MockOutcome.optional(),
     })
     .extend(BotLogicActionReviewedDetail);
 
@@ -28,5 +30,6 @@ export declare namespace BotLogicActionExecutedDetail {
         data?: Record<string, unknown> | null;
         startedAt?: string | null;
         durationMs?: number | null;
+        mockOutcome?: MockOutcome.Raw | null;
     }
 }

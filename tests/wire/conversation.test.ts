@@ -1017,6 +1017,12 @@ describe("ConversationClient", () => {
                     },
                     responseState: "NOT_ASKED",
                     timezone: "timezone",
+                    logic: {
+                        piiRedactions: [
+                            { category: "Name", startIndex: 1, endIndex: 1 },
+                            { category: "Name", startIndex: 1, endIndex: 1 },
+                        ],
+                    },
                     userId: { referenceId: "x" },
                     text: "text",
                     userMessageType: "USER",
@@ -1067,6 +1073,12 @@ describe("ConversationClient", () => {
                     },
                     responseState: "NOT_ASKED",
                     timezone: "timezone",
+                    logic: {
+                        piiRedactions: [
+                            { category: "Name", startIndex: 1, endIndex: 1 },
+                            { category: "Name", startIndex: 1, endIndex: 1 },
+                        ],
+                    },
                     userId: { referenceId: "x" },
                     text: "text",
                     userMessageType: "USER",
@@ -1302,7 +1314,7 @@ describe("ConversationClient", () => {
                     type: "fixedResponse",
                     effects: {
                         conversationMetadata: { conversationMetadata: "conversationMetadata" },
-                        userData: { data: {}, removeKeys: [] },
+                        userData: { data: {} },
                     },
                     response: "response",
                     data: { data: { key: "value" } },
@@ -1405,6 +1417,20 @@ describe("ConversationClient", () => {
                     },
                     responseState: "NOT_ASKED",
                     timezone: "timezone",
+                    logic: {
+                        piiRedactions: [
+                            {
+                                category: "Name",
+                                startIndex: 1,
+                                endIndex: 1,
+                            },
+                            {
+                                category: "Name",
+                                startIndex: 1,
+                                endIndex: 1,
+                            },
+                        ],
+                    },
                     userId: {
                         referenceId: "x",
                     },
@@ -1471,6 +1497,20 @@ describe("ConversationClient", () => {
                     },
                     responseState: "NOT_ASKED",
                     timezone: "timezone",
+                    logic: {
+                        piiRedactions: [
+                            {
+                                category: "Name",
+                                startIndex: 1,
+                                endIndex: 1,
+                            },
+                            {
+                                category: "Name",
+                                startIndex: 1,
+                                endIndex: 1,
+                            },
+                        ],
+                    },
                     userId: {
                         referenceId: "x",
                     },
@@ -1788,7 +1828,6 @@ describe("ConversationClient", () => {
                         },
                         userData: {
                             data: {},
-                            removeKeys: [],
                         },
                     },
                     response: "response",
@@ -2201,6 +2240,12 @@ describe("ConversationClient", () => {
                     },
                     responseState: "NOT_ASKED",
                     timezone: "timezone",
+                    logic: {
+                        piiRedactions: [
+                            { category: "Name", startIndex: 1, endIndex: 1 },
+                            { category: "Name", startIndex: 1, endIndex: 1 },
+                        ],
+                    },
                     userId: { referenceId: "x" },
                     text: "text",
                     userMessageType: "USER",
@@ -2251,6 +2296,12 @@ describe("ConversationClient", () => {
                     },
                     responseState: "NOT_ASKED",
                     timezone: "timezone",
+                    logic: {
+                        piiRedactions: [
+                            { category: "Name", startIndex: 1, endIndex: 1 },
+                            { category: "Name", startIndex: 1, endIndex: 1 },
+                        ],
+                    },
                     userId: { referenceId: "x" },
                     text: "text",
                     userMessageType: "USER",
@@ -2486,7 +2537,7 @@ describe("ConversationClient", () => {
                     type: "fixedResponse",
                     effects: {
                         conversationMetadata: { conversationMetadata: "conversationMetadata" },
-                        userData: { data: {}, removeKeys: [] },
+                        userData: { data: {} },
                     },
                     response: "response",
                     data: { data: { key: "value" } },
@@ -2611,6 +2662,20 @@ describe("ConversationClient", () => {
                     },
                     responseState: "NOT_ASKED",
                     timezone: "timezone",
+                    logic: {
+                        piiRedactions: [
+                            {
+                                category: "Name",
+                                startIndex: 1,
+                                endIndex: 1,
+                            },
+                            {
+                                category: "Name",
+                                startIndex: 1,
+                                endIndex: 1,
+                            },
+                        ],
+                    },
                     userId: {
                         referenceId: "x",
                     },
@@ -2677,6 +2742,20 @@ describe("ConversationClient", () => {
                     },
                     responseState: "NOT_ASKED",
                     timezone: "timezone",
+                    logic: {
+                        piiRedactions: [
+                            {
+                                category: "Name",
+                                startIndex: 1,
+                                endIndex: 1,
+                            },
+                            {
+                                category: "Name",
+                                startIndex: 1,
+                                endIndex: 1,
+                            },
+                        ],
+                    },
                     userId: {
                         referenceId: "x",
                     },
@@ -2994,7 +3073,6 @@ describe("ConversationClient", () => {
                         },
                         userData: {
                             data: {},
-                            removeKeys: [],
                         },
                     },
                     response: "response",
@@ -4780,6 +4858,12 @@ describe("ConversationClient", () => {
                     },
                     responseState: "NOT_ASKED",
                     timezone: "timezone",
+                    logic: {
+                        piiRedactions: [
+                            { category: "Name", startIndex: 1, endIndex: 1 },
+                            { category: "Name", startIndex: 1, endIndex: 1 },
+                        ],
+                    },
                     userId: { referenceId: "x" },
                     text: "text",
                     userMessageType: "USER",
@@ -4830,6 +4914,12 @@ describe("ConversationClient", () => {
                     },
                     responseState: "NOT_ASKED",
                     timezone: "timezone",
+                    logic: {
+                        piiRedactions: [
+                            { category: "Name", startIndex: 1, endIndex: 1 },
+                            { category: "Name", startIndex: 1, endIndex: 1 },
+                        ],
+                    },
                     userId: { referenceId: "x" },
                     text: "text",
                     userMessageType: "USER",
@@ -5065,7 +5155,7 @@ describe("ConversationClient", () => {
                     type: "fixedResponse",
                     effects: {
                         conversationMetadata: { conversationMetadata: "conversationMetadata" },
-                        userData: { data: {}, removeKeys: [] },
+                        userData: { data: {} },
                     },
                     response: "response",
                     data: { data: { key: "value" } },
@@ -5176,6 +5266,20 @@ describe("ConversationClient", () => {
                     },
                     responseState: "NOT_ASKED",
                     timezone: "timezone",
+                    logic: {
+                        piiRedactions: [
+                            {
+                                category: "Name",
+                                startIndex: 1,
+                                endIndex: 1,
+                            },
+                            {
+                                category: "Name",
+                                startIndex: 1,
+                                endIndex: 1,
+                            },
+                        ],
+                    },
                     userId: {
                         referenceId: "x",
                     },
@@ -5242,6 +5346,20 @@ describe("ConversationClient", () => {
                     },
                     responseState: "NOT_ASKED",
                     timezone: "timezone",
+                    logic: {
+                        piiRedactions: [
+                            {
+                                category: "Name",
+                                startIndex: 1,
+                                endIndex: 1,
+                            },
+                            {
+                                category: "Name",
+                                startIndex: 1,
+                                endIndex: 1,
+                            },
+                        ],
+                    },
                     userId: {
                         referenceId: "x",
                     },
@@ -5559,7 +5677,6 @@ describe("ConversationClient", () => {
                         },
                         userData: {
                             data: {},
-                            removeKeys: [],
                         },
                     },
                     response: "response",

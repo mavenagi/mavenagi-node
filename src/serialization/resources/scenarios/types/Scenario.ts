@@ -3,7 +3,10 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { ChangeAuthor } from "../../commons/types/ChangeAuthor";
 import { EntityId } from "../../commons/types/EntityId";
+import { ScenarioAppUserSetup } from "./ScenarioAppUserSetup";
+import { ScenarioConversationSetup } from "./ScenarioConversationSetup";
 import { ScenarioStatus } from "./ScenarioStatus";
 
 export const Scenario: core.serialization.ObjectSchema<serializers.Scenario.Raw, MavenAGI.Scenario> =
@@ -13,11 +16,15 @@ export const Scenario: core.serialization.ObjectSchema<serializers.Scenario.Raw,
         description: core.serialization.string().optional(),
         behavior: core.serialization.string().optional(),
         expectedOutcome: core.serialization.string().optional(),
+        conversationSetup: ScenarioConversationSetup.optional(),
+        userSetup: core.serialization.list(ScenarioAppUserSetup).optional(),
         status: ScenarioStatus,
         data: core.serialization.record(core.serialization.string(), core.serialization.unknown()),
         suiteIds: core.serialization.list(EntityId),
         createdAt: core.serialization.date(),
         updatedAt: core.serialization.date(),
+        createdBy: ChangeAuthor.optional(),
+        updatedBy: ChangeAuthor.optional(),
     });
 
 export declare namespace Scenario {
@@ -27,10 +34,14 @@ export declare namespace Scenario {
         description?: string | null;
         behavior?: string | null;
         expectedOutcome?: string | null;
+        conversationSetup?: ScenarioConversationSetup.Raw | null;
+        userSetup?: ScenarioAppUserSetup.Raw[] | null;
         status: ScenarioStatus.Raw;
         data: Record<string, unknown>;
         suiteIds: EntityId.Raw[];
         createdAt: string;
         updatedAt: string;
+        createdBy?: ChangeAuthor.Raw | null;
+        updatedBy?: ChangeAuthor.Raw | null;
     }
 }

@@ -22,6 +22,7 @@ import type * as MavenAGI from "../../../index";
  *             }],
  *         categories: [MavenAGI.AppCategory.Communication],
  *         capabilities: [MavenAGI.AppCapability.Actions, MavenAGI.AppCapability.Triggers, MavenAGI.AppCapability.KnowledgeBases],
+ *         deploymentType: MavenAGI.DeploymentType.VercelAndGithub,
  *         settingsSchema: [{
  *                 type: "text",
  *                 key: "acme.api.key",

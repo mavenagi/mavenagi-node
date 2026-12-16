@@ -16,4 +16,6 @@ export interface BotLogicActionExecutedDetail extends MavenAGI.BotLogicActionRev
      * Absent in two cases: actions executed before per-action timing was recorded, and actions whose invocation never returned a result — it timed out, or threw before completing. The second case matters when aggregating: the attempts with no duration are disproportionately the slowest ones, so a percentile computed over this field alone is biased low. Count `executionError` alongside it rather than treating absent as "fast".
      */
     durationMs?: number;
+    /** How the conversation's `simulationContext` mocks handled this action, including when a fixed response was a failure. Absent outside a simulation that sets `actionMocks` or `defaultActionBehavior`, on actions recorded before this was tracked, and on an action the agent ran by itself that timed out or threw before returning a result. */
+    mockOutcome?: MavenAGI.MockOutcome;
 }

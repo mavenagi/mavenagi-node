@@ -21,15 +21,8 @@ import type * as MavenAGI from "../../../index";
  *                 displayName: "API key"
  *             }],
  *         requestedPermissions: ["read:conversations"],
- *         installCount: 0
+ *         installCount: 0,
+ *         deploymentType: MavenAGI.DeploymentType.None
  *     }
  */
-export interface AppResponse extends MavenAGI.BaseDetailApp {
-    /**
-     * The Maven API permissions the app gets: its Functions when they run, and an app with a hosted
-     * deployment when it calls the API.
-     */
-    requestedPermissions: string[];
-    /** The number of agents the app is installed on. */
-    installCount: number;
-}
+export interface AppResponse extends MavenAGI.BaseDetailApp, MavenAGI.OwnedAppFields {}

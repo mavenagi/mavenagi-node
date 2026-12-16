@@ -8,12 +8,10 @@ import { UserDataPatch } from "./UserDataPatch";
 export const UserDataEffect: core.serialization.ObjectSchema<serializers.UserDataEffect.Raw, MavenAGI.UserDataEffect> =
     core.serialization.object({
         data: core.serialization.record(core.serialization.string(), UserDataPatch).optional(),
-        removeKeys: core.serialization.list(core.serialization.string()).optional(),
     });
 
 export declare namespace UserDataEffect {
     export interface Raw {
         data?: Record<string, UserDataPatch.Raw> | null;
-        removeKeys?: string[] | null;
     }
 }

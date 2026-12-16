@@ -13,6 +13,7 @@ export const DeliverUserMessageRequest: core.serialization.ObjectSchema<
     .object({
         userId: EntityIdWithoutAgent,
         appIds: core.serialization.list(core.serialization.string()).optional(),
+        openConversation: core.serialization.boolean().optional(),
     })
     .extend(DeliverMessageBase);
 
@@ -20,5 +21,6 @@ export declare namespace DeliverUserMessageRequest {
     export interface Raw extends DeliverMessageBase.Raw {
         userId: EntityIdWithoutAgent.Raw;
         appIds?: string[] | null;
+        openConversation?: boolean | null;
     }
 }

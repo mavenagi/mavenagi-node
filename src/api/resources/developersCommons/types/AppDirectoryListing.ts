@@ -6,8 +6,6 @@ import type * as MavenAGI from "../../../index";
  * How an app is described on its card in the app directory. Its organization sets these.
  */
 export interface AppDirectoryListing {
-    /** Full description shown on the app's detail page. */
-    description?: string;
     /** One-line summary shown on the app's card in the directory listing. */
     shortDescription?: string;
     /** Categories the app is filed under in the directory. */

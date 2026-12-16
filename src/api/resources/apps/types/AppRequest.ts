@@ -30,12 +30,15 @@ export interface AppRequest extends MavenAGI.AppDirectoryListing, MavenAGI.AppDi
     id: string;
     /** Display name shown in the app directory. At most 191 characters. */
     name: string;
+    /** Full description shown on the app's detail page. */
+    description?: string;
     /**
      * The Maven API permissions the app's Functions get when they run, such as `read:conversations`.
      * Defaults to none. You can request only permissions you hold yourself. A Function's token
      * carries only the ones that act on one agent: `ask:agent`, `create:simulations`, `read:agents`,
      * `edit:agents`, `read:organization`, and reading, editing and deleting conversations and
-     * documents.
+     * documents. The list is stored with each permission once, and a list too long for the app's
+     * token is refused with a 400.
      */
     requestedPermissions?: string[];
 }

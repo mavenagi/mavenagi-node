@@ -3,6 +3,7 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { ChangeAuthor } from "../../commons/types/ChangeAuthor";
 import { EntityId } from "../../commons/types/EntityId";
 import { ScenarioAppUserSetup } from "./ScenarioAppUserSetup";
 import { ScenarioConversationSetup } from "./ScenarioConversationSetup";
@@ -19,6 +20,8 @@ export const ScenarioSuite: core.serialization.ObjectSchema<serializers.Scenario
         data: core.serialization.record(core.serialization.string(), core.serialization.unknown()),
         createdAt: core.serialization.date(),
         updatedAt: core.serialization.date(),
+        createdBy: ChangeAuthor.optional(),
+        updatedBy: ChangeAuthor.optional(),
     });
 
 export declare namespace ScenarioSuite {
@@ -32,5 +35,7 @@ export declare namespace ScenarioSuite {
         data: Record<string, unknown>;
         createdAt: string;
         updatedAt: string;
+        createdBy?: ChangeAuthor.Raw | null;
+        updatedBy?: ChangeAuthor.Raw | null;
     }
 }

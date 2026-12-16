@@ -60,4 +60,6 @@ export interface InboxItemCreateRequest {
     assignee?: MavenAGI.ScopedEntity;
     /** An optional list of references to other entities that are related to this inbox item. */
     references?: MavenAGI.ScopedEntity[];
+    /** The ways to fix the problem, as instructions for an LLM. The list replaces the item's current fixes; leaving it out removes them. At most 10 fixes, each with a `name` of at most 100 characters and `instructions` of at most 10,000. */
+    fixes?: MavenAGI.InboxItemInstructionFix[];
 }

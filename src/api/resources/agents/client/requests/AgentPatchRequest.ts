@@ -11,7 +11,10 @@ export interface AgentPatchRequest {
     name?: string;
     /** The environment of the agent. */
     environment?: MavenAGI.AgentEnvironment;
-    /** Archive the agent with `INACTIVE`, or bring an archived agent back with `ACTIVE`. See `Agent.status`. */
+    /**
+     * Archive the agent with `INACTIVE`, or bring an archived agent back with `ACTIVE`. See `Agent.status`.
+     * While the agent is archived, its scheduled triggers don't run. Unarchiving starts each one again from its next scheduled time; a run missed while archived is skipped.
+     */
     status?: MavenAGI.AgentStatus;
     /** The agent's default timezone. This is used when a timezone is not set on a conversation. */
     defaultTimezone?: string;
@@ -54,6 +57,8 @@ export interface AgentPatchRequest {
      * Rejected with reason `VARIANT_REQUIRED` while `CONTENT_SAFETY_VIOLATION_RESPONSE_PROMPT_TEXT` is in the agent's `migrations.versionedEntityTypes`; set it in an agent variant through `patchVersionedSettings`.
      */
     contentSafetyViolationResponsePromptText?: string | null;
+    /** Changes to how the agent sounds on voice calls. See `Agent.voice`. */
+    voice?: MavenAGI.VoiceSettingsPatch;
     /**
      * Deprecated. Superseded by charters, which determine agent behavior per round. Has no effect for agents using charters.
      *

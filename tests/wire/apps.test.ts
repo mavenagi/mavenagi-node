@@ -38,6 +38,7 @@ describe("AppsClient", () => {
             settingsSchema: [{ type: "text", key: "apiKey", displayName: "API key" }],
             requestedPermissions: ["read:conversations"],
             installCount: 0,
+            deploymentType: "NONE",
         };
 
         server
@@ -83,6 +84,7 @@ describe("AppsClient", () => {
             ],
             requestedPermissions: ["read:conversations"],
             installCount: 0,
+            deploymentType: "NONE",
         });
     });
 
@@ -439,12 +441,16 @@ describe("AppsClient", () => {
         });
 
         const rawResponseBody = {
-            requestedPermissions: ["requestedPermissions", "requestedPermissions"],
-            installCount: 1,
             previewUrl: "previewUrl",
             id: "id",
             name: "name",
             developerOrganizationId: "developerOrganizationId",
+            visibility: "IN_DEVELOPMENT",
+            isAgentApp: true,
+            shortDescription: "shortDescription",
+            categories: ["COMMUNICATION", "COMMUNICATION"],
+            capabilities: ["ACTIONS", "ACTIONS"],
+            description: "description",
             creator: {
                 organizationId: "organizationId",
                 name: "name",
@@ -452,13 +458,7 @@ describe("AppsClient", () => {
                 email: "email",
                 phone: "phone",
             },
-            visibility: "IN_DEVELOPMENT",
             logoUrl: "logoUrl",
-            isAgentApp: true,
-            description: "description",
-            shortDescription: "shortDescription",
-            categories: ["COMMUNICATION", "COMMUNICATION"],
-            capabilities: ["ACTIONS", "ACTIONS"],
             installationInstructions: "installationInstructions",
             instructions: "instructions",
             links: [
@@ -495,18 +495,25 @@ describe("AppsClient", () => {
                     required: true,
                 },
             ],
+            requestedPermissions: ["requestedPermissions", "requestedPermissions"],
+            installCount: 1,
+            deploymentType: "VERCEL_AND_GITHUB",
         };
 
         server.mockEndpoint().get("/v1/apps/appId").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
 
         const response = await client.apps.get("appId");
         expect(response).toEqual({
-            requestedPermissions: ["requestedPermissions", "requestedPermissions"],
-            installCount: 1,
             previewUrl: "previewUrl",
             id: "id",
             name: "name",
             developerOrganizationId: "developerOrganizationId",
+            visibility: "IN_DEVELOPMENT",
+            isAgentApp: true,
+            shortDescription: "shortDescription",
+            categories: ["COMMUNICATION", "COMMUNICATION"],
+            capabilities: ["ACTIONS", "ACTIONS"],
+            description: "description",
             creator: {
                 organizationId: "organizationId",
                 name: "name",
@@ -514,13 +521,7 @@ describe("AppsClient", () => {
                 email: "email",
                 phone: "phone",
             },
-            visibility: "IN_DEVELOPMENT",
             logoUrl: "logoUrl",
-            isAgentApp: true,
-            description: "description",
-            shortDescription: "shortDescription",
-            categories: ["COMMUNICATION", "COMMUNICATION"],
-            capabilities: ["ACTIONS", "ACTIONS"],
             installationInstructions: "installationInstructions",
             instructions: "instructions",
             links: [
@@ -583,6 +584,9 @@ describe("AppsClient", () => {
                     required: true,
                 },
             ],
+            requestedPermissions: ["requestedPermissions", "requestedPermissions"],
+            installCount: 1,
+            deploymentType: "VERCEL_AND_GITHUB",
         });
     });
 
@@ -704,12 +708,16 @@ describe("AppsClient", () => {
         });
         const rawRequestBody = {};
         const rawResponseBody = {
-            requestedPermissions: ["requestedPermissions", "requestedPermissions"],
-            installCount: 1,
             previewUrl: "previewUrl",
             id: "id",
             name: "name",
             developerOrganizationId: "developerOrganizationId",
+            visibility: "IN_DEVELOPMENT",
+            isAgentApp: true,
+            shortDescription: "shortDescription",
+            categories: ["COMMUNICATION", "COMMUNICATION"],
+            capabilities: ["ACTIONS", "ACTIONS"],
+            description: "description",
             creator: {
                 organizationId: "organizationId",
                 name: "name",
@@ -717,13 +725,7 @@ describe("AppsClient", () => {
                 email: "email",
                 phone: "phone",
             },
-            visibility: "IN_DEVELOPMENT",
             logoUrl: "logoUrl",
-            isAgentApp: true,
-            description: "description",
-            shortDescription: "shortDescription",
-            categories: ["COMMUNICATION", "COMMUNICATION"],
-            capabilities: ["ACTIONS", "ACTIONS"],
             installationInstructions: "installationInstructions",
             instructions: "instructions",
             links: [
@@ -760,6 +762,9 @@ describe("AppsClient", () => {
                     required: true,
                 },
             ],
+            requestedPermissions: ["requestedPermissions", "requestedPermissions"],
+            installCount: 1,
+            deploymentType: "VERCEL_AND_GITHUB",
         };
 
         server
@@ -773,12 +778,16 @@ describe("AppsClient", () => {
 
         const response = await client.apps.patch("appId", {});
         expect(response).toEqual({
-            requestedPermissions: ["requestedPermissions", "requestedPermissions"],
-            installCount: 1,
             previewUrl: "previewUrl",
             id: "id",
             name: "name",
             developerOrganizationId: "developerOrganizationId",
+            visibility: "IN_DEVELOPMENT",
+            isAgentApp: true,
+            shortDescription: "shortDescription",
+            categories: ["COMMUNICATION", "COMMUNICATION"],
+            capabilities: ["ACTIONS", "ACTIONS"],
+            description: "description",
             creator: {
                 organizationId: "organizationId",
                 name: "name",
@@ -786,13 +795,7 @@ describe("AppsClient", () => {
                 email: "email",
                 phone: "phone",
             },
-            visibility: "IN_DEVELOPMENT",
             logoUrl: "logoUrl",
-            isAgentApp: true,
-            description: "description",
-            shortDescription: "shortDescription",
-            categories: ["COMMUNICATION", "COMMUNICATION"],
-            capabilities: ["ACTIONS", "ACTIONS"],
             installationInstructions: "installationInstructions",
             instructions: "instructions",
             links: [
@@ -855,6 +858,9 @@ describe("AppsClient", () => {
                     required: true,
                 },
             ],
+            requestedPermissions: ["requestedPermissions", "requestedPermissions"],
+            installCount: 1,
+            deploymentType: "VERCEL_AND_GITHUB",
         });
     });
 
@@ -1013,120 +1019,30 @@ describe("AppsClient", () => {
         const rawResponseBody = {
             apps: [
                 {
-                    requestedPermissions: ["requestedPermissions", "requestedPermissions"],
-                    installCount: 1,
-                    previewUrl: "previewUrl",
                     id: "id",
                     name: "name",
                     developerOrganizationId: "developerOrganizationId",
-                    creator: {
-                        organizationId: "organizationId",
-                        name: "name",
-                        website: "website",
-                        email: "email",
-                        phone: "phone",
-                    },
                     visibility: "IN_DEVELOPMENT",
-                    logoUrl: "logoUrl",
                     isAgentApp: true,
-                    description: "description",
                     shortDescription: "shortDescription",
                     categories: ["COMMUNICATION", "COMMUNICATION"],
                     capabilities: ["ACTIONS", "ACTIONS"],
-                    installationInstructions: "installationInstructions",
-                    instructions: "instructions",
-                    links: [
-                        { title: "title", description: "description", url: "url" },
-                        { title: "title", description: "description", url: "url" },
-                    ],
-                    settingsSchema: [
-                        {
-                            type: "text",
-                            defaultValue: "defaultValue",
-                            validation: { pattern: "pattern", errorMessage: "errorMessage" },
-                            validations: [
-                                { pattern: "pattern", errorMessage: "errorMessage" },
-                                { pattern: "pattern", errorMessage: "errorMessage" },
-                            ],
-                            key: "key",
-                            displayName: "displayName",
-                            description: "description",
-                            visibility: "VISIBLE",
-                            required: true,
-                        },
-                        {
-                            type: "text",
-                            defaultValue: "defaultValue",
-                            validation: { pattern: "pattern", errorMessage: "errorMessage" },
-                            validations: [
-                                { pattern: "pattern", errorMessage: "errorMessage" },
-                                { pattern: "pattern", errorMessage: "errorMessage" },
-                            ],
-                            key: "key",
-                            displayName: "displayName",
-                            description: "description",
-                            visibility: "VISIBLE",
-                            required: true,
-                        },
-                    ],
+                    requestedPermissions: ["requestedPermissions", "requestedPermissions"],
+                    installCount: 1,
+                    deploymentType: "VERCEL_AND_GITHUB",
                 },
                 {
-                    requestedPermissions: ["requestedPermissions", "requestedPermissions"],
-                    installCount: 1,
-                    previewUrl: "previewUrl",
                     id: "id",
                     name: "name",
                     developerOrganizationId: "developerOrganizationId",
-                    creator: {
-                        organizationId: "organizationId",
-                        name: "name",
-                        website: "website",
-                        email: "email",
-                        phone: "phone",
-                    },
                     visibility: "IN_DEVELOPMENT",
-                    logoUrl: "logoUrl",
                     isAgentApp: true,
-                    description: "description",
                     shortDescription: "shortDescription",
                     categories: ["COMMUNICATION", "COMMUNICATION"],
                     capabilities: ["ACTIONS", "ACTIONS"],
-                    installationInstructions: "installationInstructions",
-                    instructions: "instructions",
-                    links: [
-                        { title: "title", description: "description", url: "url" },
-                        { title: "title", description: "description", url: "url" },
-                    ],
-                    settingsSchema: [
-                        {
-                            type: "text",
-                            defaultValue: "defaultValue",
-                            validation: { pattern: "pattern", errorMessage: "errorMessage" },
-                            validations: [
-                                { pattern: "pattern", errorMessage: "errorMessage" },
-                                { pattern: "pattern", errorMessage: "errorMessage" },
-                            ],
-                            key: "key",
-                            displayName: "displayName",
-                            description: "description",
-                            visibility: "VISIBLE",
-                            required: true,
-                        },
-                        {
-                            type: "text",
-                            defaultValue: "defaultValue",
-                            validation: { pattern: "pattern", errorMessage: "errorMessage" },
-                            validations: [
-                                { pattern: "pattern", errorMessage: "errorMessage" },
-                                { pattern: "pattern", errorMessage: "errorMessage" },
-                            ],
-                            key: "key",
-                            displayName: "displayName",
-                            description: "description",
-                            visibility: "VISIBLE",
-                            required: true,
-                        },
-                    ],
+                    requestedPermissions: ["requestedPermissions", "requestedPermissions"],
+                    installCount: 1,
+                    deploymentType: "VERCEL_AND_GITHUB",
                 },
             ],
             number: 1,
@@ -1148,172 +1064,30 @@ describe("AppsClient", () => {
         expect(response).toEqual({
             apps: [
                 {
-                    requestedPermissions: ["requestedPermissions", "requestedPermissions"],
-                    installCount: 1,
-                    previewUrl: "previewUrl",
                     id: "id",
                     name: "name",
                     developerOrganizationId: "developerOrganizationId",
-                    creator: {
-                        organizationId: "organizationId",
-                        name: "name",
-                        website: "website",
-                        email: "email",
-                        phone: "phone",
-                    },
                     visibility: "IN_DEVELOPMENT",
-                    logoUrl: "logoUrl",
                     isAgentApp: true,
-                    description: "description",
                     shortDescription: "shortDescription",
                     categories: ["COMMUNICATION", "COMMUNICATION"],
                     capabilities: ["ACTIONS", "ACTIONS"],
-                    installationInstructions: "installationInstructions",
-                    instructions: "instructions",
-                    links: [
-                        {
-                            title: "title",
-                            description: "description",
-                            url: "url",
-                        },
-                        {
-                            title: "title",
-                            description: "description",
-                            url: "url",
-                        },
-                    ],
-                    settingsSchema: [
-                        {
-                            type: "text",
-                            defaultValue: "defaultValue",
-                            validation: {
-                                pattern: "pattern",
-                                errorMessage: "errorMessage",
-                            },
-                            validations: [
-                                {
-                                    pattern: "pattern",
-                                    errorMessage: "errorMessage",
-                                },
-                                {
-                                    pattern: "pattern",
-                                    errorMessage: "errorMessage",
-                                },
-                            ],
-                            key: "key",
-                            displayName: "displayName",
-                            description: "description",
-                            visibility: "VISIBLE",
-                            required: true,
-                        },
-                        {
-                            type: "text",
-                            defaultValue: "defaultValue",
-                            validation: {
-                                pattern: "pattern",
-                                errorMessage: "errorMessage",
-                            },
-                            validations: [
-                                {
-                                    pattern: "pattern",
-                                    errorMessage: "errorMessage",
-                                },
-                                {
-                                    pattern: "pattern",
-                                    errorMessage: "errorMessage",
-                                },
-                            ],
-                            key: "key",
-                            displayName: "displayName",
-                            description: "description",
-                            visibility: "VISIBLE",
-                            required: true,
-                        },
-                    ],
+                    requestedPermissions: ["requestedPermissions", "requestedPermissions"],
+                    installCount: 1,
+                    deploymentType: "VERCEL_AND_GITHUB",
                 },
                 {
-                    requestedPermissions: ["requestedPermissions", "requestedPermissions"],
-                    installCount: 1,
-                    previewUrl: "previewUrl",
                     id: "id",
                     name: "name",
                     developerOrganizationId: "developerOrganizationId",
-                    creator: {
-                        organizationId: "organizationId",
-                        name: "name",
-                        website: "website",
-                        email: "email",
-                        phone: "phone",
-                    },
                     visibility: "IN_DEVELOPMENT",
-                    logoUrl: "logoUrl",
                     isAgentApp: true,
-                    description: "description",
                     shortDescription: "shortDescription",
                     categories: ["COMMUNICATION", "COMMUNICATION"],
                     capabilities: ["ACTIONS", "ACTIONS"],
-                    installationInstructions: "installationInstructions",
-                    instructions: "instructions",
-                    links: [
-                        {
-                            title: "title",
-                            description: "description",
-                            url: "url",
-                        },
-                        {
-                            title: "title",
-                            description: "description",
-                            url: "url",
-                        },
-                    ],
-                    settingsSchema: [
-                        {
-                            type: "text",
-                            defaultValue: "defaultValue",
-                            validation: {
-                                pattern: "pattern",
-                                errorMessage: "errorMessage",
-                            },
-                            validations: [
-                                {
-                                    pattern: "pattern",
-                                    errorMessage: "errorMessage",
-                                },
-                                {
-                                    pattern: "pattern",
-                                    errorMessage: "errorMessage",
-                                },
-                            ],
-                            key: "key",
-                            displayName: "displayName",
-                            description: "description",
-                            visibility: "VISIBLE",
-                            required: true,
-                        },
-                        {
-                            type: "text",
-                            defaultValue: "defaultValue",
-                            validation: {
-                                pattern: "pattern",
-                                errorMessage: "errorMessage",
-                            },
-                            validations: [
-                                {
-                                    pattern: "pattern",
-                                    errorMessage: "errorMessage",
-                                },
-                                {
-                                    pattern: "pattern",
-                                    errorMessage: "errorMessage",
-                                },
-                            ],
-                            key: "key",
-                            displayName: "displayName",
-                            description: "description",
-                            visibility: "VISIBLE",
-                            required: true,
-                        },
-                    ],
+                    requestedPermissions: ["requestedPermissions", "requestedPermissions"],
+                    installCount: 1,
+                    deploymentType: "VERCEL_AND_GITHUB",
                 },
             ],
             number: 1,
@@ -1583,6 +1357,350 @@ describe("AppsClient", () => {
 
         await expect(async () => {
             return await client.apps.delete("appId");
+        }).rejects.toThrow(MavenAGI.ServerError);
+    });
+
+    test("getLogoUploadUrl (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { contentType: "image/png", contentLength: 20480 };
+        const rawResponseBody = {
+            uploadUrl: "https://storage.example.com/apps/order-lookup/logo?signature=upload",
+            logoUrl: "https://storage.example.com/apps/order-lookup/logo?signature=read",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v1/apps/order-lookup/logo/upload-url")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.apps.getLogoUploadUrl("order-lookup", {
+            contentType: "image/png",
+            contentLength: 20480,
+        });
+        expect(response).toEqual({
+            uploadUrl: "https://storage.example.com/apps/order-lookup/logo?signature=upload",
+            logoUrl: "https://storage.example.com/apps/order-lookup/logo?signature=read",
+        });
+    });
+
+    test("getLogoUploadUrl (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { contentType: "contentType", contentLength: 1 };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/apps/appId/logo/upload-url")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.apps.getLogoUploadUrl("appId", {
+                contentType: "contentType",
+                contentLength: 1,
+            });
+        }).rejects.toThrow(MavenAGI.NotFoundError);
+    });
+
+    test("getLogoUploadUrl (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { contentType: "contentType", contentLength: 1 };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/apps/appId/logo/upload-url")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.apps.getLogoUploadUrl("appId", {
+                contentType: "contentType",
+                contentLength: 1,
+            });
+        }).rejects.toThrow(MavenAGI.BadRequestError);
+    });
+
+    test("getLogoUploadUrl (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { contentType: "contentType", contentLength: 1 };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/apps/appId/logo/upload-url")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(413)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.apps.getLogoUploadUrl("appId", {
+                contentType: "contentType",
+                contentLength: 1,
+            });
+        }).rejects.toThrow(MavenAGI.PayloadTooLargeError);
+    });
+
+    test("getLogoUploadUrl (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { contentType: "contentType", contentLength: 1 };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/apps/appId/logo/upload-url")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.apps.getLogoUploadUrl("appId", {
+                contentType: "contentType",
+                contentLength: 1,
+            });
+        }).rejects.toThrow(MavenAGI.TooManyRequestsError);
+    });
+
+    test("getLogoUploadUrl (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { contentType: "contentType", contentLength: 1 };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/apps/appId/logo/upload-url")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.apps.getLogoUploadUrl("appId", {
+                contentType: "contentType",
+                contentLength: 1,
+            });
+        }).rejects.toThrow(MavenAGI.ServerError);
+    });
+
+    test("deleteLogo (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        server.mockEndpoint().delete("/v1/apps/appId/logo").respondWith().statusCode(200).build();
+
+        const response = await client.apps.deleteLogo("appId");
+        expect(response).toEqual(undefined);
+    });
+
+    test("deleteLogo (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .delete("/v1/apps/appId/logo")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.apps.deleteLogo("appId");
+        }).rejects.toThrow(MavenAGI.NotFoundError);
+    });
+
+    test("deleteLogo (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .delete("/v1/apps/appId/logo")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.apps.deleteLogo("appId");
+        }).rejects.toThrow(MavenAGI.BadRequestError);
+    });
+
+    test("deleteLogo (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .delete("/v1/apps/appId/logo")
+            .respondWith()
+            .statusCode(413)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.apps.deleteLogo("appId");
+        }).rejects.toThrow(MavenAGI.PayloadTooLargeError);
+    });
+
+    test("deleteLogo (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .delete("/v1/apps/appId/logo")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.apps.deleteLogo("appId");
+        }).rejects.toThrow(MavenAGI.TooManyRequestsError);
+    });
+
+    test("deleteLogo (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .delete("/v1/apps/appId/logo")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.apps.deleteLogo("appId");
         }).rejects.toThrow(MavenAGI.ServerError);
     });
 });

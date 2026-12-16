@@ -10,7 +10,6 @@ export const AppDirectoryListing: core.serialization.ObjectSchema<
     serializers.AppDirectoryListing.Raw,
     MavenAGI.AppDirectoryListing
 > = core.serialization.object({
-    description: core.serialization.string().optional(),
     shortDescription: core.serialization.string().optional(),
     categories: core.serialization.list(AppCategory),
     capabilities: core.serialization.list(AppCapability),
@@ -18,7 +17,6 @@ export const AppDirectoryListing: core.serialization.ObjectSchema<
 
 export declare namespace AppDirectoryListing {
     export interface Raw {
-        description?: string | null;
         shortDescription?: string | null;
         categories: AppCategory.Raw[];
         capabilities: AppCapability.Raw[];

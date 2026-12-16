@@ -38,13 +38,26 @@ export interface Scenario {
     name: string;
     /** What the scenario tests. */
     description?: string;
-    /** How the user behaves in the scenario's conversation. Absent when not set. */
+    /**
+     * How the user behaves in the scenario's conversation. Absent when not set. See
+     * `behavior` on patch for how Maven's runner uses it.
+     */
     behavior?: string;
     /**
      * What the conversation should achieve, which the scenario's result is judged against.
-     * Absent when not set.
+     * Absent when not set. See `expectedOutcome` on patch for what Maven's runner can judge.
      */
     expectedOutcome?: string;
+    /**
+     * The conversation setup this scenario runs with in place of its suite's. Absent when not
+     * set, and the scenario runs with its suite's.
+     */
+    conversationSetup?: MavenAGI.ScenarioConversationSetup;
+    /**
+     * The user setup this scenario runs with in place of its suite's. Absent when not set, and
+     * the scenario runs with its suite's.
+     */
+    userSetup?: MavenAGI.ScenarioAppUserSetup[];
     /** The scenario's status. */
     status: MavenAGI.ScenarioStatus;
     /** The owning app's setup for the scenario. */
@@ -55,4 +68,8 @@ export interface Scenario {
     createdAt: Date;
     /** When the scenario was last updated. */
     updatedAt: Date;
+    /** Who created the scenario. Absent when no one was recorded. */
+    createdBy?: MavenAGI.ChangeAuthor;
+    /** Who last changed the scenario, as `updatedAt` dates it. Absent when no one was recorded. */
+    updatedBy?: MavenAGI.ChangeAuthor;
 }

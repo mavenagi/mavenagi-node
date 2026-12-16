@@ -3,22 +3,14 @@
 import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
-import { ConversationMode } from "../../commons/types/ConversationMode";
 import { ConversationSetupFields } from "../../commons/types/ConversationSetupFields";
 import { SimulationSetupFields } from "../../commons/types/SimulationSetupFields";
 
 export const ScenarioConversationSetup: core.serialization.ObjectSchema<
     serializers.ScenarioConversationSetup.Raw,
     MavenAGI.ScenarioConversationSetup
-> = core.serialization
-    .object({
-        conversationMode: ConversationMode.optional(),
-    })
-    .extend(ConversationSetupFields)
-    .extend(SimulationSetupFields);
+> = core.serialization.object({}).extend(ConversationSetupFields).extend(SimulationSetupFields);
 
 export declare namespace ScenarioConversationSetup {
-    export interface Raw extends ConversationSetupFields.Raw, SimulationSetupFields.Raw {
-        conversationMode?: ConversationMode.Raw | null;
-    }
+    export interface Raw extends ConversationSetupFields.Raw, SimulationSetupFields.Raw {}
 }

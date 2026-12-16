@@ -25,7 +25,10 @@ export class AppDirectoryClient {
     }
 
     /**
-     * Lists apps available to install on the agent, with filtering and pagination.
+     * Lists apps available to install on the agent, with filtering and pagination. Each result is a
+     * summary: `get` returns the app's full description, settings schema and instructions.
+     *
+     * <Note>**Required permission:** `read:apps`</Note>
      *
      * @param {MavenAGI.DirectoryAppsSearchRequest} request
      * @param {AppDirectoryClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -161,10 +164,313 @@ export class AppDirectoryClient {
     }
 
     /**
+     * Searches the Functions of the apps that `search` shows to the agent. Use it to find a
+     * Function to bind an action to.
+     *
+     * Each result is a Function that has a published version, in an ACTIVE state, in an app that
+     * is not archived. Drafts, deleted Functions and INACTIVE Functions are not returned. Results
+     * are newest first by default.
+     *
+     * Only a Function whose `functionType` is `ACTION` can run an action. To return only those,
+     * set `filter.functionTypes` to `[ACTION]`.
+     *
+     * To bind an action to a result, the Function's app must be installed on the agent. If
+     * `installed` is `NOT_INSTALLED`, install the app with `install` first. Then create an action
+     * with `functionBinding.functionId` set to the result's `functionId` and
+     * `functionBinding.versionId` set to its `publishedVersionId`. The action's parameters must
+     * match the version's: read them, and the code, with `getFunction`.
+     *
+     * <Note>**Required permission:** `read:apps`</Note>
+     *
+     * @param {MavenAGI.DirectoryFunctionsSearchRequest} request
+     * @param {AppDirectoryClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link MavenAGI.NotFoundError}
+     * @throws {@link MavenAGI.BadRequestError}
+     * @throws {@link MavenAGI.PayloadTooLargeError}
+     * @throws {@link MavenAGI.TooManyRequestsError}
+     * @throws {@link MavenAGI.ServerError}
+     * @throws {@link errors.MavenAGIError}
+     * @throws {@link errors.MavenAGITimeoutError}
+     *
+     * @example
+     *     await client.appDirectory.searchFunctions({})
+     */
+    public searchFunctions(
+        request: MavenAGI.DirectoryFunctionsSearchRequest,
+        requestOptions?: AppDirectoryClient.RequestOptions,
+    ): core.HttpResponsePromise<MavenAGI.DirectoryFunctionsSearchResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__searchFunctions(request, requestOptions));
+    }
+
+    private async __searchFunctions(
+        request: MavenAGI.DirectoryFunctionsSearchRequest,
+        requestOptions?: AppDirectoryClient.RequestOptions,
+    ): Promise<core.WithRawResponse<MavenAGI.DirectoryFunctionsSearchResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Organization-Id": requestOptions?.organizationId ?? this._options?.organizationId,
+                "X-Agent-Id": requestOptions?.agentId ?? this._options?.agentId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.MavenAGIEnvironment.Production,
+                "v1/directory/functions/search",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(
+                serializers.DirectoryFunctionsSearchRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
+                requestOptions?.additionalBodyParameters,
+            ),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.DirectoryFunctionsSearchResponse.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new MavenAGI.NotFoundError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 400:
+                    throw new MavenAGI.BadRequestError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 413:
+                    throw new MavenAGI.PayloadTooLargeError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new MavenAGI.TooManyRequestsError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new MavenAGI.ServerError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.MavenAGIError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v1/directory/functions/search",
+        );
+    }
+
+    /**
+     * Gets a Function of an app that `search` shows to the agent, with its published version, that
+     * version's parameters and code included. Returns 404 for a Function that `searchFunctions`
+     * does not return. Older versions and drafts are not returned.
+     *
+     * <Note>**Required permission:** `read:apps`</Note>
+     *
+     * @param {string} appId - The app that owns the Function (`functionId.appId`).
+     * @param {string} functionReferenceId - The Function's reference ID (`functionId.referenceId`).
+     * @param {AppDirectoryClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link MavenAGI.NotFoundError}
+     * @throws {@link MavenAGI.BadRequestError}
+     * @throws {@link MavenAGI.PayloadTooLargeError}
+     * @throws {@link MavenAGI.TooManyRequestsError}
+     * @throws {@link MavenAGI.ServerError}
+     * @throws {@link errors.MavenAGIError}
+     * @throws {@link errors.MavenAGITimeoutError}
+     *
+     * @example
+     *     await client.appDirectory.getFunction("appId", "functionReferenceId")
+     */
+    public getFunction(
+        appId: string,
+        functionReferenceId: string,
+        requestOptions?: AppDirectoryClient.RequestOptions,
+    ): core.HttpResponsePromise<MavenAGI.DirectoryFunction> {
+        return core.HttpResponsePromise.fromPromise(this.__getFunction(appId, functionReferenceId, requestOptions));
+    }
+
+    private async __getFunction(
+        appId: string,
+        functionReferenceId: string,
+        requestOptions?: AppDirectoryClient.RequestOptions,
+    ): Promise<core.WithRawResponse<MavenAGI.DirectoryFunction>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Organization-Id": requestOptions?.organizationId ?? this._options?.organizationId,
+                "X-Agent-Id": requestOptions?.agentId ?? this._options?.agentId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.MavenAGIEnvironment.Production,
+                `v1/directory/${core.url.encodePathParam(appId, errors.MavenAGIError)}/functions/${core.url.encodePathParam(functionReferenceId, errors.MavenAGIError)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.DirectoryFunction.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new MavenAGI.NotFoundError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 400:
+                    throw new MavenAGI.BadRequestError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 413:
+                    throw new MavenAGI.PayloadTooLargeError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new MavenAGI.TooManyRequestsError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new MavenAGI.ServerError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.MavenAGIError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v1/directory/{appId}/functions/{functionReferenceId}",
+        );
+    }
+
+    /**
      * Gets an app and its installation status for the agent.
      *
      * Before installing, read `installationInstructions` for what to gather and set up first, and
      * `settingsSchema` for the settings `install` takes.
+     *
+     * `settings` returns each `HIDDEN` or `PARTIALLY_VISIBLE` entry as a secret reference
+     * (`<kid>:<nonce>:<mac>`), not the secret. The reference is new on every read, so a value that
+     * differs between two reads does not mean that the secret changed or leaked.
      *
      * Installing is often not the last step. Once the app is installed:
      *
@@ -745,8 +1051,10 @@ export class AppDirectoryClient {
     /**
      * Gets a presigned url for uploading a file app setting before installation.
      * Upload the file by sending its bytes in an HTTP PUT to the returned url.
-     * The file must be a PNG, JPEG or web font of at most 2 MB. Once uploaded, it is read back
-     * as the key's value, including for a key that was cleared.
+     * The file must be a PNG, JPEG, SVG or web font of at most 2 MB. Once uploaded, it is read back
+     * as the key's value, including for a key that was cleared. That value, like the returned
+     * download URL, serves the file as a download. An `<img>` element or a CSS `@font-face` rule
+     * shows it, but a browser that opens the URL directly downloads the file and does not show it.
      *
      * `settingsKey` is the setting's full path in the app's settings schema. For an image inside a
      * `section`, join the section's key and the image's key with a dot, such as `branding.logo`.

@@ -19,6 +19,7 @@ import { InboxClient } from "./api/resources/inbox/client/Client";
 import { IntegrationsClient } from "./api/resources/integrations/client/Client";
 import { IntelligentFieldsClient } from "./api/resources/intelligentFields/client/Client";
 import { KnowledgeClient } from "./api/resources/knowledge/client/Client";
+import { MagiClient } from "./api/resources/magi/client/Client";
 import { OrganizationsClient } from "./api/resources/organizations/client/Client";
 import { ScenariosClient } from "./api/resources/scenarios/client/Client";
 import { SegmentsClient } from "./api/resources/segments/client/Client";
@@ -58,6 +59,7 @@ export class MavenAGIClient {
     protected _integrations: IntegrationsClient | undefined;
     protected _intelligentFields: IntelligentFieldsClient | undefined;
     protected _knowledge: KnowledgeClient | undefined;
+    protected _magi: MagiClient | undefined;
     protected _organizations: OrganizationsClient | undefined;
     protected _scenarios: ScenariosClient | undefined;
     protected _segments: SegmentsClient | undefined;
@@ -145,6 +147,10 @@ export class MavenAGIClient {
 
     public get knowledge(): KnowledgeClient {
         return (this._knowledge ??= new KnowledgeClient(this._options));
+    }
+
+    public get magi(): MagiClient {
+        return (this._magi ??= new MagiClient(this._options));
     }
 
     public get organizations(): OrganizationsClient {

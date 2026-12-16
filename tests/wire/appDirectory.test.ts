@@ -20,10 +20,16 @@ describe("AppDirectoryClient", () => {
         const rawResponseBody = {
             apps: [
                 {
+                    description: "description",
                     installed: "INSTALLED",
                     id: "id",
                     name: "name",
                     developerOrganizationId: "developerOrganizationId",
+                    visibility: "IN_DEVELOPMENT",
+                    isAgentApp: true,
+                    shortDescription: "shortDescription",
+                    categories: ["COMMUNICATION", "COMMUNICATION"],
+                    capabilities: ["ACTIONS", "ACTIONS"],
                     creator: {
                         organizationId: "organizationId",
                         name: "name",
@@ -31,19 +37,19 @@ describe("AppDirectoryClient", () => {
                         email: "email",
                         phone: "phone",
                     },
-                    visibility: "IN_DEVELOPMENT",
                     logoUrl: "logoUrl",
-                    isAgentApp: true,
-                    description: "description",
-                    shortDescription: "shortDescription",
-                    categories: ["COMMUNICATION", "COMMUNICATION"],
-                    capabilities: ["ACTIONS", "ACTIONS"],
                 },
                 {
+                    description: "description",
                     installed: "INSTALLED",
                     id: "id",
                     name: "name",
                     developerOrganizationId: "developerOrganizationId",
+                    visibility: "IN_DEVELOPMENT",
+                    isAgentApp: true,
+                    shortDescription: "shortDescription",
+                    categories: ["COMMUNICATION", "COMMUNICATION"],
+                    capabilities: ["ACTIONS", "ACTIONS"],
                     creator: {
                         organizationId: "organizationId",
                         name: "name",
@@ -51,13 +57,7 @@ describe("AppDirectoryClient", () => {
                         email: "email",
                         phone: "phone",
                     },
-                    visibility: "IN_DEVELOPMENT",
                     logoUrl: "logoUrl",
-                    isAgentApp: true,
-                    description: "description",
-                    shortDescription: "shortDescription",
-                    categories: ["COMMUNICATION", "COMMUNICATION"],
-                    capabilities: ["ACTIONS", "ACTIONS"],
                 },
             ],
             allAppsCountByFilter: { countByVisibility: { IN_DEVELOPMENT: 1 }, countByCategory: { COMMUNICATION: 1 } },
@@ -84,10 +84,16 @@ describe("AppDirectoryClient", () => {
         expect(response).toEqual({
             apps: [
                 {
+                    description: "description",
                     installed: "INSTALLED",
                     id: "id",
                     name: "name",
                     developerOrganizationId: "developerOrganizationId",
+                    visibility: "IN_DEVELOPMENT",
+                    isAgentApp: true,
+                    shortDescription: "shortDescription",
+                    categories: ["COMMUNICATION", "COMMUNICATION"],
+                    capabilities: ["ACTIONS", "ACTIONS"],
                     creator: {
                         organizationId: "organizationId",
                         name: "name",
@@ -95,19 +101,19 @@ describe("AppDirectoryClient", () => {
                         email: "email",
                         phone: "phone",
                     },
-                    visibility: "IN_DEVELOPMENT",
                     logoUrl: "logoUrl",
-                    isAgentApp: true,
-                    description: "description",
-                    shortDescription: "shortDescription",
-                    categories: ["COMMUNICATION", "COMMUNICATION"],
-                    capabilities: ["ACTIONS", "ACTIONS"],
                 },
                 {
+                    description: "description",
                     installed: "INSTALLED",
                     id: "id",
                     name: "name",
                     developerOrganizationId: "developerOrganizationId",
+                    visibility: "IN_DEVELOPMENT",
+                    isAgentApp: true,
+                    shortDescription: "shortDescription",
+                    categories: ["COMMUNICATION", "COMMUNICATION"],
+                    capabilities: ["ACTIONS", "ACTIONS"],
                     creator: {
                         organizationId: "organizationId",
                         name: "name",
@@ -115,13 +121,7 @@ describe("AppDirectoryClient", () => {
                         email: "email",
                         phone: "phone",
                     },
-                    visibility: "IN_DEVELOPMENT",
                     logoUrl: "logoUrl",
-                    isAgentApp: true,
-                    description: "description",
-                    shortDescription: "shortDescription",
-                    categories: ["COMMUNICATION", "COMMUNICATION"],
-                    capabilities: ["ACTIONS", "ACTIONS"],
                 },
             ],
             allAppsCountByFilter: {
@@ -287,6 +287,434 @@ describe("AppDirectoryClient", () => {
         }).rejects.toThrow(MavenAGI.ServerError);
     });
 
+    test("searchFunctions (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            functions: [
+                {
+                    functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                    functionType: "ACTION",
+                    installed: "INSTALLED",
+                    publishedVersionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                },
+                {
+                    functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                    functionType: "ACTION",
+                    installed: "INSTALLED",
+                    publishedVersionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                },
+            ],
+            number: 1,
+            size: 1,
+            totalElements: 1000000,
+            totalPages: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v1/directory/functions/search")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.appDirectory.searchFunctions({});
+        expect(response).toEqual({
+            functions: [
+                {
+                    functionId: {
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    functionType: "ACTION",
+                    installed: "INSTALLED",
+                    publishedVersionId: {
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                },
+                {
+                    functionId: {
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    functionType: "ACTION",
+                    installed: "INSTALLED",
+                    publishedVersionId: {
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                },
+            ],
+            number: 1,
+            size: 1,
+            totalElements: 1000000,
+            totalPages: 1,
+        });
+    });
+
+    test("searchFunctions (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/directory/functions/search")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.appDirectory.searchFunctions({});
+        }).rejects.toThrow(MavenAGI.NotFoundError);
+    });
+
+    test("searchFunctions (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/directory/functions/search")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.appDirectory.searchFunctions({});
+        }).rejects.toThrow(MavenAGI.BadRequestError);
+    });
+
+    test("searchFunctions (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/directory/functions/search")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(413)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.appDirectory.searchFunctions({});
+        }).rejects.toThrow(MavenAGI.PayloadTooLargeError);
+    });
+
+    test("searchFunctions (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/directory/functions/search")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.appDirectory.searchFunctions({});
+        }).rejects.toThrow(MavenAGI.TooManyRequestsError);
+    });
+
+    test("searchFunctions (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/directory/functions/search")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.appDirectory.searchFunctions({});
+        }).rejects.toThrow(MavenAGI.ServerError);
+    });
+
+    test("getFunction (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            version: {
+                code: "code",
+                versionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+                parameters: { parameters: "STRING" },
+                createdAt: "2024-01-15T09:30:00Z",
+                releasedAt: "2024-01-15T09:30:00Z",
+                published: true,
+            },
+            functionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+            functionType: "ACTION",
+            installed: "INSTALLED",
+            publishedVersionId: { type: "AGENT", appId: "appId", referenceId: "x" },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v1/directory/appId/functions/functionReferenceId")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.appDirectory.getFunction("appId", "functionReferenceId");
+        expect(response).toEqual({
+            version: {
+                code: "code",
+                versionId: {
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                functionId: {
+                    type: "AGENT",
+                    appId: "appId",
+                    referenceId: "x",
+                },
+                parameters: {
+                    parameters: "STRING",
+                },
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                releasedAt: new Date("2024-01-15T09:30:00.000Z"),
+                published: true,
+            },
+            functionId: {
+                type: "AGENT",
+                appId: "appId",
+                referenceId: "x",
+            },
+            functionType: "ACTION",
+            installed: "INSTALLED",
+            publishedVersionId: {
+                type: "AGENT",
+                appId: "appId",
+                referenceId: "x",
+            },
+        });
+    });
+
+    test("getFunction (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/directory/appId/functions/functionReferenceId")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.appDirectory.getFunction("appId", "functionReferenceId");
+        }).rejects.toThrow(MavenAGI.NotFoundError);
+    });
+
+    test("getFunction (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/directory/appId/functions/functionReferenceId")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.appDirectory.getFunction("appId", "functionReferenceId");
+        }).rejects.toThrow(MavenAGI.BadRequestError);
+    });
+
+    test("getFunction (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/directory/appId/functions/functionReferenceId")
+            .respondWith()
+            .statusCode(413)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.appDirectory.getFunction("appId", "functionReferenceId");
+        }).rejects.toThrow(MavenAGI.PayloadTooLargeError);
+    });
+
+    test("getFunction (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/directory/appId/functions/functionReferenceId")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.appDirectory.getFunction("appId", "functionReferenceId");
+        }).rejects.toThrow(MavenAGI.TooManyRequestsError);
+    });
+
+    test("getFunction (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/v1/directory/appId/functions/functionReferenceId")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.appDirectory.getFunction("appId", "functionReferenceId");
+        }).rejects.toThrow(MavenAGI.ServerError);
+    });
+
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new MavenAGIClient({
@@ -306,6 +734,12 @@ describe("AppDirectoryClient", () => {
             id: "id",
             name: "name",
             developerOrganizationId: "developerOrganizationId",
+            visibility: "IN_DEVELOPMENT",
+            isAgentApp: true,
+            shortDescription: "shortDescription",
+            categories: ["COMMUNICATION", "COMMUNICATION"],
+            capabilities: ["ACTIONS", "ACTIONS"],
+            description: "description",
             creator: {
                 organizationId: "organizationId",
                 name: "name",
@@ -313,13 +747,7 @@ describe("AppDirectoryClient", () => {
                 email: "email",
                 phone: "phone",
             },
-            visibility: "IN_DEVELOPMENT",
             logoUrl: "logoUrl",
-            isAgentApp: true,
-            description: "description",
-            shortDescription: "shortDescription",
-            categories: ["COMMUNICATION", "COMMUNICATION"],
-            capabilities: ["ACTIONS", "ACTIONS"],
             installationInstructions: "installationInstructions",
             instructions: "instructions",
             links: [
@@ -376,6 +804,12 @@ describe("AppDirectoryClient", () => {
             id: "id",
             name: "name",
             developerOrganizationId: "developerOrganizationId",
+            visibility: "IN_DEVELOPMENT",
+            isAgentApp: true,
+            shortDescription: "shortDescription",
+            categories: ["COMMUNICATION", "COMMUNICATION"],
+            capabilities: ["ACTIONS", "ACTIONS"],
+            description: "description",
             creator: {
                 organizationId: "organizationId",
                 name: "name",
@@ -383,13 +817,7 @@ describe("AppDirectoryClient", () => {
                 email: "email",
                 phone: "phone",
             },
-            visibility: "IN_DEVELOPMENT",
             logoUrl: "logoUrl",
-            isAgentApp: true,
-            description: "description",
-            shortDescription: "shortDescription",
-            categories: ["COMMUNICATION", "COMMUNICATION"],
-            capabilities: ["ACTIONS", "ACTIONS"],
             installationInstructions: "installationInstructions",
             instructions: "instructions",
             links: [
@@ -609,6 +1037,12 @@ describe("AppDirectoryClient", () => {
             id: "id",
             name: "name",
             developerOrganizationId: "developerOrganizationId",
+            visibility: "IN_DEVELOPMENT",
+            isAgentApp: true,
+            shortDescription: "shortDescription",
+            categories: ["COMMUNICATION", "COMMUNICATION"],
+            capabilities: ["ACTIONS", "ACTIONS"],
+            description: "description",
             creator: {
                 organizationId: "organizationId",
                 name: "name",
@@ -616,13 +1050,7 @@ describe("AppDirectoryClient", () => {
                 email: "email",
                 phone: "phone",
             },
-            visibility: "IN_DEVELOPMENT",
             logoUrl: "logoUrl",
-            isAgentApp: true,
-            description: "description",
-            shortDescription: "shortDescription",
-            categories: ["COMMUNICATION", "COMMUNICATION"],
-            capabilities: ["ACTIONS", "ACTIONS"],
             installationInstructions: "installationInstructions",
             instructions: "instructions",
             links: [
@@ -684,6 +1112,12 @@ describe("AppDirectoryClient", () => {
             id: "id",
             name: "name",
             developerOrganizationId: "developerOrganizationId",
+            visibility: "IN_DEVELOPMENT",
+            isAgentApp: true,
+            shortDescription: "shortDescription",
+            categories: ["COMMUNICATION", "COMMUNICATION"],
+            capabilities: ["ACTIONS", "ACTIONS"],
+            description: "description",
             creator: {
                 organizationId: "organizationId",
                 name: "name",
@@ -691,13 +1125,7 @@ describe("AppDirectoryClient", () => {
                 email: "email",
                 phone: "phone",
             },
-            visibility: "IN_DEVELOPMENT",
             logoUrl: "logoUrl",
-            isAgentApp: true,
-            description: "description",
-            shortDescription: "shortDescription",
-            categories: ["COMMUNICATION", "COMMUNICATION"],
-            capabilities: ["ACTIONS", "ACTIONS"],
             installationInstructions: "installationInstructions",
             instructions: "instructions",
             links: [

@@ -27,6 +27,11 @@ export class AnalyticsClient {
     /**
      * Retrieves structured conversation data formatted as a table, allowing users to group, filter, and define specific metrics to display as columns.
      *
+     * To count conversations, leave `fieldGroupings` empty and add one `count` column. The result
+     * is a single row. Like search, the filter leaves out simulations and conversations that are
+     * not eligible for billing. To count every conversation, set `conversationFilter.simulationFilter`
+     * to `ALL` and list all three `billable` values.
+     *
      * <Note>**Required permission:** `read:conversations`</Note>
      *
      * @param {MavenAGI.ConversationTableRequest} request

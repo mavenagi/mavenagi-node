@@ -20,6 +20,7 @@ export const CapabilitiesSearchRequest: core.serialization.Schema<
         name: core.serialization.string().optional(),
         description: core.serialization.string().optional(),
         userInteractionRequired: core.serialization.boolean().optional(),
+        functionIds: core.serialization.list(EntityIdWithoutAgent).optional(),
         sortId: CapabilitySortField.optional(),
         variantId: EntityIdWithoutAgent.optional(),
     })
@@ -33,6 +34,7 @@ export declare namespace CapabilitiesSearchRequest {
         name?: string | null;
         description?: string | null;
         userInteractionRequired?: boolean | null;
+        functionIds?: EntityIdWithoutAgent.Raw[] | null;
         sortId?: CapabilitySortField.Raw | null;
         variantId?: EntityIdWithoutAgent.Raw | null;
     }

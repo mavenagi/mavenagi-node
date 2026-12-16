@@ -11,6 +11,7 @@ import { AgentEnvironment } from "./AgentEnvironment";
 import { AgentMigrations } from "./AgentMigrations";
 import { AgentPrompting } from "./AgentPrompting";
 import { AgentStatus } from "./AgentStatus";
+import { VoiceSettings } from "./VoiceSettings";
 
 export const Agent: core.serialization.ObjectSchema<serializers.Agent.Raw, MavenAGI.Agent> = core.serialization.object({
     agentId: EntityId,
@@ -27,6 +28,7 @@ export const Agent: core.serialization.ObjectSchema<serializers.Agent.Raw, Maven
     systemFallbackMessage: core.serialization.string().optional(),
     prompting: AgentPrompting,
     categoryIntelligentFieldId: EntityIdWithoutAgent.optional(),
+    voice: VoiceSettings,
 });
 
 export declare namespace Agent {
@@ -45,5 +47,6 @@ export declare namespace Agent {
         systemFallbackMessage?: string | null;
         prompting: AgentPrompting.Raw;
         categoryIntelligentFieldId?: EntityIdWithoutAgent.Raw | null;
+        voice: VoiceSettings.Raw;
     }
 }

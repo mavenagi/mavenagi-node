@@ -174,6 +174,9 @@ export class AssetsClient {
      * committed, don't write to the upload URL again, even with the same bytes: committing after
      * that may return a 409, and the file then has to be uploaded as a new asset.
      *
+     * Commit within 30 minutes after the upload URL expires. A first commit after that returns a
+     * 409, and the file has to be uploaded as a new asset.
+     *
      * <Note>**Required permission:** `ask:agent`</Note>
      *
      * @param {string} assetReferenceId - The reference ID of the asset to commit (provided by the initiate call). All other entity ID fields are inferred from the API request.

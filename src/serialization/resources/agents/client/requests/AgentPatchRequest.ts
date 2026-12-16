@@ -9,6 +9,7 @@ import { PiiCategory } from "../../../commons/types/PiiCategory";
 import { AgentEnvironment } from "../../types/AgentEnvironment";
 import { AgentMigrationsPatch } from "../../types/AgentMigrationsPatch";
 import { AgentStatus } from "../../types/AgentStatus";
+import { VoiceSettingsPatch } from "../../types/VoiceSettingsPatch";
 
 export const AgentPatchRequest: core.serialization.Schema<
     serializers.AgentPatchRequest.Raw,
@@ -26,6 +27,7 @@ export const AgentPatchRequest: core.serialization.Schema<
     categoryGenerationPromptText: core.serialization.string().optionalNullable(),
     categoryIntelligentFieldId: EntityIdWithoutAgent.optionalNullable(),
     contentSafetyViolationResponsePromptText: core.serialization.string().optionalNullable(),
+    voice: VoiceSettingsPatch.optional(),
     rejectQuestionsWithoutKnowledge: core.serialization.boolean().optional(),
 });
 
@@ -43,6 +45,7 @@ export declare namespace AgentPatchRequest {
         categoryGenerationPromptText?: (string | null | undefined) | null;
         categoryIntelligentFieldId?: (EntityIdWithoutAgent.Raw | null | undefined) | null;
         contentSafetyViolationResponsePromptText?: (string | null | undefined) | null;
+        voice?: VoiceSettingsPatch.Raw | null;
         rejectQuestionsWithoutKnowledge?: boolean | null;
     }
 }

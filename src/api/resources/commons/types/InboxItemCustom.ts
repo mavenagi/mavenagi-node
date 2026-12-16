@@ -15,4 +15,6 @@ export interface InboxItemCustom extends MavenAGI.InboxItemBase {
     assignee?: MavenAGI.ScopedEntity;
     /** An optional list of references to other entities that are related to this inbox item. */
     references?: MavenAGI.ScopedEntity[];
+    /** The ways to fix the problem. The person picks one. Empty when the item has no fixes. */
+    fixes: MavenAGI.InboxItemInstructionFix[];
 }

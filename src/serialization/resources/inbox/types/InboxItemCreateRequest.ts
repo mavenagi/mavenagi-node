@@ -4,6 +4,7 @@ import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { EntityIdBase } from "../../commons/types/EntityIdBase";
+import { InboxItemInstructionFix } from "../../commons/types/InboxItemInstructionFix";
 import { InboxItemSeverity } from "../../commons/types/InboxItemSeverity";
 import { InboxItemStatus } from "../../commons/types/InboxItemStatus";
 import { ScopedEntity } from "../../commons/types/ScopedEntity";
@@ -21,6 +22,7 @@ export const InboxItemCreateRequest: core.serialization.ObjectSchema<
     externalUrl: core.serialization.string().optional(),
     assignee: ScopedEntity.optional(),
     references: core.serialization.list(ScopedEntity).optional(),
+    fixes: core.serialization.list(InboxItemInstructionFix).optional(),
 });
 
 export declare namespace InboxItemCreateRequest {
@@ -34,5 +36,6 @@ export declare namespace InboxItemCreateRequest {
         externalUrl?: string | null;
         assignee?: ScopedEntity.Raw | null;
         references?: ScopedEntity.Raw[] | null;
+        fixes?: InboxItemInstructionFix.Raw[] | null;
     }
 }

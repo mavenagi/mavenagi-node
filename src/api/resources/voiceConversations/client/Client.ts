@@ -3,7 +3,7 @@
 import type { BaseClientOptions } from "../../../../BaseClient";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient";
 import * as core from "../../../../core";
-import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../core/headers";
+import { mergeHeaders } from "../../../../core/headers";
 import * as environments from "../../../../environments";
 import { VoiceConversationsSocket } from "./Socket";
 
@@ -11,11 +11,7 @@ export declare namespace VoiceConversationsClient {
     export type Options = BaseClientOptions;
 
     export interface ConnectArgs {
-        orgId: string;
-        agentId: string;
-        voiceModel?: string;
-        token?: string;
-        Authorization?: string | undefined;
+        token: string;
         /** WebSocket subprotocols to use for the connection. */
         protocols?: string | string[];
         /** Additional query parameters to send with the websocket connect request. */
@@ -44,9 +40,6 @@ export class VoiceConversationsClient {
 
     public async connect(args: VoiceConversationsClient.ConnectArgs): Promise<VoiceConversationsSocket> {
         const {
-            orgId,
-            agentId,
-            voiceModel,
             token,
             protocols,
             queryParams,
@@ -58,18 +51,10 @@ export class VoiceConversationsClient {
             shouldReconnect,
         } = args;
         const _queryParams: Record<string, unknown> = {
-            orgId,
-            agentId,
-            voiceModel,
             token,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: Record<string, unknown> = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({ Authorization: args.Authorization }),
-            headers,
-        );
+        const _headers: Record<string, unknown> = mergeHeaders(_authRequest.headers, this._options?.headers, headers);
         const socket = new core.ReconnectingWebSocket({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??

@@ -8,6 +8,6 @@ import type * as MavenAGI from "../../../index";
  * The mode is set by the platform and is not customer-writable.
  */
 export interface ConversationModePrecondition extends MavenAGI.PreconditionBase {
-    /** The mode the conversation must be running in for the precondition to be met. Omit the operator for an exact match, or set it to NOT to invert (NOT + VOICE is equivalent to TEXT). Any other operator is rejected with a 400. */
+    /** The mode the conversation must be running in for the precondition to be met. Use VOICE to apply a charter only on voice calls (phone or realtime audio), or TEXT to apply it only to written conversations such as chat and email. Omit the operator for an exact match, or set it to NOT to invert (NOT + VOICE is equivalent to TEXT). Any other operator is rejected with a 400. */
     conversationMode: MavenAGI.ConversationMode;
 }

@@ -5,7 +5,7 @@ import type * as MavenAGI from "../../../index";
 /**
  * An app with the extra detail needed to render its page and drive installation.
  */
-export interface BaseDetailApp extends MavenAGI.BaseApp, MavenAGI.AppDirectoryDetails {
+export interface BaseDetailApp extends MavenAGI.BaseApp, MavenAGI.AppProfile, MavenAGI.AppDirectoryDetails {
     /**
      * URL of a preview image or demo for the app's detail page. May use [placeholders](https://developers.mavenagi.com/docs/documentation/configuration-and-integration/placeholders) such as
      * `${appHost}` and `${settings.region}`.

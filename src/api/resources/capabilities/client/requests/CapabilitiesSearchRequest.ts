@@ -25,6 +25,13 @@ export interface CapabilitiesSearchRequest extends MavenAGI.BaseCappedPaginatedR
      * can require it, so filtering on true returns Actions alone.
      */
     userInteractionRequired?: boolean;
+    /**
+     * Only return capabilities bound to one of these Functions, at any version. Each ID
+     * has `type` `FUNCTION` and names the Function by its `appId` and `referenceId`, as
+     * a capability's `functionBinding.functionId` does. Only Actions, Triggers and
+     * Conversation Kickoffs can be bound to a Function. At most 50.
+     */
+    functionIds?: MavenAGI.EntityIdWithoutAgent[];
     /** The field to sort by. Defaults to when the capability was created. */
     sortId?: MavenAGI.CapabilitySortField;
     /**

@@ -12,3 +12,8 @@ export * from "./AgentsSearchResponse";
 export * from "./CreateAgentRequest";
 export * from "./VersionedAgentSettings";
 export * from "./VersionedEntityTypeOrSetting";
+export * from "./VoiceCallRecording";
+export * from "./VoiceSettings";
+export * from "./VoiceSettingsPatch";
+export * from "./VoiceSpeed";
+export * from "./VoiceStyle";
