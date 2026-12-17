@@ -6,7 +6,7 @@ export const VoiceSpeed = {
      * Slower than the voice model's normal speed. */
     Slower: "SLOWER",
     /**
-     * The voice model's normal speed. */
+     * The voice model's normal speed. Shown in Agent Designer as "Natural". */
     Normal: "NORMAL",
     /**
      * Faster than the voice model's normal speed. */

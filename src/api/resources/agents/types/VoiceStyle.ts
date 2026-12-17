@@ -3,28 +3,28 @@
 /** A voice an agent can speak with. Each style is a Maven voice, not the voice of one voice model: Maven plays it with the closest voice of the model that runs the call. Maven can add styles. */
 export const VoiceStyle = {
     /**
-     * An upbeat, energetic feminine voice. */
+     * An upbeat, energetic voice. */
     Bright: "BRIGHT",
     /**
-     * A warm, welcoming feminine voice. */
+     * A warm, welcoming voice. */
     Warm: "WARM",
     /**
-     * A soft, calm feminine voice. */
+     * A soft, calm voice. */
     Calm: "CALM",
     /**
-     * A clear, professional feminine voice. */
+     * A clear, professional voice. */
     Clear: "CLEAR",
     /**
-     * A friendly, approachable masculine voice. */
+     * A friendly, approachable voice. */
     Friendly: "FRIENDLY",
     /**
-     * An even, measured masculine voice. */
+     * An even, measured voice. */
     Steady: "STEADY",
     /**
-     * A low, resonant masculine voice. */
+     * A low, resonant voice. */
     Deep: "DEEP",
     /**
-     * A relaxed, easygoing masculine voice. */
+     * A relaxed, easygoing voice. */
     Casual: "CASUAL",
 } as const;
 export type VoiceStyle = (typeof VoiceStyle)[keyof typeof VoiceStyle] | string;

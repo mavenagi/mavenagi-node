@@ -7,6 +7,10 @@ import type * as MavenAGI from "../../../index";
  * ConversationResponse with the Conversation Kickoff result, which is only available at
  * initialization time.
  *
+ * `analysis` is always empty here, `summary` is not filled in, and `relatedEntities` lists no
+ * conversations spawned from this one, even when the conversation already exists. Use
+ * `getConversation` to read them.
+ *
  * @example
  *     {
  *         conversationId: {
