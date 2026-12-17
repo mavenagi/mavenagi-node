@@ -157,4 +157,51 @@ describe("connectVoiceCall", () => {
         expect(track.stop).toHaveBeenCalled();
         expect(fetch).not.toHaveBeenCalled();
     });
+
+    it("hangs up when the setup is aborted after the answer but before the peer connects", async () => {
+        const setup = new AbortController();
+        const onEnded = vi.fn();
+        await connectVoiceCall({ target: Promise.resolve(TARGET), onEnded, signal: setup.signal });
+        peers[0]!.connectionState = "connecting";
+
+        setup.abort();
+
+        expect(track.stop).toHaveBeenCalled();
+        expect(onEnded).toHaveBeenCalledOnce();
+        expect(fetch).toHaveBeenLastCalledWith(
+            "https://gw.test/whip/session",
+            expect.objectContaining({ method: "DELETE" }),
+        );
+        await vi.waitFor(() => expect(peers[0]?.close).toHaveBeenCalled());
+    });
+
+    it("keeps the call when the setup is aborted after the peer connected", async () => {
+        const setup = new AbortController();
+        const onEnded = vi.fn();
+        await connectVoiceCall({ target: Promise.resolve(TARGET), onEnded, signal: setup.signal });
+        const peer = peers[0]!;
+        peer.connectionState = "connected";
+        (peer.onconnectionstatechange as unknown as () => void)();
+
+        setup.abort();
+
+        expect(track.stop).not.toHaveBeenCalled();
+        expect(onEnded).not.toHaveBeenCalled();
+    });
+
+    it("tears the call down even when onEnded throws", async () => {
+        const onEnded = vi.fn(() => {
+            throw new Error("app callback failed");
+        });
+        const call = await connectVoiceCall({ target: Promise.resolve(TARGET), onEnded });
+
+        expect(() => call.hangUp()).toThrow("app callback failed");
+
+        expect(track.stop).toHaveBeenCalled();
+        expect(fetch).toHaveBeenLastCalledWith(
+            "https://gw.test/whip/session",
+            expect.objectContaining({ method: "DELETE" }),
+        );
+        await vi.waitFor(() => expect(peers[0]?.close).toHaveBeenCalled());
+    });
 });

@@ -101,8 +101,9 @@ function iceGathered(
  * builds its offer while it resolves, and only the offer's `POST` waits for it. A `target` that rejects releases the
  * microphone and rejects the call with its error, even while the microphone prompt is still open. `onEnded` runs once,
  * when the call drops or `hangUp` ends it. With `onMessage`, the offer opens a data channel on which the gateway sends
- * the call's messages, such as each turn's transcript. Aborting `signal` before the call connects releases the
- * microphone and rejects, and so does a call that drops before it connects.
+ * the call's messages, such as each turn's transcript. Aborting `signal` during setup releases the microphone and
+ * rejects, and so does a call that drops during setup. The call can resolve before its peer connection connects:
+ * aborting `signal` until then hangs it up.
  *
  * The offer goes out before the gateway names its TURN servers (in the answer's `Link` headers). When the call does not
  * connect directly within `DIRECT_CONNECT_TIMEOUT_MS`, or fails first, it restarts ICE once with them, over a WHIP
@@ -142,10 +143,10 @@ export async function connectVoiceCall({
             return;
         }
         hasEnded = true;
+        setup.removeEventListener("abort", hangUp);
         clearTimeout(restartTimer);
         microphone.getTracks().forEach((track) => track.stop());
         speaker.srcObject = null;
-        onEnded();
         // The DELETE ends the call on the gateway, so the connection closes only after it answers.
         const deleted = sessionUrl
             ? fetch(sessionUrl, {
@@ -155,6 +156,8 @@ export async function connectVoiceCall({
               }).catch(() => undefined)
             : Promise.resolve();
         void deleted.finally(() => connection.close());
+        // Last, so a callback that throws cannot skip the teardown.
+        onEnded();
     };
 
     connection.ontrack = (event) => {
@@ -205,6 +208,7 @@ export async function connectVoiceCall({
         switch (connection.connectionState) {
             case "connected":
                 clearTimeout(restartTimer);
+                setup.removeEventListener("abort", hangUp);
                 break;
             case "failed":
                 if (canRestart) {
@@ -267,20 +271,20 @@ export async function connectVoiceCall({
         });
     };
 
+    // `signal` ends the call until its peer connection connects, even after the setup resolved. The listener goes when
+    // the call connects or ends.
     setup.addEventListener("abort", hangUp);
     // The setup rejects as soon as it aborts or `target` fails, without waiting for ICE gathering or the offer's answer.
-    return unlessAborted(negotiate(), setup, () => undefined)
-        .then(
-            () => {
-                if (hasEnded) {
-                    throw setup.aborted ? setup.reason : new Error("The voice call ended before it connected");
-                }
-                return { hangUp };
-            },
-            (error: unknown) => {
-                hangUp();
-                throw error;
-            },
-        )
-        .finally(() => setup.removeEventListener("abort", hangUp));
+    return unlessAborted(negotiate(), setup, () => undefined).then(
+        () => {
+            if (hasEnded) {
+                throw setup.aborted ? setup.reason : new Error("The voice call ended before it connected");
+            }
+            return { hangUp };
+        },
+        (error: unknown) => {
+            hangUp();
+            throw error;
+        },
+    );
 }
