@@ -19,10 +19,10 @@
         "useLegacyExports": true,
         "generateWireTests": false
     },
-    "originGitCommit": "0f816662869e74b8630bfbcf18681c03cae91263",
+    "originGitCommit": "84caa6c2ce87fe11fffa1a6d5090d4e0350bb138",
     "originGitCommitIsDirty": false,
     "invokedBy": "ci",
-    "requestedVersion": "1.2.78-alpha.0",
+    "requestedVersion": "1.2.78",
     "ciProvider": "github",
-    "sdkVersion": "1.2.78-alpha.0"
+    "sdkVersion": "1.2.78"
 }
