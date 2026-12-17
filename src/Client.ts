@@ -22,6 +22,7 @@ import { KnowledgeClient } from "./api/resources/knowledge/client/Client";
 import { MagiClient } from "./api/resources/magi/client/Client";
 import { OrganizationsClient } from "./api/resources/organizations/client/Client";
 import { ScenariosClient } from "./api/resources/scenarios/client/Client";
+import { ScimProvisioningClient } from "./api/resources/scimProvisioning/client/Client";
 import { SegmentsClient } from "./api/resources/segments/client/Client";
 import { TranslationsClient } from "./api/resources/translations/client/Client";
 import { TriggersClient } from "./api/resources/triggers/client/Client";
@@ -62,6 +63,7 @@ export class MavenAGIClient {
     protected _magi: MagiClient | undefined;
     protected _organizations: OrganizationsClient | undefined;
     protected _scenarios: ScenariosClient | undefined;
+    protected _scimProvisioning: ScimProvisioningClient | undefined;
     protected _segments: SegmentsClient | undefined;
     protected _translations: TranslationsClient | undefined;
     protected _triggers: TriggersClient | undefined;
@@ -159,6 +161,10 @@ export class MavenAGIClient {
 
     public get scenarios(): ScenariosClient {
         return (this._scenarios ??= new ScenariosClient(this._options));
+    }
+
+    public get scimProvisioning(): ScimProvisioningClient {
+        return (this._scimProvisioning ??= new ScimProvisioningClient(this._options));
     }
 
     public get segments(): SegmentsClient {

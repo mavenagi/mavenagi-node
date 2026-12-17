@@ -6446,6 +6446,116 @@ for await (const item of response) {
 </dl>
 </details>
 
+<details><summary><code>client.conversation.<a href="/src/api/resources/conversation/client/Client.ts">connectVoice</a>(conversationId, { ...params }) -> MavenAGI.ConnectVoiceResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+<Warning>**In development.** Voice calls are an early release. The protocols, limits and
+behavior can change before general availability.</Warning>
+
+For how calls work end to end, see [Voice Calls](/docs/api-reference/api-reference/conversation/voice).
+
+Returns a credential that connects one voice call to a conversation. The caller speaks as `userId`, and the
+agent answers by voice, in the same conversation that `ask`, `askSync` and `askStream` use.
+
+It checks what `ask` checks. If no conversation with this ID exists for the calling app, `connectVoice` creates
+one, as `ask` does. A closed conversation (`open` set to false) returns a 400. Voice and text conversations
+stay apart: a call connects only to a new conversation, a conversation with no messages, or a conversation
+that already had a call. Any other conversation returns a 400. A conversation with a `users`
+audience takes calls only from its members. With a person's own token, `userId` is the person's own ID, as in
+`ask`, and the call speaks as them.
+
+Call this endpoint from your server and give `token` and `connectUrl` to the client that carries the audio.
+Never send your app secret to a browser.
+
+Connect before `expiresAt`. A token connects one call only. A call that is already connected keeps going
+after `expiresAt`. A client that loses its connection asks your server for a new token and connects again.
+
+Each protocol uses the token in its own way:
+- **WEBRTC**: `connectUrl` is a WHIP endpoint (RFC 9725). POST your SDP offer to it with
+  `Authorization: Bearer <token>` and `Content-Type: application/sdp`. The `201` response holds
+  the SDP answer. To hang up, send `DELETE` to the URL in its `Location` header. To get the
+  call's transcript and speech events, open a data channel with the label `events` in the offer.
+  It carries the server messages of the realtime conversations WebSocket, except audio and marks.
+- **WEBSOCKET**: `connectUrl` is a `wss://` URL. Open a WebSocket to it with the token in the
+  `token` query parameter, because a browser cannot set headers on a WebSocket. Then send the
+  messages of the realtime conversations WebSocket. The token works only once, so a URL that
+  a log keeps cannot connect another call.
+- **SIP**: `connectUrl` is a SIP URI. Send an INVITE to it with the token in the `X-Maven-Token`
+  header.
+
+<Note>**Required permission:** `ask:agent`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.connectVoice("conversationId", {
+    protocol: "WEBRTC",
+    userId: {
+        referenceId: "x"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `string` — The ID of a new or existing conversation to connect the call to
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ConnectVoiceRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConversationClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.conversation.<a href="/src/api/resources/conversation/client/Client.ts">categorize</a>(conversationId) -> MavenAGI.CategorizationResponse</code></summary>
 <dl>
 <dd>
@@ -13000,6 +13110,335 @@ await client.scenarios.patchResult("sre_123", {
 <dd>
 
 **requestOptions:** `ScenariosClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## ScimProvisioning
+<details><summary><code>client.scimProvisioning.<a href="/src/api/resources/scimProvisioning/client/Client.ts">get</a>() -> MavenAGI.ScimProvisioning</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the organization's SCIM provisioning. The response includes the SCIM endpoint, its connection if
+one is set up, and which directory groups give which role. It also includes the email domains the
+organization's SSO verified.
+
+<Note>**Required permission:** `edit:members`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scimProvisioning.get();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScimProvisioningClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scimProvisioning.<a href="/src/api/resources/scimProvisioning/client/Client.ts">create</a>() -> MavenAGI.ScimProvisioningCredentials</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set up the organization's SCIM connection. The response holds its token, which is not returned again:
+give it to the identity provider now. The token lasts a year; replace it before then with
+`rotateToken`.
+
+Answers 409 when the organization already has a connection, while an earlier one is still being turned off,
+or until the organization's SSO has verified a domain.
+
+<Note>**Required permission:** `edit:members`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scimProvisioning.create();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScimProvisioningClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scimProvisioning.<a href="/src/api/resources/scimProvisioning/client/Client.ts">rotateToken</a>() -> MavenAGI.ScimProvisioningCredentials</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Issue a new token for the organization's SCIM connection. Every earlier token stops working at once,
+so the identity provider must be given the new one. The new token lasts a year.
+
+Answers 404 when the organization has no connection, and 409 while its connection is still being turned
+off.
+
+<Note>**Required permission:** `edit:members`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scimProvisioning.rotateToken();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScimProvisioningClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scimProvisioning.<a href="/src/api/resources/scimProvisioning/client/Client.ts">delete</a>() -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Turn off the organization's SCIM provisioning. Removals from the directory that have not been applied
+yet are applied first. Then the identity provider's token stops working, and members it provisioned stay,
+with the roles they have, and are managed through `members` from then on. A person it assigned who has not
+signed in yet does not join, and role changes not yet applied are dropped. Everyone the directory
+provisioned is signed out, you too if it provisioned you. The group roles are kept, and apply again if
+SCIM provisioning is set up again.
+
+Answers 409 when some removals from the directory cannot be applied yet, such as one held for the
+organization's last `OWNER` or `ADMIN`; SCIM provisioning stays on. Try again shortly, or once someone
+else is an `OWNER` or `ADMIN`. Answers 503 while turning off is still finishing; call again to carry it on.
+Answers 404 when the organization has no connection.
+
+<Note>**Required permission:** `edit:members`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scimProvisioning.delete();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScimProvisioningClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.scimProvisioning.<a href="/src/api/resources/scimProvisioning/client/Client.ts">setGroupRoles</a>({ ...params }) -> MavenAGI.ScimGroupRoles</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace which directory groups give which role. A group is named by its display name in the directory,
+compared without regard to case, so the mapping follows the name, not the group: renaming a group in the
+directory takes its role away, and a group renamed to a mapped name gets that role. Every provisioned
+member's role follows shortly after; a member in no mapped group becomes `READER`.
+
+`groupRoles` holds every mapping, at most 100. A group may appear once, ignoring case. `groupName` is
+trimmed and must be 1 to 256 characters. Answers 400 otherwise.
+
+<Note>**Required permission:** `edit:members`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.scimProvisioning.setGroupRoles({
+    groupRoles: [{
+            groupName: "groupName",
+            role: "OWNER"
+        }, {
+            groupName: "groupName",
+            role: "OWNER"
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `MavenAGI.ScimGroupRoles` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ScimProvisioningClient.RequestOptions` 
     
 </dd>
 </dl>

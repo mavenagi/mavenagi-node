@@ -4313,6 +4313,207 @@ describe("ConversationClient", () => {
         }).rejects.toThrow(MavenAGI.ServerError);
     });
 
+    test("connectVoice (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { protocol: "WEBRTC", userId: { referenceId: "x" } };
+        const rawResponseBody = { token: "token", connectUrl: "connectUrl", expiresAt: "2024-01-15T09:30:00Z" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/conversations/conversationId/voice/connect")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.conversation.connectVoice("conversationId", {
+            protocol: "WEBRTC",
+            userId: {
+                referenceId: "x",
+            },
+        });
+        expect(response).toEqual({
+            token: "token",
+            connectUrl: "connectUrl",
+            expiresAt: new Date("2024-01-15T09:30:00.000Z"),
+        });
+    });
+
+    test("connectVoice (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { protocol: "WEBRTC", userId: { referenceId: "x" } };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/conversations/conversationId/voice/connect")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversation.connectVoice("conversationId", {
+                protocol: "WEBRTC",
+                userId: {
+                    referenceId: "x",
+                },
+            });
+        }).rejects.toThrow(MavenAGI.NotFoundError);
+    });
+
+    test("connectVoice (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { protocol: "WEBRTC", userId: { referenceId: "x" } };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/conversations/conversationId/voice/connect")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversation.connectVoice("conversationId", {
+                protocol: "WEBRTC",
+                userId: {
+                    referenceId: "x",
+                },
+            });
+        }).rejects.toThrow(MavenAGI.BadRequestError);
+    });
+
+    test("connectVoice (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { protocol: "WEBRTC", userId: { referenceId: "x" } };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/conversations/conversationId/voice/connect")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(413)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversation.connectVoice("conversationId", {
+                protocol: "WEBRTC",
+                userId: {
+                    referenceId: "x",
+                },
+            });
+        }).rejects.toThrow(MavenAGI.PayloadTooLargeError);
+    });
+
+    test("connectVoice (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { protocol: "WEBRTC", userId: { referenceId: "x" } };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/conversations/conversationId/voice/connect")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversation.connectVoice("conversationId", {
+                protocol: "WEBRTC",
+                userId: {
+                    referenceId: "x",
+                },
+            });
+        }).rejects.toThrow(MavenAGI.TooManyRequestsError);
+    });
+
+    test("connectVoice (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { protocol: "WEBRTC", userId: { referenceId: "x" } };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/conversations/conversationId/voice/connect")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversation.connectVoice("conversationId", {
+                protocol: "WEBRTC",
+                userId: {
+                    referenceId: "x",
+                },
+            });
+        }).rejects.toThrow(MavenAGI.ServerError);
+    });
+
     test("categorize (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new MavenAGIClient({

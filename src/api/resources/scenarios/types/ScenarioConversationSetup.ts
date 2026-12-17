@@ -7,4 +7,12 @@ import type * as MavenAGI from "../../../index";
  * config a conversation is created with, and how the simulation evaluates charters and
  * handles the agent's actions.
  */
-export interface ScenarioConversationSetup extends MavenAGI.ConversationSetupFields, MavenAGI.SimulationSetupFields {}
+export interface ScenarioConversationSetup extends MavenAGI.ConversationSetupFields, MavenAGI.SimulationSetupFields {
+    /**
+     * Whether the suite's scenarios run as voice or text conversations. `TEXT` when not set.
+     *
+     * In development: Maven stores this value, but scenario runs don't use it yet. A scenario's
+     * user calls the agent when the scenario's behavior says to call, and types otherwise.
+     */
+    conversationMode?: MavenAGI.ConversationMode;
+}
