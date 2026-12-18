@@ -23,7 +23,18 @@ const OFFER_TIMEOUT_MS = 10_000;
 /** How long hang-up waits for the gateway to answer its DELETE before it closes the connection anyway. */
 const HANG_UP_TIMEOUT_MS = 2000;
 
-export type VoiceCall = { hangUp: () => void };
+export type VoiceCall = {
+    hangUp: () => void;
+    /**
+     * While `muted` is true, the call sends silence in place of the caller's voice. The call and the microphone stay
+     * open, so unmuting needs no new permission.
+     */
+    setMuted: (muted: boolean) => void;
+    /** The caller's microphone, for a level meter. Its tracks stop when the call ends. */
+    microphone: MediaStream;
+    /** The agent's voice, for a level meter: undefined until its audio arrives, and again after the call ends. */
+    agentAudio: () => MediaStream | undefined;
+};
 
 /** Where a call goes: the WHIP endpoint and the bearer token for it, as `startVoiceCall` returns them. */
 export type VoiceCallTarget = { token: string; connectUrl: string };
@@ -131,6 +142,7 @@ export async function connectVoiceCall({
     const connection = new RTCPeerConnection();
     const speaker = new Audio();
     speaker.autoplay = true;
+    let agentStream: MediaStream | undefined;
     let authorization = "";
     let sessionUrl: string | undefined;
     let hasEnded = false;
@@ -147,6 +159,7 @@ export async function connectVoiceCall({
         clearTimeout(restartTimer);
         microphone.getTracks().forEach((track) => track.stop());
         speaker.srcObject = null;
+        agentStream = undefined;
         // The DELETE ends the call on the gateway, so the connection closes only after it answers.
         const deleted = sessionUrl
             ? fetch(sessionUrl, {
@@ -161,7 +174,13 @@ export async function connectVoiceCall({
     };
 
     connection.ontrack = (event) => {
-        speaker.srcObject = event.streams[0] ?? new MediaStream([event.track]);
+        agentStream = event.streams[0] ?? new MediaStream([event.track]);
+        speaker.srcObject = agentStream;
+    };
+    const setMuted = (muted: boolean) => {
+        microphone.getAudioTracks().forEach((track) => {
+            track.enabled = !muted;
+        });
     };
     // Restarts ICE with the gateway's TURN servers (RFC 9725 section 4.3.3), once per call.
     const restartIce = async () => {
@@ -280,7 +299,7 @@ export async function connectVoiceCall({
             if (hasEnded) {
                 throw setup.aborted ? setup.reason : new Error("The voice call ended before it connected");
             }
-            return { hangUp };
+            return { hangUp, setMuted, microphone, agentAudio: () => agentStream };
         },
         (error: unknown) => {
             hangUp();

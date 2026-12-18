@@ -39,14 +39,14 @@ describe("connectVoiceCall", () => {
     const offerBuilt = () => vi.waitFor(() => expect(peers[0]?.localDescription?.type).toBe("offer"));
     let peers: FakePeerConnection[];
     let gatheringState: string;
-    let track: { stop: ReturnType<typeof vi.fn> };
+    let track: { stop: ReturnType<typeof vi.fn>; enabled: boolean };
     let getUserMedia: ReturnType<typeof vi.fn>;
     let fetch: ReturnType<typeof vi.fn>;
 
     beforeEach(() => {
         peers = [];
         gatheringState = "complete";
-        track = { stop: vi.fn() };
+        track = { stop: vi.fn(), enabled: true };
         const microphone = { getTracks: () => [track], getAudioTracks: () => [track] };
         getUserMedia = vi.fn(async () => microphone);
         fetch = vi.fn(async () => new Response("v=0\r\n", { status: 201, headers: { Location: "/whip/session" } }));
@@ -85,7 +85,12 @@ describe("connectVoiceCall", () => {
         expect(fetch).not.toHaveBeenCalled();
 
         target.resolve(TARGET);
-        await expect(call).resolves.toEqual({ hangUp: expect.any(Function) });
+        await expect(call).resolves.toEqual({
+            hangUp: expect.any(Function),
+            setMuted: expect.any(Function),
+            microphone: expect.anything(),
+            agentAudio: expect.any(Function),
+        });
         expect(fetch).toHaveBeenCalledWith(
             TARGET.connectUrl,
             expect.objectContaining({
@@ -187,6 +192,33 @@ describe("connectVoiceCall", () => {
 
         expect(track.stop).not.toHaveBeenCalled();
         expect(onEnded).not.toHaveBeenCalled();
+    });
+
+    it("mutes and unmutes the microphone without ending the call", async () => {
+        const onEnded = vi.fn();
+        const call = await connectVoiceCall({ target: Promise.resolve(TARGET), onEnded });
+
+        call.setMuted(true);
+        expect(track.enabled).toBe(false);
+        call.setMuted(false);
+        expect(track.enabled).toBe(true);
+
+        expect(track.stop).not.toHaveBeenCalled();
+        expect(onEnded).not.toHaveBeenCalled();
+    });
+
+    it("gives the caller's microphone and, once it arrives, the agent's audio", async () => {
+        const call = await connectVoiceCall({ target: Promise.resolve(TARGET), onEnded: vi.fn() });
+        expect(call.microphone.getAudioTracks()).toEqual([track]);
+        expect(call.agentAudio()).toBeUndefined();
+
+        const agent = { id: "agent" };
+        const peer = peers[0];
+        (peer?.ontrack as unknown as (event: { streams: unknown[] }) => void)({ streams: [agent] });
+        expect(call.agentAudio()).toBe(agent);
+
+        call.hangUp();
+        expect(call.agentAudio()).toBeUndefined();
     });
 
     it("tears the call down even when onEnded throws", async () => {
