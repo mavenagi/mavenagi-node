@@ -32,8 +32,15 @@ class FakePeerConnection extends EventTarget {
         this.currentRemoteDescription = description;
     });
     getSenders = () => [];
+    getConfiguration = () => ({});
+    setConfiguration = vi.fn();
     close = vi.fn();
 }
+
+const TURN_LINK = '<turns:gw.test:443?transport=tcp>; rel="ice-server"; username="u"; credential="c"';
+const RESTART_OFFER =
+    "v=0\r\na=ice-ufrag:u2\r\na=ice-pwd:p2\r\nm=audio 9 UDP/TLS/RTP/SAVPF 0\r\na=mid:0\r\n" +
+    "a=candidate:1 1 udp 1 192.0.2.1 3478 typ relay raddr 0.0.0.0 rport 0\r\n";
 
 describe("connectVoiceCall", () => {
     const offerBuilt = () => vi.waitFor(() => expect(peers[0]?.localDescription?.type).toBe("offer"));
@@ -235,5 +242,77 @@ describe("connectVoiceCall", () => {
             expect.objectContaining({ method: "DELETE" }),
         );
         await vi.waitFor(() => expect(peers[0]?.close).toHaveBeenCalled());
+    });
+
+    describe("ICE restart over TURN", () => {
+        const setState = (peer: FakePeerConnection, state: string) => {
+            peer.connectionState = state;
+            (peer.onconnectionstatechange as unknown as () => void)();
+        };
+
+        /** Connects a call whose answer names a TURN server, then fails its direct path so it restarts ICE. */
+        const restartedCall = async (onEnded: () => void) => {
+            fetch.mockImplementation(async (_url: string, init: RequestInit) =>
+                init.method === "PATCH"
+                    ? new Response("a=ice-ufrag:g2\r\na=ice-pwd:gp2\r\n", { status: 200 })
+                    : new Response("v=0\r\n", {
+                          status: 201,
+                          headers: { Location: "/whip/session", Link: TURN_LINK },
+                      }),
+            );
+            await connectVoiceCall({ target: Promise.resolve(TARGET), onEnded });
+            const peer = peers[0]!;
+            peer.createOffer.mockResolvedValue({ type: "offer", sdp: RESTART_OFFER });
+            peer.setLocalDescription.mockImplementation(async (description: RTCSessionDescriptionInit) => {
+                peer.localDescription = description;
+                queueMicrotask(() => peer.dispatchEvent(Object.assign(new Event("icecandidate"), { candidate: null })));
+            });
+            setState(peer, "failed");
+            await vi.waitFor(() => expect(peer.setRemoteDescription).toHaveBeenCalledTimes(2));
+            return peer;
+        };
+
+        afterEach(() => {
+            vi.useRealTimers();
+        });
+
+        it("keeps the call through a failed state while it connects over the relay", async () => {
+            const onEnded = vi.fn();
+            const peer = await restartedCall(onEnded);
+
+            // What Chrome reports as the restart takes over: failed for the old path, then the relay connects.
+            setState(peer, "failed");
+            setState(peer, "connecting");
+            setState(peer, "connected");
+
+            expect(onEnded).not.toHaveBeenCalled();
+            expect(track.stop).not.toHaveBeenCalled();
+            expect(fetch).toHaveBeenCalledWith(
+                "https://gw.test/whip/session",
+                expect.objectContaining({ method: "PATCH" }),
+            );
+        });
+
+        it("hangs up when the relay does not connect in time", async () => {
+            vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+            const onEnded = vi.fn();
+            const peer = await restartedCall(onEnded);
+            setState(peer, "failed");
+
+            await vi.advanceTimersByTimeAsync(8000);
+
+            expect(onEnded).toHaveBeenCalledOnce();
+            expect(track.stop).toHaveBeenCalled();
+        });
+
+        it("hangs up when the relayed call fails after it connected", async () => {
+            const onEnded = vi.fn();
+            const peer = await restartedCall(onEnded);
+            setState(peer, "connected");
+
+            setState(peer, "failed");
+
+            expect(onEnded).toHaveBeenCalledOnce();
+        });
     });
 });
