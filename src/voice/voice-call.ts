@@ -15,7 +15,14 @@ const RESTART_GATHERING_TIMEOUT_MS = 8000;
  * How long a call may take to connect directly before it restarts ICE with the gateway's TURN servers. The gateway ends
  * a call that has not connected 20 s after its answer.
  */
-const DIRECT_CONNECT_TIMEOUT_MS = 3000;
+const DIRECT_CONNECT_TIMEOUT_MS = 1500;
+
+/**
+ * How long a call may take to connect over TURN once the gateway answered its ICE restart. Until then a `failed`
+ * connection state does not end the call: the browser reports it for the abandoned direct path and goes on to connect
+ * over the relay.
+ */
+const RELAYED_CONNECT_TIMEOUT_MS = 8000;
 
 /** How long the gateway may take to answer the offer, or an ICE restart's PATCH, before it fails. */
 const OFFER_TIMEOUT_MS = 10_000;
@@ -148,6 +155,8 @@ export async function connectVoiceCall({
     let hasEnded = false;
     let iceServers: RTCIceServer[] = [];
     let canRestart = false;
+    // From the ICE restart's start until the call connects: a `failed` state then belongs to the restart, not the call.
+    let isRestarting = false;
     let restartTimer: ReturnType<typeof setTimeout> | undefined;
 
     const hangUp = () => {
@@ -189,6 +198,7 @@ export async function connectVoiceCall({
             return;
         }
         canRestart = false;
+        isRestarting = true;
         clearTimeout(restartTimer);
         connection.setConfiguration({ ...connection.getConfiguration(), iceServers });
         const gathered = iceGathered(connection, RESTART_GATHERING_TIMEOUT_MS, { restart: true, relay: true });
@@ -209,6 +219,11 @@ export async function connectVoiceCall({
             throw new Error(`The voice gateway refused the ICE restart: ${response.status}`);
         }
         await connection.setRemoteDescription({ type: "answer", sdp: withIceFragment(remote, fragment) });
+        restartTimer = setTimeout(() => {
+            if (connection.connectionState !== "connected") {
+                hangUp();
+            }
+        }, RELAYED_CONNECT_TIMEOUT_MS);
     };
     const restart = () => {
         void restartIce().catch((error: unknown) => {
@@ -226,13 +241,14 @@ export async function connectVoiceCall({
     connection.onconnectionstatechange = () => {
         switch (connection.connectionState) {
             case "connected":
+                isRestarting = false;
                 clearTimeout(restartTimer);
                 setup.removeEventListener("abort", hangUp);
                 break;
             case "failed":
                 if (canRestart) {
                     restart();
-                } else {
+                } else if (!isRestarting) {
                     hangUp();
                 }
                 break;
