@@ -68,7 +68,7 @@ describe("AgentsClient", () => {
                         rejectQuestionsWithoutKnowledge: true,
                     },
                     categoryIntelligentFieldId: { type: "AGENT", appId: "appId", referenceId: "x" },
-                    voice: { style: "BRIGHT", speed: "SLOWER", recording: "ON" },
+                    voice: { style: "BRIGHT", speed: "SLOWER", recording: "ON", thinkingAudio: "OFF" },
                 },
                 {
                     agentId: {
@@ -119,7 +119,7 @@ describe("AgentsClient", () => {
                         rejectQuestionsWithoutKnowledge: true,
                     },
                     categoryIntelligentFieldId: { type: "AGENT", appId: "appId", referenceId: "x" },
-                    voice: { style: "BRIGHT", speed: "SLOWER", recording: "ON" },
+                    voice: { style: "BRIGHT", speed: "SLOWER", recording: "ON", thinkingAudio: "OFF" },
                 },
             ],
             number: 1,
@@ -200,6 +200,7 @@ describe("AgentsClient", () => {
                         style: "BRIGHT",
                         speed: "SLOWER",
                         recording: "ON",
+                        thinkingAudio: "OFF",
                     },
                 },
                 {
@@ -262,6 +263,7 @@ describe("AgentsClient", () => {
                         style: "BRIGHT",
                         speed: "SLOWER",
                         recording: "ON",
+                        thinkingAudio: "OFF",
                     },
                 },
             ],
@@ -474,7 +476,7 @@ describe("AgentsClient", () => {
                     rejectQuestionsWithoutKnowledge: true,
                 },
                 categoryIntelligentFieldId: { type: "AGENT", appId: "appId", referenceId: "x" },
-                voice: { style: "BRIGHT", speed: "SLOWER", recording: "ON" },
+                voice: { style: "BRIGHT", speed: "SLOWER", recording: "ON", thinkingAudio: "OFF" },
             },
             {
                 agentId: {
@@ -525,7 +527,7 @@ describe("AgentsClient", () => {
                     rejectQuestionsWithoutKnowledge: true,
                 },
                 categoryIntelligentFieldId: { type: "AGENT", appId: "appId", referenceId: "x" },
-                voice: { style: "BRIGHT", speed: "SLOWER", recording: "ON" },
+                voice: { style: "BRIGHT", speed: "SLOWER", recording: "ON", thinkingAudio: "OFF" },
             },
         ];
 
@@ -599,6 +601,7 @@ describe("AgentsClient", () => {
                     style: "BRIGHT",
                     speed: "SLOWER",
                     recording: "ON",
+                    thinkingAudio: "OFF",
                 },
             },
             {
@@ -661,6 +664,7 @@ describe("AgentsClient", () => {
                     style: "BRIGHT",
                     speed: "SLOWER",
                     recording: "ON",
+                    thinkingAudio: "OFF",
                 },
             },
         ]);
@@ -862,7 +866,7 @@ describe("AgentsClient", () => {
                 rejectQuestionsWithoutKnowledge: true,
             },
             categoryIntelligentFieldId: { type: "AGENT", appId: "appId", referenceId: "x" },
-            voice: { style: "BRIGHT", speed: "SLOWER", recording: "ON" },
+            voice: { style: "BRIGHT", speed: "SLOWER", recording: "ON", thinkingAudio: "OFF" },
         };
 
         server
@@ -938,6 +942,7 @@ describe("AgentsClient", () => {
                 style: "BRIGHT",
                 speed: "SLOWER",
                 recording: "ON",
+                thinkingAudio: "OFF",
             },
         });
     });
@@ -1158,7 +1163,7 @@ describe("AgentsClient", () => {
                 rejectQuestionsWithoutKnowledge: true,
             },
             categoryIntelligentFieldId: { type: "AGENT", appId: "appId", referenceId: "x" },
-            voice: { style: "BRIGHT", speed: "SLOWER", recording: "ON" },
+            voice: { style: "BRIGHT", speed: "SLOWER", recording: "ON", thinkingAudio: "OFF" },
         };
 
         server
@@ -1230,6 +1235,7 @@ describe("AgentsClient", () => {
                 style: "BRIGHT",
                 speed: "SLOWER",
                 recording: "ON",
+                thinkingAudio: "OFF",
             },
         });
     });
@@ -1430,7 +1436,7 @@ describe("AgentsClient", () => {
                 rejectQuestionsWithoutKnowledge: true,
             },
             categoryIntelligentFieldId: { type: "AGENT", appId: "appId", referenceId: "x" },
-            voice: { style: "BRIGHT", speed: "SLOWER", recording: "ON" },
+            voice: { style: "BRIGHT", speed: "SLOWER", recording: "ON", thinkingAudio: "OFF" },
         };
 
         server
@@ -1503,6 +1509,7 @@ describe("AgentsClient", () => {
                 style: "BRIGHT",
                 speed: "SLOWER",
                 recording: "ON",
+                thinkingAudio: "OFF",
             },
         });
     });

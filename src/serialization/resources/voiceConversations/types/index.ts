@@ -1,5 +1,6 @@
 export * from "./AgentAudioChunk";
 export * from "./AudioFormat";
+export * from "./ClientDtmf";
 export * from "./ClientMark";
 export * from "./Config";
 export * from "./ConversationReady";

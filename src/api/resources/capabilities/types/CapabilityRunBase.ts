@@ -14,7 +14,8 @@ export interface CapabilityRunBase {
     completionReason?: MavenAGI.CapabilityExecutionCompletionReason;
     /**
      * Detail from the app, truncated. Cleared when the subject conversation is
-     * wiped.
+     * wiped. Search returns it only when the caller has the `read:conversations`
+     * permission, because it can contain conversation content.
      */
     message?: string;
     /** When the execution began. */

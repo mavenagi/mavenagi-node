@@ -3,6 +3,7 @@
 import * as core from "../../../../core";
 import { fromJson } from "../../../../core/json";
 import * as serializers from "../../../../serialization/index";
+import { ClientDtmf } from "../../../../serialization/resources/voiceConversations/types/ClientDtmf";
 import { ClientMark } from "../../../../serialization/resources/voiceConversations/types/ClientMark";
 import { Config } from "../../../../serialization/resources/voiceConversations/types/Config";
 import { UserAudioChunk } from "../../../../serialization/resources/voiceConversations/types/UserAudioChunk";
@@ -129,6 +130,16 @@ export class VoiceConversationsSocket {
     public sendClientMark(message: MavenAGI.ClientMark): void {
         this.assertSocketIsOpen();
         const jsonPayload = ClientMark.jsonOrThrow(message, {
+            unrecognizedObjectKeys: "passthrough",
+            allowUnrecognizedUnionMembers: true,
+            allowUnrecognizedEnumValues: true,
+        });
+        this.socket.send(JSON.stringify(jsonPayload));
+    }
+
+    public sendClientDtmf(message: MavenAGI.ClientDtmf): void {
+        this.assertSocketIsOpen();
+        const jsonPayload = ClientDtmf.jsonOrThrow(message, {
             unrecognizedObjectKeys: "passthrough",
             allowUnrecognizedUnionMembers: true,
             allowUnrecognizedEnumValues: true,

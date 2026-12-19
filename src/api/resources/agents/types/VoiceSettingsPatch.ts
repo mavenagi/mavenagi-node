@@ -12,4 +12,6 @@ export interface VoiceSettingsPatch {
     speed?: MavenAGI.VoiceSpeed;
     /** Whether Maven may record the agent's voice calls. See `VoiceSettings.recording`. */
     recording?: MavenAGI.VoiceCallRecording;
+    /** What the caller hears while the agent looks something up. See `VoiceSettings.thinkingAudio`. */
+    thinkingAudio?: MavenAGI.VoiceThinkingAudio;
 }

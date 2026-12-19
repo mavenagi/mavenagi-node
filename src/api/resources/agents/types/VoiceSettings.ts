@@ -18,7 +18,15 @@ export interface VoiceSettings {
      *
      * With `ON`, Maven may record the agent's calls. With `OFF`, Maven may not record them.
      *
-     * In development: Maven doesn't apply this setting yet, and no call can opt out of recording.
+     * Shown in Agent Designer as "Record calls".
+     *
+     * In development: only calls that `connectVoice` starts apply this setting. Other calls ignore it.
      */
     recording: MavenAGI.VoiceCallRecording;
+    /**
+     * What the caller hears while the agent looks something up during a call. Absent means `OFF`.
+     *
+     * In development: only some voice calls play it, and Maven can turn it off for every agent.
+     */
+    thinkingAudio?: MavenAGI.VoiceThinkingAudio;
 }

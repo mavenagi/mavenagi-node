@@ -17,3 +17,4 @@ export * from "./VoiceSettings";
 export * from "./VoiceSettingsPatch";
 export * from "./VoiceSpeed";
 export * from "./VoiceStyle";
+export * from "./VoiceThinkingAudio";

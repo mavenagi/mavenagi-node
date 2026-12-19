@@ -3,7 +3,7 @@
 /**
  * Whether Maven may record an agent's voice calls.
  *
- * In development: Maven doesn't apply this setting yet.
+ * In development: only calls that `connectVoice` starts apply this setting. Other calls ignore it.
  */
 export const VoiceCallRecording = {
     /**

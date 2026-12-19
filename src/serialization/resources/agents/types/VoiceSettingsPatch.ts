@@ -6,6 +6,7 @@ import type * as serializers from "../../../index";
 import { VoiceCallRecording } from "./VoiceCallRecording";
 import { VoiceSpeed } from "./VoiceSpeed";
 import { VoiceStyle } from "./VoiceStyle";
+import { VoiceThinkingAudio } from "./VoiceThinkingAudio";
 
 export const VoiceSettingsPatch: core.serialization.ObjectSchema<
     serializers.VoiceSettingsPatch.Raw,
@@ -14,6 +15,7 @@ export const VoiceSettingsPatch: core.serialization.ObjectSchema<
     style: VoiceStyle.optional(),
     speed: VoiceSpeed.optional(),
     recording: VoiceCallRecording.optional(),
+    thinkingAudio: VoiceThinkingAudio.optional(),
 });
 
 export declare namespace VoiceSettingsPatch {
@@ -21,5 +23,6 @@ export declare namespace VoiceSettingsPatch {
         style?: VoiceStyle.Raw | null;
         speed?: VoiceSpeed.Raw | null;
         recording?: VoiceCallRecording.Raw | null;
+        thinkingAudio?: VoiceThinkingAudio.Raw | null;
     }
 }

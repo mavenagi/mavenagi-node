@@ -3,6 +3,6 @@
 export interface ActionEnumOption {
     /** Will be shown during form display as the user facing string in a dropdown or radio. */
     label: string;
-    /** A valid value for the field. */
+    /** A valid value for the field. For a `NUMBER` parameter it must be a JSON number (`30`, not `"30"`), and for a `BOOLEAN` parameter a JSON boolean; any other type is rejected with a 400. */
     value?: unknown;
 }
