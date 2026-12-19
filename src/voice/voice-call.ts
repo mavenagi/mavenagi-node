@@ -15,7 +15,7 @@ const RESTART_GATHERING_TIMEOUT_MS = 8000;
  * How long a call may take to connect directly before it restarts ICE with the gateway's TURN servers. The gateway ends
  * a call that has not connected 20 s after its answer.
  */
-const DIRECT_CONNECT_TIMEOUT_MS = 3000;
+const DIRECT_CONNECT_TIMEOUT_MS = 1500;
 
 /**
  * How long a call may take to connect over TURN once the gateway answered its ICE restart. Until then a `failed`
