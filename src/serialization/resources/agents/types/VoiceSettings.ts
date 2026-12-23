@@ -4,6 +4,7 @@ import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { VoiceCallRecording } from "./VoiceCallRecording";
+import { VoiceEndCall } from "./VoiceEndCall";
 import { VoiceSpeed } from "./VoiceSpeed";
 import { VoiceStyle } from "./VoiceStyle";
 import { VoiceThinkingAudio } from "./VoiceThinkingAudio";
@@ -14,6 +15,7 @@ export const VoiceSettings: core.serialization.ObjectSchema<serializers.VoiceSet
         speed: VoiceSpeed,
         recording: VoiceCallRecording,
         thinkingAudio: VoiceThinkingAudio.optional(),
+        endCall: VoiceEndCall.optional(),
     });
 
 export declare namespace VoiceSettings {
@@ -22,5 +24,6 @@ export declare namespace VoiceSettings {
         speed: VoiceSpeed.Raw;
         recording: VoiceCallRecording.Raw;
         thinkingAudio?: VoiceThinkingAudio.Raw | null;
+        endCall?: VoiceEndCall.Raw | null;
     }
 }

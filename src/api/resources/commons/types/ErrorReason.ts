@@ -42,6 +42,12 @@ export const ErrorReason = {
      * The working set holds staged edits of an entity type or agent setting that isn't versioned for the agent now (see the agent's `migrations.versionedEntityTypes`), left from before Maven turned its versioning off. Committing would publish them. Contact Maven support, or discard the working set with `discardEdits`. */
     WorkingSetHasUnversionedEdits: "WORKING_SET_HAS_UNVERSIONED_EDITS",
     /**
+     * The agent is archived (its `status` is `INACTIVE`), so it can't be edited. Set its `status` to `ACTIVE` first. */
+    AgentArchived: "AGENT_ARCHIVED",
+    /**
+     * The organization is archived (its `status` is `INACTIVE`), so its settings can't be edited, and an agent can't be created or unarchived in it. Set its `status` to `ACTIVE` first. */
+    OrganizationArchived: "ORGANIZATION_ARCHIVED",
+    /**
      * The app rejected the settings it was asked to store and named the fields in `fieldErrors`. An app that rejects settings without naming a field answers a 400 with no `reason`. */
     InvalidSettings: "INVALID_SETTINGS",
 } as const;

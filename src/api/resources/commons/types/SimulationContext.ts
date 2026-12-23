@@ -22,7 +22,11 @@ export interface SimulationContext extends MavenAGI.SimulationSetupFields {
     additionalPromptText?: string;
     /** Deprecated. Superseded by charters, which determine agent behavior per round. Has no effect for agents using charters. */
     persona?: MavenAGI.LlmPersona;
-    /** If provided, knowledge search will be restricted to the provided list of knowledge bases. Otherwise, all active knowledge bases will be used. An empty list means no knowledge bases will be used. */
+    /**
+     * Deprecated. Superseded by charters, which determine when knowledge bases and actions apply. Has no effect while charters are evaluated.
+     *
+     * If provided, knowledge search will be restricted to the provided list of knowledge bases. Otherwise, all active knowledge bases will be used. An empty list means no knowledge bases will be used.
+     */
     availableKnowledgeBases?: MavenAGI.EntityId[];
     /**
      * The agent variant to run the simulation on, instead of the one the agent's traffic rules

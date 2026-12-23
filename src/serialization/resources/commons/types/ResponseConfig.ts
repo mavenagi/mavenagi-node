@@ -12,6 +12,7 @@ export const ResponseConfig: core.serialization.ObjectSchema<serializers.Respons
         capabilities: core.serialization.list(Capability),
         isCopilot: core.serialization.boolean(),
         responseLength: ResponseLength,
+        preferredLanguage: core.serialization.string().optional(),
         contextFilter: KnowledgeContextFilter.optional(),
     });
 
@@ -20,6 +21,7 @@ export declare namespace ResponseConfig {
         capabilities: Capability.Raw[];
         isCopilot: boolean;
         responseLength: ResponseLength.Raw;
+        preferredLanguage?: string | null;
         contextFilter?: KnowledgeContextFilter.Raw | null;
     }
 }

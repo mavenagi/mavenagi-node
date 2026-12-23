@@ -6,6 +6,7 @@ import type * as serializers from "../../../../index";
 import { AgentAudioChunk } from "../../types/AgentAudioChunk";
 import { ConversationReady } from "../../types/ConversationReady";
 import { Error_ } from "../../types/Error_";
+import { Handoff } from "../../types/Handoff";
 import { Mark } from "../../types/Mark";
 import { Transcript } from "../../types/Transcript";
 import { VadSpeechStarted } from "../../types/VadSpeechStarted";
@@ -19,6 +20,7 @@ export const VoiceConversationsSocketResponse: core.serialization.Schema<
     | MavenAGI.Transcript
     | MavenAGI.VadSpeechStarted
     | MavenAGI.VadSpeechStopped
+    | MavenAGI.Handoff
     | MavenAGI.Error_
 > = core.serialization.undiscriminatedUnion([
     ConversationReady,
@@ -27,6 +29,7 @@ export const VoiceConversationsSocketResponse: core.serialization.Schema<
     Transcript,
     VadSpeechStarted,
     VadSpeechStopped,
+    Handoff,
     Error_,
 ]);
 
@@ -38,5 +41,6 @@ export declare namespace VoiceConversationsSocketResponse {
         | Transcript.Raw
         | VadSpeechStarted.Raw
         | VadSpeechStopped.Raw
+        | Handoff.Raw
         | Error_.Raw;
 }

@@ -34,3 +34,5 @@ export * from "./KnowledgeDocumentSearchRequest";
 export * from "./KnowledgeDocumentSearchResponse";
 export * from "./KnowledgeDocumentStatus";
 export * from "./KnowledgeDocumentsResponse";
+export * from "./RelevantKnowledgeDocumentsRequest";
+export * from "./RelevantKnowledgeDocumentsResponse";

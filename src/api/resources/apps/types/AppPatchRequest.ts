@@ -22,7 +22,12 @@ export interface AppPatchRequest {
     instructions?: string | null;
     /** Supporting links, such as documentation or a privacy policy. */
     links?: MavenAGI.Link[];
-    /** The settings the app accepts, which the person installing it fills in. */
+    /**
+     * The settings the app accepts, which the person installing it fills in. Give each value its own
+     * typed entry, and use a `complexarray` for a list of items. Do not make a person paste JSON into
+     * a `text` or `multiline` entry, and do not use the deprecated `jsonSchema` type. See
+     * [Choose a field type](https://developers.mavenagi.com/docs/documentation/configuration-and-integration/installation-settings#choose-a-field-type).
+     */
     settingsSchema?: MavenAGI.SettingsSchema;
     /** The Maven API permissions the app's Functions get when they run. You can request only permissions you hold yourself. The list is stored with each permission once, and a list too long for the app's token is refused with a 400. */
     requestedPermissions?: string[];

@@ -3602,6 +3602,483 @@ describe("KnowledgeClient", () => {
         }).rejects.toThrow(MavenAGI.ServerError);
     });
 
+    test("findRelevantKnowledgeDocuments (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { query: "x" };
+        const rawResponseBody = {
+            knowledgeDocuments: [
+                {
+                    knowledgeDocumentId: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    knowledgeBaseVersionId: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    knowledgeBaseId: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    title: "title",
+                    llmInclusionStatus: "ALWAYS",
+                    knowledgeBaseLlmInclusionStatus: "ALWAYS",
+                    createdAt: "2024-01-15T09:30:00Z",
+                    updatedAt: "2024-01-15T09:30:00Z",
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    relevantEntities: [
+                        {
+                            entityId: {
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                            scopeEntityId: {
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                        },
+                    ],
+                    url: "url",
+                    language: "language",
+                    author: "author",
+                },
+                {
+                    knowledgeDocumentId: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    knowledgeBaseVersionId: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    knowledgeBaseId: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    title: "title",
+                    llmInclusionStatus: "ALWAYS",
+                    knowledgeBaseLlmInclusionStatus: "ALWAYS",
+                    createdAt: "2024-01-15T09:30:00Z",
+                    updatedAt: "2024-01-15T09:30:00Z",
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    relevantEntities: [
+                        {
+                            entityId: {
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                            scopeEntityId: {
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                        },
+                    ],
+                    url: "url",
+                    language: "language",
+                    author: "author",
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v1/knowledge/documents/relevant")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.knowledge.findRelevantKnowledgeDocuments({
+            query: "x",
+        });
+        expect(response).toEqual({
+            knowledgeDocuments: [
+                {
+                    knowledgeDocumentId: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    knowledgeBaseVersionId: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    knowledgeBaseId: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    title: "title",
+                    llmInclusionStatus: "ALWAYS",
+                    knowledgeBaseLlmInclusionStatus: "ALWAYS",
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    relevantEntities: [
+                        {
+                            entityId: {
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                            scopeEntityId: {
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                        },
+                    ],
+                    url: "url",
+                    language: "language",
+                    author: "author",
+                },
+                {
+                    knowledgeDocumentId: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    knowledgeBaseVersionId: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    knowledgeBaseId: {
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: "AGENT",
+                        appId: "appId",
+                        referenceId: "x",
+                    },
+                    title: "title",
+                    llmInclusionStatus: "ALWAYS",
+                    knowledgeBaseLlmInclusionStatus: "ALWAYS",
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    updatedBy: {
+                        mavenUserId: {
+                            level: "AGENT",
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: "AGENT",
+                            appId: "appId",
+                            referenceId: "x",
+                        },
+                        name: "name",
+                        actingAppId: "actingAppId",
+                    },
+                    relevantEntities: [
+                        {
+                            entityId: {
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                            scopeEntityId: {
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: "AGENT",
+                                appId: "appId",
+                                referenceId: "x",
+                            },
+                        },
+                    ],
+                    url: "url",
+                    language: "language",
+                    author: "author",
+                },
+            ],
+        });
+    });
+
+    test("findRelevantKnowledgeDocuments (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { query: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/knowledge/documents/relevant")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.knowledge.findRelevantKnowledgeDocuments({
+                query: "x",
+            });
+        }).rejects.toThrow(MavenAGI.NotFoundError);
+    });
+
+    test("findRelevantKnowledgeDocuments (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { query: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/knowledge/documents/relevant")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.knowledge.findRelevantKnowledgeDocuments({
+                query: "x",
+            });
+        }).rejects.toThrow(MavenAGI.BadRequestError);
+    });
+
+    test("findRelevantKnowledgeDocuments (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { query: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/knowledge/documents/relevant")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(413)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.knowledge.findRelevantKnowledgeDocuments({
+                query: "x",
+            });
+        }).rejects.toThrow(MavenAGI.PayloadTooLargeError);
+    });
+
+    test("findRelevantKnowledgeDocuments (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { query: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/knowledge/documents/relevant")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.knowledge.findRelevantKnowledgeDocuments({
+                query: "x",
+            });
+        }).rejects.toThrow(MavenAGI.TooManyRequestsError);
+    });
+
+    test("findRelevantKnowledgeDocuments (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new MavenAGIClient({
+            maxRetries: 0,
+            token: "test",
+            appId: "test",
+            appSecret: "test",
+            organizationId: "test",
+            agentId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { query: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/v1/knowledge/documents/relevant")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.knowledge.findRelevantKnowledgeDocuments({
+                query: "x",
+            });
+        }).rejects.toThrow(MavenAGI.ServerError);
+    });
+
     test("createKnowledgeDocument (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new MavenAGIClient({

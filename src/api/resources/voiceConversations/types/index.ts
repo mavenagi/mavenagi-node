@@ -5,6 +5,7 @@ export * from "./ClientMark";
 export * from "./Config";
 export * from "./ConversationReady";
 export * from "./Error_";
+export * from "./Handoff";
 export * from "./Mark";
 export * from "./ServerEventBase";
 export * from "./Transcript";

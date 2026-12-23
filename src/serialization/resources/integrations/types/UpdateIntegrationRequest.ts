@@ -27,7 +27,6 @@ export const UpdateIntegrationRequest: core.serialization.ObjectSchema<
     links: core.serialization.list(Link).optional(),
     categories: core.serialization.list(AppCategory).optional(),
     capabilities: core.serialization.list(AppCapability).optional(),
-    preinstalled: core.serialization.boolean().optional(),
     whitelistedOrganizations: core.serialization.list(core.serialization.string()).optional(),
     requestedPermissions: core.serialization.list(core.serialization.string()).optional(),
 });
@@ -48,7 +47,6 @@ export declare namespace UpdateIntegrationRequest {
         links?: Link.Raw[] | null;
         categories?: AppCategory.Raw[] | null;
         capabilities?: AppCapability.Raw[] | null;
-        preinstalled?: boolean | null;
         whitelistedOrganizations?: string[] | null;
         requestedPermissions?: string[] | null;
     }

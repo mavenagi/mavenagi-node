@@ -6,22 +6,22 @@
  */
 export const FunctionType = {
     /**
-     * Runs an Action. Receives the Action's declared parameters, validated. */
+     * Runs an Action. Receives an `ActionFunctionInput`, with the Action's declared parameters, validated. Returns an `ExecuteActionResponse`. */
     Action: "ACTION",
     /**
-     * Runs an event Trigger. Receives the event payload. */
+     * Runs an event Trigger. Receives a `TriggerFunctionInput`, with the event payload. Returns nothing or a `TriggerResult`. */
     Trigger: "TRIGGER",
     /**
-     * Runs a Conversation Kickoff. Receives no parameters. */
+     * Runs a Conversation Kickoff. Receives a `ConversationKickoffFunctionInput`, with no parameters. */
     ConversationKickoff: "CONVERSATION_KICKOFF",
     /**
-     * Fetches the lookup data a knowledge base's fetch and convert Functions need, once per sync. See [Syncing a knowledge base](/docs/api-reference/api-reference/apps/functions#syncing-a-knowledge-base). */
+     * Fetches the lookup data a knowledge base's fetch and convert Functions need, once per sync. Receives a `KnowledgeFetchMetadataFunctionInput` and returns a `KnowledgeFetchMetadataResult`. See [Syncing a knowledge base](/docs/api-reference/api-reference/apps/functions#syncing-a-knowledge-base). */
     KnowledgeFetchMetadata: "KNOWLEDGE_FETCH_METADATA",
     /**
-     * Fetches one page of raw records from a knowledge base's source. See [Syncing a knowledge base](/docs/api-reference/api-reference/apps/functions#syncing-a-knowledge-base). */
+     * Fetches one page of raw records from a knowledge base's source. Receives a `KnowledgeFetchDocumentsFunctionInput` and returns a `KnowledgeFetchDocumentsResult`. See [Syncing a knowledge base](/docs/api-reference/api-reference/apps/functions#syncing-a-knowledge-base). */
     KnowledgeFetchDocuments: "KNOWLEDGE_FETCH_DOCUMENTS",
     /**
-     * Converts one page of raw records into knowledge documents. See [Syncing a knowledge base](/docs/api-reference/api-reference/apps/functions#syncing-a-knowledge-base). */
+     * Converts one page of raw records into knowledge documents. Receives a `KnowledgeConvertDocumentsFunctionInput` and returns a `KnowledgeConvertDocumentsResult`. See [Syncing a knowledge base](/docs/api-reference/api-reference/apps/functions#syncing-a-knowledge-base). */
     KnowledgeConvertDocuments: "KNOWLEDGE_CONVERT_DOCUMENTS",
 } as const;
 export type FunctionType = (typeof FunctionType)[keyof typeof FunctionType] | string;

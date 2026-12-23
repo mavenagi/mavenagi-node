@@ -47,9 +47,17 @@ export interface KnowledgeDocumentSearchResponse extends MavenAGI.BaseKnowledgeD
     knowledgeBaseId: MavenAGI.EntityId;
     /** The title of the document. Will be shown as part of answers. May be missing on legacy documents. */
     title?: string;
-    /** Whether the document is included in the agent's knowledge. */
+    /**
+     * Whether the document is included in the agent's knowledge.
+     *
+     * For agents using charters, `ALWAYS` and `WHEN_RELEVANT` do the same thing: the document is searched when a matched charter references its knowledge base. `NEVER` still excludes it.
+     */
     llmInclusionStatus: MavenAGI.LlmInclusionStatus;
-    /** Whether the knowledge base is included in the agent's knowledge. */
+    /**
+     * Whether the knowledge base is included in the agent's knowledge.
+     *
+     * For agents using charters, the knowledge base is searched only when a matched charter references it. `NEVER` still excludes it.
+     */
     knowledgeBaseLlmInclusionStatus: MavenAGI.LlmInclusionStatus;
     /** The time at which this document was created. */
     createdAt: Date;

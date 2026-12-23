@@ -4,6 +4,7 @@ import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { EntityIdBase } from "../../commons/types/EntityIdBase";
+import { KnowledgeBaseFunctionBindings } from "./KnowledgeBaseFunctionBindings";
 import { KnowledgeBaseProperties } from "./KnowledgeBaseProperties";
 
 export const KnowledgeBaseRequest: core.serialization.ObjectSchema<
@@ -13,6 +14,7 @@ export const KnowledgeBaseRequest: core.serialization.ObjectSchema<
     .object({
         knowledgeBaseId: EntityIdBase,
         metadata: core.serialization.record(core.serialization.string(), core.serialization.string()).optional(),
+        functionBindings: KnowledgeBaseFunctionBindings.optional(),
     })
     .extend(KnowledgeBaseProperties);
 
@@ -20,5 +22,6 @@ export declare namespace KnowledgeBaseRequest {
     export interface Raw extends KnowledgeBaseProperties.Raw {
         knowledgeBaseId: EntityIdBase.Raw;
         metadata?: Record<string, string> | null;
+        functionBindings?: KnowledgeBaseFunctionBindings.Raw | null;
     }
 }

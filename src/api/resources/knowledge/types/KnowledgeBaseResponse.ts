@@ -86,7 +86,11 @@ export interface KnowledgeBaseResponse extends MavenAGI.KnowledgeBaseProperties 
      * The tags of the knowledge base.
      */
     tags: Set<string>;
-    /** Determines whether documents in the knowledge base are sent to the LLM as part of a conversation. */
+    /**
+     * Determines whether documents in the knowledge base are sent to the LLM as part of a conversation.
+     *
+     * For agents using charters, the knowledge base is searched only when a matched charter references it. `NEVER` still excludes it.
+     */
     llmInclusionStatus: MavenAGI.LlmInclusionStatus;
     /** How often the knowledge base should be refreshed. */
     refreshFrequency: MavenAGI.KnowledgeBaseRefreshFrequency;

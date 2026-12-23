@@ -1096,6 +1096,7 @@ describe("ConversationClient", () => {
                 capabilities: ["MARKDOWN", "MARKDOWN"],
                 isCopilot: true,
                 responseLength: "SHORT",
+                preferredLanguage: "preferredLanguage",
                 contextFilter: {
                     scopeType: "byEntities",
                     entities: [
@@ -1546,6 +1547,7 @@ describe("ConversationClient", () => {
                 capabilities: ["MARKDOWN", "MARKDOWN"],
                 isCopilot: true,
                 responseLength: "SHORT",
+                preferredLanguage: "preferredLanguage",
                 contextFilter: {
                     scopeType: "byEntities",
                     entities: [
@@ -2319,6 +2321,7 @@ describe("ConversationClient", () => {
                 capabilities: ["MARKDOWN", "MARKDOWN"],
                 isCopilot: true,
                 responseLength: "SHORT",
+                preferredLanguage: "preferredLanguage",
                 contextFilter: {
                     scopeType: "byEntities",
                     entities: [
@@ -2791,6 +2794,7 @@ describe("ConversationClient", () => {
                 capabilities: ["MARKDOWN", "MARKDOWN"],
                 isCopilot: true,
                 responseLength: "SHORT",
+                preferredLanguage: "preferredLanguage",
                 contextFilter: {
                     scopeType: "byEntities",
                     entities: [
@@ -5138,6 +5142,7 @@ describe("ConversationClient", () => {
                 capabilities: ["MARKDOWN", "MARKDOWN"],
                 isCopilot: true,
                 responseLength: "SHORT",
+                preferredLanguage: "preferredLanguage",
                 contextFilter: {
                     scopeType: "byEntities",
                     entities: [
@@ -5596,6 +5601,7 @@ describe("ConversationClient", () => {
                 capabilities: ["MARKDOWN", "MARKDOWN"],
                 isCopilot: true,
                 responseLength: "SHORT",
+                preferredLanguage: "preferredLanguage",
                 contextFilter: {
                     scopeType: "byEntities",
                     entities: [
@@ -6498,6 +6504,7 @@ describe("ConversationClient", () => {
                         capabilities: ["MARKDOWN", "MARKDOWN"],
                         isCopilot: true,
                         responseLength: "SHORT",
+                        preferredLanguage: "preferredLanguage",
                         contextFilter: {
                             scopeType: "byEntities",
                             entities: [
@@ -6725,6 +6732,7 @@ describe("ConversationClient", () => {
                         capabilities: ["MARKDOWN", "MARKDOWN"],
                         isCopilot: true,
                         responseLength: "SHORT",
+                        preferredLanguage: "preferredLanguage",
                         contextFilter: {
                             scopeType: "byEntities",
                             entities: [
@@ -6971,6 +6979,7 @@ describe("ConversationClient", () => {
                         capabilities: ["MARKDOWN", "MARKDOWN"],
                         isCopilot: true,
                         responseLength: "SHORT",
+                        preferredLanguage: "preferredLanguage",
                         contextFilter: {
                             scopeType: "byEntities",
                             entities: [
@@ -7257,6 +7266,7 @@ describe("ConversationClient", () => {
                         capabilities: ["MARKDOWN", "MARKDOWN"],
                         isCopilot: true,
                         responseLength: "SHORT",
+                        preferredLanguage: "preferredLanguage",
                         contextFilter: {
                             scopeType: "byEntities",
                             entities: [
@@ -7705,6 +7715,7 @@ describe("ConversationClient", () => {
                         capabilities: ["MARKDOWN", "MARKDOWN"],
                         isCopilot: true,
                         responseLength: "SHORT",
+                        preferredLanguage: "preferredLanguage",
                         contextFilter: {
                             scopeType: "byEntities",
                             entities: [
@@ -7932,6 +7943,7 @@ describe("ConversationClient", () => {
                         capabilities: ["MARKDOWN", "MARKDOWN"],
                         isCopilot: true,
                         responseLength: "SHORT",
+                        preferredLanguage: "preferredLanguage",
                         contextFilter: {
                             scopeType: "byEntities",
                             entities: [
@@ -8176,6 +8188,7 @@ describe("ConversationClient", () => {
                         capabilities: ["MARKDOWN", "MARKDOWN"],
                         isCopilot: true,
                         responseLength: "SHORT",
+                        preferredLanguage: "preferredLanguage",
                         contextFilter: {
                             scopeType: "byEntities",
                             entities: [
@@ -8462,6 +8475,7 @@ describe("ConversationClient", () => {
                         capabilities: ["MARKDOWN", "MARKDOWN"],
                         isCopilot: true,
                         responseLength: "SHORT",
+                        preferredLanguage: "preferredLanguage",
                         contextFilter: {
                             scopeType: "byEntities",
                             entities: [

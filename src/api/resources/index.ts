@@ -42,6 +42,8 @@ export * as developersCommons from "./developersCommons";
 export * from "./developersCommons/types";
 export * as events from "./events";
 export * from "./events/client/requests";
+export * as functionIo from "./functionIo";
+export * from "./functionIo/types";
 export * as functions from "./functions";
 export * from "./functions/client/requests";
 export * from "./functions/types";

@@ -11,6 +11,10 @@ import type * as MavenAGI from "../../../../index";
 export interface KnowledgeDocumentPatchRequest {
     /** The App ID of the knowledge base that contains the knowledge document to patch. If not provided the ID of the calling app will be used. */
     knowledgeBaseAppId?: string;
-    /** Determines whether this document is sent to the LLM as part of a conversation. */
+    /**
+     * Determines whether this document is sent to the LLM as part of a conversation.
+     *
+     * For agents using charters, `ALWAYS` and `WHEN_RELEVANT` do the same thing: the document is searched when a matched charter references its knowledge base. `NEVER` still excludes it.
+     */
     llmInclusionStatus?: MavenAGI.LlmInclusionStatus;
 }

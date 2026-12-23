@@ -2,8 +2,15 @@
 
 import type * as MavenAGI from "../../../index";
 
+/**
+ * Deprecated: the person installing the app must write JSON by hand. Use a typed entry for each value,
+ * and `complexarray` for a list of items. Apps that already have this entry keep working.
+ */
 export interface JsonSchemaSettingsSchemaEntry extends MavenAGI.SettingsSchemaEntryBase {
-    /** JSON Schema (as a JSON string) describing the expected shape of this setting's value. */
+    /**
+     * Use typed entries instead of the `jsonSchema` type. A JSON Schema, as a JSON string, for the
+     * shape of this setting's value.
+     */
     jsonSchema: string;
     defaultValue?: unknown;
 }

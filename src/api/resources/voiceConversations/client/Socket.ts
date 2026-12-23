@@ -21,6 +21,7 @@ export declare namespace VoiceConversationsSocket {
         | MavenAGI.Transcript
         | MavenAGI.VadSpeechStarted
         | MavenAGI.VadSpeechStopped
+        | MavenAGI.Handoff
         | MavenAGI.Error_;
     type EventHandlers = {
         open?: () => void;

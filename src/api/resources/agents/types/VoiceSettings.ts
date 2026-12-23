@@ -29,4 +29,12 @@ export interface VoiceSettings {
      * In development: only some voice calls play it, and Maven can turn it off for every agent.
      */
     thinkingAudio?: MavenAGI.VoiceThinkingAudio;
+    /**
+     * Whether the agent can end a call itself after its goodbye. Absent means `ON`.
+     *
+     * With `ON`, the agent ends the call when the caller asks to hang up, says goodbye, or needs nothing else. With `OFF`, it never ends a call itself: an action of the agent's own can still end it, and otherwise the call ends when the caller hangs up or stays silent. Use `OFF` when the agent has its own action that ends calls by other rules.
+     *
+     * In development: only calls that `connectVoice` starts apply this setting. Other calls ignore it.
+     */
+    endCall?: MavenAGI.VoiceEndCall;
 }

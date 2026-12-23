@@ -14,4 +14,6 @@ export interface VoiceSettingsPatch {
     recording?: MavenAGI.VoiceCallRecording;
     /** What the caller hears while the agent looks something up. See `VoiceSettings.thinkingAudio`. */
     thinkingAudio?: MavenAGI.VoiceThinkingAudio;
+    /** Whether the agent can end a call itself. See `VoiceSettings.endCall`. */
+    endCall?: MavenAGI.VoiceEndCall;
 }

@@ -38,4 +38,3 @@ export * from "./NumericConversationField";
 export * from "./StreamResponse";
 export * from "./SubmitActionFormRequest";
 export * from "./UpdateMetadataRequest";
-export * from "./VoiceProtocol";

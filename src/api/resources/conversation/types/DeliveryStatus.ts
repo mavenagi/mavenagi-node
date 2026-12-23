@@ -3,6 +3,8 @@
 export const DeliveryStatus = {
     Delivered: "DELIVERED",
     Failed: "FAILED",
+    /**
+     * In development. The message waits for the live voice call it was sent to. */
     Queued: "QUEUED",
 } as const;
 export type DeliveryStatus = (typeof DeliveryStatus)[keyof typeof DeliveryStatus] | string;

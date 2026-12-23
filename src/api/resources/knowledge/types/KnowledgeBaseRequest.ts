@@ -23,4 +23,15 @@ export interface KnowledgeBaseRequest extends MavenAGI.KnowledgeBaseProperties {
      * length of 512 characters.
      */
     metadata?: Record<string, string>;
+    /**
+     * The Function versions that sync this knowledge base. Leave this out, or send null, to
+     * keep the bindings that the knowledge base has. To unbind it, call `patchKnowledgeBase`
+     * with a null value.
+     * Saving never starts a sync. Call `refreshKnowledgeBase` to start one. A new knowledge
+     * base starts with a pending placeholder version, and `refreshKnowledgeBase` returns a 409
+     * while that version is pending. Call `cancelKnowledgeBaseVersion` before the first
+     * refresh. A knowledge base that is not of type `API` rejects bindings with a 400. A legacy knowledge base also
+     * rejects them.
+     */
+    functionBindings?: MavenAGI.KnowledgeBaseFunctionBindings;
 }

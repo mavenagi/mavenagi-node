@@ -17,7 +17,6 @@ export interface UpdateIntegrationRequest {
     links?: MavenAGI.Link[];
     categories?: MavenAGI.AppCategory[];
     capabilities?: MavenAGI.AppCapability[];
-    preinstalled?: boolean;
     whitelistedOrganizations?: string[];
     requestedPermissions?: string[];
 }

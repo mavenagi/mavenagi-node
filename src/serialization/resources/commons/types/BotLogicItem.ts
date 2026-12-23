@@ -12,6 +12,7 @@ import { BotLogicSafetyItem } from "./BotLogicSafetyItem";
 import { BotLogicSegmentsItem } from "./BotLogicSegmentsItem";
 import { BotLogicSteeringItem } from "./BotLogicSteeringItem";
 import { BotLogicUserItem } from "./BotLogicUserItem";
+import { BotLogicVoiceItem } from "./BotLogicVoiceItem";
 
 export const BotLogicItem: core.serialization.Schema<serializers.BotLogicItem.Raw, MavenAGI.BotLogicItem> =
     core.serialization
@@ -25,6 +26,7 @@ export const BotLogicItem: core.serialization.Schema<serializers.BotLogicItem.Ra
             intelligentFields: BotLogicIntelligentFieldsItem,
             charters: BotLogicChartersItem,
             steering: BotLogicSteeringItem,
+            voice: BotLogicVoiceItem,
         })
         .transform<MavenAGI.BotLogicItem>({
             transform: (value) => value,
@@ -41,7 +43,8 @@ export declare namespace BotLogicItem {
         | BotLogicItem.Segments
         | BotLogicItem.IntelligentFields
         | BotLogicItem.Charters
-        | BotLogicItem.Steering;
+        | BotLogicItem.Steering
+        | BotLogicItem.Voice;
 
     export interface Knowledge extends BotLogicKnowledgeItem.Raw {
         type: "knowledge";
@@ -77,5 +80,9 @@ export declare namespace BotLogicItem {
 
     export interface Steering extends BotLogicSteeringItem.Raw {
         type: "steering";
+    }
+
+    export interface Voice extends BotLogicVoiceItem.Raw {
+        type: "voice";
     }
 }

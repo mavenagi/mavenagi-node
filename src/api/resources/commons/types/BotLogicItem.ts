@@ -11,7 +11,8 @@ export type BotLogicItem =
     | MavenAGI.BotLogicItem.Segments
     | MavenAGI.BotLogicItem.IntelligentFields
     | MavenAGI.BotLogicItem.Charters
-    | MavenAGI.BotLogicItem.Steering;
+    | MavenAGI.BotLogicItem.Steering
+    | MavenAGI.BotLogicItem.Voice;
 
 export namespace BotLogicItem {
     export interface Knowledge extends MavenAGI.BotLogicKnowledgeItem {
@@ -48,5 +49,9 @@ export namespace BotLogicItem {
 
     export interface Steering extends MavenAGI.BotLogicSteeringItem {
         type: "steering";
+    }
+
+    export interface Voice extends MavenAGI.BotLogicVoiceItem {
+        type: "voice";
     }
 }

@@ -6,7 +6,7 @@ export const OrganizationStatus = {
      * The organization is in use. */
     Active: "ACTIVE",
     /**
-     * The organization is archived: marked as no longer in use. It and its agents still work as in an `ACTIVE` organization, and they can be read and edited. Archived organizations that stay unused may be deleted automatically in the future, with their agents. */
+     * The organization is archived: marked as no longer in use. It and its agents still work as in an `ACTIVE` organization, and they can be read. An edit to its settings can fail with a 409 conflict and the reason `ORGANIZATION_ARCHIVED`: unarchive it first. Archived organizations that stay unused may be deleted automatically in the future, with their agents. */
     Inactive: "INACTIVE",
 } as const;
 export type OrganizationStatus = (typeof OrganizationStatus)[keyof typeof OrganizationStatus] | string;

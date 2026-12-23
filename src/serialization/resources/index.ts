@@ -36,6 +36,8 @@ export * as customers from "./customers";
 export * from "./customers/types";
 export * as developersCommons from "./developersCommons";
 export * from "./developersCommons/types";
+export * as functionIo from "./functionIo";
+export * from "./functionIo/types";
 export * as functions from "./functions";
 export * from "./functions/client/requests";
 export * from "./functions/types";

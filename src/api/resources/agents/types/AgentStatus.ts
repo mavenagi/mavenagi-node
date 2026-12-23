@@ -6,7 +6,7 @@ export const AgentStatus = {
      * The agent is in use. */
     Active: "ACTIVE",
     /**
-     * The agent is archived: marked as no longer in use. Its scheduled triggers don't run. Otherwise it still works as an `ACTIVE` agent does, answering conversations and running its event triggers and apps, and it can be read and edited. Archived agents that stay unused may be deleted automatically in the future. Shown in Agent Designer as "Archived". */
+     * The agent is archived: marked as no longer in use. Its scheduled triggers don't run. Otherwise it still works as an `ACTIVE` agent does, answering conversations and running its event triggers and apps, and it can be read. An edit to it can fail with a 409 conflict and the reason `AGENT_ARCHIVED`: unarchive it first. Archived agents that stay unused may be deleted automatically in the future. Shown in Agent Designer as "Archived". */
     Inactive: "INACTIVE",
 } as const;
 export type AgentStatus = (typeof AgentStatus)[keyof typeof AgentStatus] | string;

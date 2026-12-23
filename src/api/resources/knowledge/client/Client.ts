@@ -1843,6 +1843,168 @@ export class KnowledgeClient {
     }
 
     /**
+     * Find the knowledge documents most relevant to a query, such as a user's question.
+     *
+     * This runs the similarity search the agent uses to find knowledge when it answers a
+     * question. The query is compared by meaning with each passage of the agent's documents, so a
+     * question in a user's own words finds the document that answers it, even when they share few
+     * words. Each document is ranked by its best-matching passage, best match first. Use
+     * `searchKnowledgeDocuments` to list or filter documents by their fields instead.
+     *
+     * The search covers the active knowledge bases that have finished processing, or only the
+     * ones named in `knowledgeBaseIds`. It leaves out documents excluded from the agent's
+     * knowledge, documents narrowed to `relevantEntities`, and documents whose passages are
+     * near-duplicates of a better match, as the agent does when it answers.
+     *
+     * The search has no conversation, so it does not choose knowledge bases by conversation tags,
+     * segments or charters, as an answer can. It searches knowledge bases that have tags too,
+     * which an answer for a conversation with no tags leaves out. Pinned documents are ranked
+     * with the others and must match the query to be returned, while an answer always includes
+     * them. The results can therefore differ from the documents an answer uses.
+     *
+     * <Note>**Required permission:** `read:documents`</Note>
+     *
+     * @param {MavenAGI.RelevantKnowledgeDocumentsRequest} request
+     * @param {KnowledgeClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link MavenAGI.NotFoundError}
+     * @throws {@link MavenAGI.BadRequestError}
+     * @throws {@link MavenAGI.PayloadTooLargeError}
+     * @throws {@link MavenAGI.TooManyRequestsError}
+     * @throws {@link MavenAGI.ServerError}
+     * @throws {@link errors.MavenAGIError}
+     * @throws {@link errors.MavenAGITimeoutError}
+     *
+     * @example
+     *     await client.knowledge.findRelevantKnowledgeDocuments({
+     *         query: "x"
+     *     })
+     */
+    public findRelevantKnowledgeDocuments(
+        request: MavenAGI.RelevantKnowledgeDocumentsRequest,
+        requestOptions?: KnowledgeClient.RequestOptions,
+    ): core.HttpResponsePromise<MavenAGI.RelevantKnowledgeDocumentsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__findRelevantKnowledgeDocuments(request, requestOptions));
+    }
+
+    private async __findRelevantKnowledgeDocuments(
+        request: MavenAGI.RelevantKnowledgeDocumentsRequest,
+        requestOptions?: KnowledgeClient.RequestOptions,
+    ): Promise<core.WithRawResponse<MavenAGI.RelevantKnowledgeDocumentsResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Organization-Id": requestOptions?.organizationId ?? this._options?.organizationId,
+                "X-Agent-Id": requestOptions?.agentId ?? this._options?.agentId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.MavenAGIEnvironment.Production,
+                "/v1/knowledge/documents/relevant",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(
+                serializers.RelevantKnowledgeDocumentsRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
+                requestOptions?.additionalBodyParameters,
+            ),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.RelevantKnowledgeDocumentsResponse.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new MavenAGI.NotFoundError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 400:
+                    throw new MavenAGI.BadRequestError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 413:
+                    throw new MavenAGI.PayloadTooLargeError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new MavenAGI.TooManyRequestsError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new MavenAGI.ServerError(
+                        serializers.ErrorMessage.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.MavenAGIError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v1/knowledge/documents/relevant",
+        );
+    }
+
+    /**
      * Create or update a knowledge document. Requires an existing knowledge base with an in progress version.
      * Will throw an exception if the latest version is not in progress.
      * The knowledge base is looked up under the calling app, so these calls can't reach a knowledge base another app created.

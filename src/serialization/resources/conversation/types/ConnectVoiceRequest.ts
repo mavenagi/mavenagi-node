@@ -4,7 +4,7 @@ import type * as MavenAGI from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
 import { EntityIdBase } from "../../commons/types/EntityIdBase";
-import { VoiceProtocol } from "./VoiceProtocol";
+import { VoiceProtocol } from "../../commons/types/VoiceProtocol";
 
 export const ConnectVoiceRequest: core.serialization.ObjectSchema<
     serializers.ConnectVoiceRequest.Raw,

@@ -27,7 +27,11 @@ export interface KnowledgeBasePatchRequest {
      * The tags of the knowledge base.
      */
     tags?: Set<string>;
-    /** Determines whether documents in the knowledge base are sent to the LLM as part of a conversation. Note that at this time knowledge bases can not be set to `ALWAYS`. */
+    /**
+     * Determines whether documents in the knowledge base are sent to the LLM as part of a conversation. Note that at this time knowledge bases can not be set to `ALWAYS`.
+     *
+     * For agents using charters, the knowledge base is searched only when a matched charter references it. `NEVER` still excludes it.
+     */
     llmInclusionStatus?: MavenAGI.LlmInclusionStatus;
     /**
      * Deprecated. Superseded by charters, which determine when knowledge bases and actions apply. Has no effect for agents using charters.
@@ -55,8 +59,7 @@ export interface KnowledgeBasePatchRequest {
     refreshFrequency?: MavenAGI.KnowledgeBaseRefreshFrequency;
     /**
      * The Function versions that sync this knowledge base. A null value unbinds it, so the
-     * app's own handler syncs it again. Only this request sets them: `createOrUpdateKnowledgeBase`
-     * does not take them. Then call `refreshKnowledgeBase` to start a sync. See
+     * app's own handler syncs it again. Then call `refreshKnowledgeBase` to start a sync. See
      * [Syncing a knowledge base](/docs/api-reference/api-reference/apps/functions#syncing-a-knowledge-base).
      */
     functionBindings?: MavenAGI.KnowledgeBaseFunctionBindings | null;

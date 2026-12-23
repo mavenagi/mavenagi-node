@@ -19,6 +19,8 @@ export const ErrorReason: core.serialization.Schema<serializers.ErrorReason.Raw,
         "CHARTER_MODE_REQUIRED",
         "INTELLIGENT_FIELD_TYPE_CHANGED",
         "WORKING_SET_HAS_UNVERSIONED_EDITS",
+        "AGENT_ARCHIVED",
+        "ORGANIZATION_ARCHIVED",
         "INVALID_SETTINGS",
     ]);
 
@@ -37,5 +39,7 @@ export declare namespace ErrorReason {
         | "CHARTER_MODE_REQUIRED"
         | "INTELLIGENT_FIELD_TYPE_CHANGED"
         | "WORKING_SET_HAS_UNVERSIONED_EDITS"
+        | "AGENT_ARCHIVED"
+        | "ORGANIZATION_ARCHIVED"
         | "INVALID_SETTINGS";
 }
